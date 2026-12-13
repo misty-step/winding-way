@@ -34,7 +34,7 @@
 <a href="/" {{if eq .Section "discover"}}aria-current="page"{{end}}>Discover</a>
 <a href="/nearby/" {{if eq .Section "local"}}aria-current="page"{{end}}>Nearby</a>
 <a href="/paths/" {{if eq .Section "paths"}}aria-current="page"{{end}}>Paths</a>
-<a href="/saved/" {{if eq .Section "saved"}}aria-current="page"{{end}}>Saved <span data-count></span></a>
+<a href="/saved/" {{if eq .Section "saved"}}aria-current="page"{{end}} aria-live="polite" aria-atomic="true">Saved <span id="saved-count" data-count></span></a>
 </nav>
 <button id="theme" hidden aria-label="Change theme"></button>
 </div></header>

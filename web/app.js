@@ -77,7 +77,9 @@
   function announce(text) {
     clearTimeout(removeNotice);
     notice.textContent = text;
-    notice.getAnimations?.().forEach((motion) => { motion.currentTime = 0; });
+    notice.getAnimations?.().forEach((motion) => {
+      motion.currentTime = 0;
+    });
     removeNotice = setTimeout(() => {
       notice.textContent = "";
     }, 3300);
@@ -148,7 +150,8 @@
   document.addEventListener("winding:results", renderBookmarks);
   function renderBookmarks() {
     for (const count of document.querySelectorAll("[data-count]"))
-      count.textContent = "(" + saved.length + ")";
+      if (count.textContent !== "(" + saved.length + ")")
+        count.textContent = "(" + saved.length + ")";
     for (const button of document.querySelectorAll("[data-save]")) {
       const active = saved.includes(button.dataset.save);
       if (
@@ -172,7 +175,7 @@
         button.append(active ? "Saved" : button.dataset.label || "Save");
     }
   }
-  function update(values, message) {
+  function update(values) {
     saved = uniqueIDs(values);
     try {
       localStorage.setItem(listKey, JSON.stringify(saved));
@@ -180,11 +183,17 @@
       persistent = false;
     }
     refresh();
-    announce(
-      persistent
-        ? message
-        : "Storage unavailable. Changes last only on this page.",
-    );
+    if (!persistent)
+      announce("Storage unavailable. Changes last only on this page.");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      byId("saved-count")?.animate?.(
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(1.35)", color: "#ffcb82" },
+          { transform: "scale(1)" },
+        ],
+        { duration: 320, easing: "ease-out" },
+      );
   }
   document.addEventListener("click", (e) => {
     const button = e.target.closest("[data-save]");
@@ -193,12 +202,8 @@
     const id = button.dataset.save;
     const hadFocus = shelf?.contains(button);
     const index = shown.indexOf(id);
-    if (saved.includes(id))
-      update(
-        saved.filter((v) => v !== id),
-        "Removed from your list.",
-      );
-    else update([...saved, id], "Added to your list.");
+    if (saved.includes(id)) update(saved.filter((v) => v !== id));
+    else update([...saved, id]);
     if (hadFocus) {
       const buttons = shelf.querySelectorAll("[data-save]");
       (
@@ -415,7 +420,7 @@
   });
   add.addEventListener("click", () => {
     readSaved();
-    update([...saved, ...shown], "Added to your list.");
+    update([...saved, ...shown]);
     byId("saved-mine").focus();
   });
   link.addEventListener("click", () => {
