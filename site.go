@@ -261,7 +261,7 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		}
 		files[k] = append(b, '\n')
 	}
-	for _, file := range []string{"app.js", "sentry.js", "posthog.js", "browse.js", "foothills.svg", "mist.svg", "styles.css", "_headers"} {
+	for _, file := range []string{"app.js", "sentry.js", "posthog.js", "browse.js", "foothills.svg", "six-activities.pdf", "mist.svg", "styles.css", "_headers"} {
 		if file == "posthog.js" && shell.Analytics == "" {
 			continue
 		}

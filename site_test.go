@@ -42,6 +42,9 @@ func TestPublishedPages(t *testing.T) {
 			t.Errorf("missing %s", k)
 		}
 	}
+	if !bytes.HasPrefix(files["six-activities.pdf"], []byte("%PDF-")) || !bytes.Contains(files["index.html"], []byte(`href="/six-activities.pdf"`)) {
+		t.Fatal("printable activity sheet missing")
+	}
 	if _, ok := files["posthog.js"]; ok {
 		t.Fatal("analytics enabled without configuration")
 	}

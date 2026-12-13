@@ -57,7 +57,8 @@
 <a class="row" href="{{$s.Href}}"><i>{{indexNumber $i}}</i><span>{{$s.Observation}}</span>{{template "arrow"}}</a>
 {{end}}</div>
 <div class="trail"><span class="hint">Looking for something else?</span><a href="/entries/">Browse all {{len .Catalog.Resources}} resources {{template "arrow"}}</a>
-<a href="/nearby/">Explore nearby {{template "arrow"}}</a></div>
+<a href="/nearby/">Explore nearby {{template "arrow"}}</a>
+<a href="/six-activities.pdf">Print six activities (PDF) {{template "arrow"}}</a></div>
 </div>{{end}}
 
 {{define "step"}}<div class="narrow activity">
@@ -142,6 +143,7 @@
 <p>Free activities may still need supplies. Mixed means part of the offer costs money. Prices and openings change, so confirm schedules, renewal terms and eligibility with the provider. Read a tool’s data policy before sharing a child’s work.</p>
 <p>The state guide preserves dated research and links to statutes and agencies. Check the current official source before relying on it.</p>
 <h2>Saving and sharing</h2>
+<p>Taking the guide to a playgroup or library? <a href="/six-activities.pdf">Print six activities on one page (PDF)</a> to share with other families.</p>
 <p>This browser stores your bookmarks and theme. A shared list includes the public IDs of your selections. Anyone with its link can see those items. We don’t ask for a child’s name or address. Search runs on your device. We use limited error reporting and usage analytics that omit search text, query strings and shared lists.</p>
 <h2>Check our work</h2>
 <div class="actions"><a href="/guide.json">Guide data</a><a href="/dump.json">Reference data</a><a href="https://github.com/misty-step/winding-way" target="_blank" rel="noopener noreferrer">Source code {{template "out"}}</a></div>
