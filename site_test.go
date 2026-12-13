@@ -1,0 +1,117 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"html"
+	"net/url"
+	"regexp"
+	"strings"
+	"testing"
+
+	"github.com/misty-step/winding-way/internal/guide"
+	"github.com/misty-step/winding-way/internal/reference"
+)
+
+func buildPages(t *testing.T) (*guide.Catalog, map[string][]byte) {
+	t.Helper()
+	t.Setenv("POSTHOG_KEY", "")
+	t.Setenv("POSTHOG_HOST", "")
+	c, err := guide.Load("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ref, err := reference.Load("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := render(c, ref, "https://windingway.mistystep.io", release{Version: "test", Commit: "sample", Environment: "production", Release: "test+sample"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c, files
+}
+
+func TestPublishedPages(t *testing.T) {
+	c, files := buildPages(t)
+	if len(c.Items()) != len(c.Resources)+len(c.Steps) {
+		t.Fatal("item ID collision")
+	}
+	for _, k := range []string{"index.html", "404.html", "states/ca/index.html", "saved/index.html", "entries/mentava/index.html", "nearby/yuba-city/index.html", "nearby/sacramento/index.html", "paths/nuclear-physics/index.html", "paths/number-theory/index.html", "healthz", "guide.json", "dump.json", "version.json", "sitemap.xml"} {
+		if len(files[k]) == 0 {
+			t.Errorf("missing %s", k)
+		}
+	}
+	if _, ok := files["posthog.js"]; ok {
+		t.Fatal("analytics enabled without configuration")
+	}
+	for id, item := range c.Items() {
+		file := strings.TrimPrefix(item.Href, "/") + "index.html"
+		if !bytes.Contains(files[file], []byte(`data-save="`+id+`"`)) {
+			t.Errorf("%s has no save action for %s", file, id)
+		}
+	}
+	var got map[string]guide.Item
+	if err := json.Unmarshal(files["items.json"], &got); err != nil || len(got) != len(c.Items()) {
+		t.Fatal("missing saved items export")
+	}
+}
+
+func TestLinksAndIdentity(t *testing.T) {
+	_, files := buildPages(t)
+	href := regexp.MustCompile(`(?:href|src)="(/[^"]*)"`)
+	external := regexp.MustCompile(`<a [^>]*href="https?://[^>]*>`)
+	for name, data := range files {
+		if !strings.HasSuffix(name, ".html") {
+			continue
+		}
+		if bytes.Contains(data, []byte("#ZgotmplZ")) || !bytes.Contains(data, []byte(`name="mercury-commit" content="sample"`)) || !bytes.Contains(data, []byte(`src="/sentry.js"`)) {
+			t.Errorf("broken template or identity in %s", name)
+		}
+		for _, m := range href.FindAllSubmatch(data, -1) {
+			u, err := url.Parse(html.UnescapeString(string(m[1])))
+			if err != nil {
+				t.Fatal(err)
+			}
+			dest := strings.TrimPrefix(u.Path, "/")
+			if strings.HasSuffix(u.Path, "/") {
+				dest += "index.html"
+			}
+			if _, ok := files[dest]; !ok {
+				t.Errorf("missing target %s in %s", dest, name)
+			}
+		}
+		for _, a := range external.FindAllString(string(data), -1) {
+			if !strings.Contains(a, `target="_blank"`) || !strings.Contains(a, `rel="noopener noreferrer"`) {
+				t.Errorf("unsafe link in %s: %s", name, a)
+			}
+		}
+	}
+}
+
+func TestMarkupEscaping(t *testing.T) {
+	t.Setenv("POSTHOG_KEY", `sample"><script>alert(1)</script>`)
+	t.Setenv("POSTHOG_HOST", "")
+	c, err := guide.Load("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ref, err := reference.Load("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.Resources[0].Name = `<script>alert(1)</script>`
+	c.Steps[0].Observation = `<script>alert(1)</script>`
+	files, err := render(c, ref, "https://example.test", release{Environment: "verification"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, b := range files {
+		if strings.HasSuffix(name, ".html") && (bytes.Contains(b, []byte("<script>alert(1)")) || bytes.Contains(b, []byte(`src="/sentry.js"`))) {
+			t.Errorf("unsafe HTML or unexpected reporting on %s", name)
+		}
+	}
+	if !bytes.Contains(files["index.html"], []byte(`src="/posthog.js"`)) {
+		t.Fatal("configured analytics missing")
+	}
+}

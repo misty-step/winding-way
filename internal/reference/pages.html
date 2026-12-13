@@ -1,0 +1,125 @@
+{{define "warning"}}<p class="ref-note">This dated guide offers general information only. Check the linked laws and agencies for changes before making a decision.</p>{{end}}
+{{define "badge"}}<span class="ref-badge ref-{{.Key}}" title="{{.Rule}}">{{.Label}}</span>{{end}}
+{{define "states"}}
+<section class="ref ref-index">
+<h1>US homeschool guides</h1>
+<p class="ref-intro">Choose a state or DC to see home education options, requirements and sources.</p>
+{{template "warning"}}
+<details class="ref-jump">
+<summary>Find a state by abbreviation</summary>
+<nav aria-label="State abbreviations">{{range .States}}<a href="/states/{{lower .Code}}/" aria-label="{{.Name}}">{{.Code}}</a>{{end}}</nav>
+</details>
+<div class="ref-map">
+<nav aria-label="State map" class="ref-grid">
+{{range .Tiles}}{{if .Code}}
+<a class="ref-{{.Easiest.Level.Key}}" href="/states/{{lower .Code}}/" data-state-tile="{{.Code}}" title="{{.Name}} · {{.Easiest.Level.Label}}" aria-label="{{.Name}}, {{.Easiest.Level.Label}}">{{.Code}}</a>
+{{else}}<span></span>{{end}}{{end}}
+</nav>
+<div>
+<h2>How to read the map</h2>
+<p class="ref-note">The color reflects the least regulated route in each guide. Exceptions and other duties still matter.</p>
+{{range $i,$level:=.Levels}}<p class="ref-key">{{template "badge" .}} <span>{{.Rule}} ({{index $.Counts $i}})</span></p>{{end}}
+</div>
+</div>
+<table class="ref-table">
+<thead><tr><th>State</th><th>Regulation</th><th>Least regulated route</th><th>Ages</th><th>Funding</th><th>Public classes or sports</th></tr></thead>
+<tbody>
+{{range .States}}<tr>
+<th scope="row"><a href="/states/{{lower .Code}}/">{{.Name}}</a></th>
+<td>{{template "badge" .Easiest.Level}}</td><td>{{.Easiest.Name}}</td>
+<td><span>Ages </span>{{.Ages.Min}}–{{.Ages.Max}}</td>
+<td><span>Funding </span>{{if yes .Funding.Available}}Yes{{else}}No{{end}}</td>
+<td><span>Public classes or sports </span>{{if yes .Access.Available}}Yes{{else}}No{{end}}</td>
+</tr>{{end}}</tbody>
+</table>
+</section>
+{{end}}
+
+{{define "evidence"}}
+<div class="ref-proof">
+<p>{{.Value}}</p>
+{{if .Quote}}<blockquote>{{.Quote}}</blockquote>{{end}}
+<a href="{{.Source.URL}}" data-source-type="{{.Source.Type}}" target="_blank" rel="noopener noreferrer">{{.Source.Publisher}}</a>
+<div class="ref-note">{{label .Provenance}} · {{if .Checked}}Checked {{.Checked}}{{else}}Source checked {{.Source.Checked}}{{end}}</div>
+</div>
+{{end}}
+
+{{define "quotes"}}
+<details><summary>Sources and quotes ({{len .}})</summary>{{range .}}{{template "evidence" .}}{{end}}</details>
+{{end}}
+
+{{define "record"}}
+<div><dt>{{.Label}}<span>{{.Status}}</span></dt>
+<dd>{{.Detail}}{{template "quotes" .Facts}}</dd></div>
+{{end}}
+
+{{define "state"}}
+<article class="ref" data-state-code="{{.Code}}" data-regulation="{{.Easiest.Level.Key}}">
+<a class="ref-back" href="/states/">All states and DC</a>
+<h1>{{.Name}}</h1>
+<p class="ref-intro">{{.Summary}}</p>
+<p class="ref-note">Records from {{asOf .Claims}} · {{len .Claims}} source notes</p>
+{{template "warning"}}
+<h2>Compulsory ages {{.Ages.Min}}–{{.Ages.Max}}</h2>
+{{template "quotes" (index .Evidence "compulsory_ages")}}
+{{if gt (len .Pathways) 1}}
+<h2>Ways to home educate</h2>
+<p>The least regulated route is <strong>{{.Easiest.Name}}</strong>.</p>
+<nav class="ref-paths" aria-label="Jump to pathway">{{range .Pathways}}<a href="#p-{{.ID}}">{{.Name}}</a>{{end}}</nav>
+{{end}}
+{{range $p:=.Pathways}}
+<section id="p-{{.ID}}">
+<h2>{{.Name}}</h2>
+<p>{{.Summary}}</p>
+<p class="ref-note">{{template "badge" .Level}} {{.Level.Rule}}</p>
+<dl class="ref-rows">{{range .Duties}}{{template "record" ($.Duty $p.ID .)}}{{end}}</dl>
+</section>{{end}}
+<h2>Funding and access</h2>
+<dl class="ref-rows">
+{{template "record" (.Option "funding" "State funding" .Funding)}}
+{{template "record" (.Option "public_school_access" "Public classes or sports" .Access)}}
+</dl>
+<a href="/states/">Compare states</a>
+</article>
+{{end}}
+
+{{define "approaches"}}
+<section class="ref">
+<h1>Learning approaches</h1>
+<p class="ref-intro">Explore the teaching methods behind the original six resource profiles.</p>
+<a href="/entries/">Browse the full library</a>
+<ul class="ref-links">{{range .}}<li><a href="/approaches/{{.Key}}/">{{label .Key}}<span>{{len .Entries}}</span></a></li>{{end}}</ul>
+</section>
+{{end}}
+
+{{define "approach"}}
+<section class="ref">
+<a class="ref-back" href="/approaches/">All approaches</a>
+<h1>{{label .Key}}</h1>
+<p class="ref-note">From the original resource profiles</p>
+<ul class="ref-links">{{range .Entries}}
+<li><a href="/entries/{{.ID}}/">{{.Name}}<span>Ages {{.Ages.Min}}–{{.Ages.Max}}</span></a><p>{{.Summary}}</p></li>
+{{end}}</ul>
+<a href="/entries/">Browse the full library</a>
+</section>
+{{end}}
+
+{{define "entry"}}
+<article class="ref">
+<a class="ref-back" href="/entries/">Resource library</a>
+<h1>{{.Name}}</h1>
+<p class="ref-intro">{{.Summary}}</p>
+<p class="ref-note">Archived profile from {{asOf .Claims}}. Prices, programs and availability may have changed.</p>
+<a href="/resources/{{.ID}}/">View the current guide for {{.Name}}</a>
+<dl class="ref-rows">
+<div><dt>Age range</dt><dd>{{.Ages.Min}}–{{.Ages.Max}}</dd></div>
+<div><dt>Subjects</dt><dd>{{join .Subjects ", "}}</dd></div>
+<div><dt>Approaches</dt><dd class="ref-paths">{{range .Approaches}}<a href="/approaches/{{.}}/">{{label .}}</a>{{end}}</dd></div>
+<div><dt>Cost at review</dt><dd>{{.Cost}}</dd></div>
+<div><dt>Website</dt><dd><a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a></dd></div>
+</dl>
+<h2>Evidence and estimates</h2>
+<p class="ref-note">Measured facts were recorded directly. Inferences reflect an editor’s interpretation. Guesses remain unverified.</p>
+<dl class="ref-rows">{{range .Facts}}<div><dt>{{label .Field}}</dt><dd>{{template "evidence" .}}</dd></div>{{end}}</dl>
+</article>
+{{end}}

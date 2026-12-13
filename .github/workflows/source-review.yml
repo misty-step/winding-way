@@ -1,0 +1,32 @@
+name: Source review
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check provider links and list facts due for review
+        run: |
+          go run . review --check-links > "$RUNNER_TEMP/review.json"
+          {
+            echo '## Winding Way editorial queue'
+            jq -r '"Checked \(.total) links. \(.due) due for review, \(.failed) unreachable, \(.skipped) skipped, \(.redirected) redirected."' "$RUNNER_TEMP/review.json"
+            echo
+            echo 'A successful connection does not confirm the provider’s current terms. Recheck the relevant facts before changing a review date.'
+            echo
+            jq -r '.review[] | "- \(.id) · \(.link // "review due") \(.status // "") · next review \(.next_due)"' "$RUNNER_TEMP/review.json"
+          } >> "$GITHUB_STEP_SUMMARY"

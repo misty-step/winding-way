@@ -1,0 +1,149 @@
+{{define "arrow"}}<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>{{end}}
+{{define "out"}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>{{end}}
+{{define "share"}}<button class="alt" data-share hidden>Copy link</button>{{end}}
+{{define "page"}}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>{{.Title}} · Winding Way</title>
+<meta name="description" content="{{.Description}}">
+<link rel="canonical" href="{{.URL}}">
+<meta property="og:title" content="{{.Title}} · Winding Way">
+<meta property="og:description" content="{{.Description}}">
+<meta property="og:url" content="{{.URL}}">
+<meta property="og:type" content="website">
+<meta name="mercury-version" content="{{.Version}}">
+<meta name="mercury-commit" content="{{.Commit}}">
+<meta name="mercury-release" content="{{.Release}}">
+<meta name="mercury-environment" content="{{.Environment}}">
+<link rel="icon" type="image/svg+xml" href="/mist.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+{{if .Browse}}<script src="/browse.js" defer></script>{{end}}
+{{if eq .Environment "production"}}<script async src="/sentry.js"></script>{{end}}
+{{if .Analytics}}<script async src="/posthog.js" data-key="{{.Analytics}}" data-host="{{.AnalyticsHost}}"></script>{{end}}
+{{if .Private}}<meta name="robots" content="noindex">{{end}}
+</head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><div class="top wrap">
+<a class="brand" href="/">Winding Way</a>
+<nav aria-label="Main">
+<a href="/" {{if eq .Area "home"}}aria-current="page"{{end}}>Next step</a>
+<a href="/nearby/" {{if eq .Area "local"}}aria-current="page"{{end}}>Nearby</a>
+<a href="/entries/" {{if eq .Area "library"}}aria-current="page"{{end}}>Library</a>
+<a href="/saved/" {{if eq .Area "saved"}}aria-current="page"{{end}}>Saved <span data-count></span></a>
+</nav>
+<button id="theme" hidden aria-label="Change theme"></button>
+</div></header>
+{{if .Home}}<div class="sky">
+<img class="vista" src="/foothills.svg" alt="" width="900" height="320" fetchpriority="high">
+<div class="wrap"><h1>What’s the next step?</h1>
+<p>Choose a stage, then pick something you’ve noticed about your child.</p></div></div>{{end}}
+<main id="main">{{.Body}}</main>
+<footer>
+<nav aria-label="More from Winding Way"><a href="/paths/">Learning paths</a><a href="/states/">US state guide</a><a href="/approaches/">Approaches</a><a href="/about/">About &amp; sources</a></nav>
+<div class="footline"><a href="https://mistystep.io/" target="_blank" rel="noopener noreferrer"><img src="/mist.svg" width="19" height="19" alt="">Misty Step</a><span>Winding Way &nbsp;·&nbsp; A family learning guide</span></div>
+</footer></body></html>
+{{end}}
+
+{{define "home"}}
+<nav class="group stages" data-primary-task aria-label="Starting stage">{{range .Stages}}
+<a href="/stage/{{.ID}}/" {{if eq .ID $.Stage}}aria-current="page"{{end}}>{{.Name}}</a>{{end}}</nav>
+<div class="narrow">
+<h2>Which sounds familiar?</h2>
+<div class="rows">{{range $i,$s:=.Steps}}
+<a class="row" href="{{$s.Href}}"><i>{{indexNumber $i}}</i><span>{{$s.Observation}}</span>{{template "arrow"}}</a>
+{{end}}</div>
+<div class="trail"><span class="hint">Looking for something else?</span><a href="/entries/">Browse all {{len .Catalog.Resources}} resources {{template "arrow"}}</a>
+<a href="/nearby/">Explore nearby {{template "arrow"}}</a></div>
+</div>{{end}}
+
+{{define "step"}}<div class="narrow activity">
+<a class="back" href="/stage/{{.Step.Stage}}/">{{template "arrow"}} {{stage .Step.Stage}}</a>
+<div class="time">{{.Step.Time}} &nbsp;·&nbsp; {{.Resource.Subject}}</div>
+<h1>{{.Step.Title}}</h1>
+<p class="lead">{{.Step.Activity}}</p>
+<div class="actions"><button class="alt" data-save="{{.Step.ID}}" data-label="Save activity" aria-label="Save {{.Step.Title}}" hidden></button>{{template "share"}}</div>
+<div class="move"><div><h2>Make it easier</h2><p>{{.Step.Easier}}</p></div><div><h2>Take it further</h2><p>{{.Step.Further}}</p></div></div>
+<h2 class="minor">Related resource</h2>
+{{template "card" .Resource}}
+<div class="actions"><a class="primary" href="{{.NextHref}}">{{.NextName}} {{template "arrow"}}</a><a class="alt" href="/nearby/?stage={{.Step.Stage}}">Find local options</a></div>
+</div>{{end}}
+
+{{define "source"}}
+<div class="source-actions"><a href="{{.URL}}" data-source-type="provider" target="_blank" rel="noopener noreferrer">Visit source {{template "out"}}</a>
+{{if .Also}}<a href="{{.Also}}" data-source-type="provider" target="_blank" rel="noopener noreferrer">More details {{template "out"}}</a>{{end}}</div>
+{{end}}
+
+{{define "card"}}
+<article class="entry" data-subject="{{.Subject}}" data-format="{{.Format}}" data-access="{{.Access}}" data-stage="{{join .Stage}}">
+<details><summary>
+<span class="card-text"><span class="title">{{.Name}}</span>
+<span class="info">{{.Fit}}</span>
+<span class="meta">{{if .Location}}{{.Location}}{{else}}{{.Subject}}{{end}} · {{.Format}} · {{.Access}} · {{.Stages}}</span></span>
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</summary><div class="body">
+<p><strong>Try this</strong> &nbsp;{{.Try}}</p><p><strong>Check first</strong> &nbsp;{{.Caveat}}</p>
+{{template "source" .}}
+<div class="byline"><span class="hint">Reviewed {{.Date}}</span><a href="{{.Href}}">Resource page {{template "arrow"}}</a></div></div></details>
+<button data-save="{{.ID}}" aria-label="Save {{.Name}}" hidden></button>
+</article>{{end}}
+
+{{define "resource"}}<div class="narrow activity">
+<a class="back" href="{{if .Resource.Region}}/nearby/{{.Resource.Region}}/{{else}}/entries/{{end}}">{{template "arrow"}} {{if .Resource.Region}}{{region .Resource.Region}}{{else}}Library{{end}}</a>
+{{with .Resource}}
+<h1>{{.Name}}</h1>
+<p class="meta">{{if .Location}}{{.Location}} · {{end}}{{.Subject}} · {{.Format}} · {{.Access}} · {{.Stages}}</p>
+<p class="lead">{{.Fit}}</p>
+<div class="actions"><a class="primary" href="{{.URL}}" target="_blank" rel="noopener noreferrer" data-source-type="provider">Visit source {{template "out"}}</a>
+<button class="alt" data-save="{{.ID}}" data-label="Save" aria-label="Save {{.Name}}" hidden></button>{{template "share"}}</div>
+<div class="move"><div><h2>Try this</h2><p>{{.Try}}</p></div>
+<div><h2>Check first</h2><p>{{.Caveat}}</p></div></div>
+<div class="byline"><span class="hint">Reviewed {{.Date}} · Activities and stage suggestions are editorial.</span>
+{{if .Also}}<a href="{{.Also}}" data-source-type="provider" target="_blank" rel="noopener noreferrer">More details {{template "out"}}</a>{{end}}</div>
+{{end}}
+{{if .Archive}}<a href="/entries/{{.Resource.ID}}/">Earlier research &amp; cited facts {{template "arrow"}}</a>{{end}}
+{{if .Related}}<h2 class="minor">Explore further</h2>{{range .Related}}<a class="row" href="{{.Href}}">{{.Name}}{{template "arrow"}}</a>{{end}}{{end}}</div>{{end}}
+
+{{define "paths"}}<div class="narrow"><h1>Learning paths</h1><p class="sub">Start anywhere along a path, or compare different ways to work toward the same goal.</p>
+<div class="rows">{{range $i,$p:=.Catalog.Paths}}<a class="row" href="{{$p.Href}}"><i>{{indexNumber $i}}</i><span>{{$p.Title}}</span>{{template "arrow"}}</a>{{end}}</div></div>{{end}}
+{{define "path"}}<div class="narrow"><a class="back" href="/paths/">{{template "arrow"}} Learning paths</a><h1>{{.Path.Title}}</h1>
+<p class="sub">{{.Path.Description}}</p><div class="actions">{{template "share"}}<a href="/saved/">Compare saved options {{template "arrow"}}</a></div>
+<div class="rows sequence">{{range .Path.Resources}}{{template "card" (index $.Catalog.ByID .)}}{{end}}</div></div>{{end}}
+
+{{define "listing"}}<div class="narrow">
+{{if .Region}}<h1>Where can we go?</h1>
+<p class="sub">Check the provider’s schedule before heading out. Regional guides include neighboring towns.</p>
+<nav class="shelf group" aria-label="Region">{{range .Regions}}<a data-region href="/nearby/{{.ID}}/" {{if eq .ID $.Region}}aria-current="page"{{end}}>{{.Name}}</a>{{end}}</nav>
+{{else}}<h1>Find a resource</h1>
+<div class="trail shortcuts"><a href="/paths/year-plans/">Compare curricula {{template "arrow"}}</a><a href="/paths/">All learning paths {{template "arrow"}}</a><a href="/states/">State guide {{template "arrow"}}</a></div>
+{{end}}
+<div id="tools" hidden>
+<div class="bar"><input type="search" id="search" aria-label="Search resources" autocomplete="off" placeholder="{{if .Region}}Search this area{{else}}Search a topic, title or skill{{end}}"><button class="alt" id="filters" aria-controls="options" aria-expanded="false">Filters</button></div>
+<div id="options" class="filters" hidden>
+{{range .Filters}}<div><h2 class="filter-title">{{.Name}}</h2>
+<div class="group" role="group" aria-label="{{.Name}}" data-filter="{{.Key}}"><button data-value="" aria-pressed="true">Any</button>
+{{range .Choices}}<button data-value="{{.ID}}" aria-pressed="false">{{.Name}}</button>{{end}}</div></div>{{end}}</div></div>
+<div class="totals"><span role="status" id="count">{{len .Resources}} results</span><button id="clear" hidden>Clear filters</button></div>
+<div id="results">{{range .Resources}}{{template "card" .}}{{end}}</div>
+<div class="empty" id="empty" hidden><h2>No match in this selection</h2><p>Try another topic or widen the stage.</p>
+<div class="actions"><a class="primary" href="/entries/">All resources</a><a class="alt" href="/nearby/us/">US finders</a></div></div>
+</div>{{end}}
+
+{{define "about"}}<div class="narrow prose">
+<h1>A guide for the next step</h1>
+<p class="lead">You know your child. Start with something you’ve noticed and try one small activity together.</p>
+<h2>How we choose</h2>
+<p>We look for a practical starting point, an explanation a parent can check, and a reason a family might choose another option. We include free materials, paid programs and independent study. No one pays to be listed.</p>
+<p>Each listing links to a provider or publisher and gives the date we reviewed the information. That date refers to the source, not a hands-on product test. Our suggested activities, stages and time estimates are editorial judgments. Children can explore any stage.</p>
+<h2>Before you commit</h2>
+<p>Free activities may still need supplies. Mixed means part of the offer costs money. Prices and openings change, so confirm schedules, renewal terms and eligibility with the provider. Read a tool’s data policy before sharing a child’s work.</p>
+<p>The state guide preserves dated research and links to statutes and agencies. Check the current official source before relying on it.</p>
+<h2>Saving and sharing</h2>
+<p>This browser stores your bookmarks and theme. A shared list includes the public IDs of your selections. Anyone with its link can see those items. We don’t ask for a child’s name or address. Search runs on your device. We use limited error reporting and usage analytics that omit search text, query strings and shared lists.</p>
+<h2>Check our work</h2>
+<div class="actions"><a href="/guide.json">Guide data</a><a href="/dump.json">Reference data</a><a href="https://github.com/misty-step/winding-way" target="_blank" rel="noopener noreferrer">Source code {{template "out"}}</a></div>
+</div>{{end}}
+{{define "missing"}}<div class="narrow"><h1>That path ends here.</h1><p class="sub">We couldn’t find this page. Try a different starting point.</p><div class="actions"><a class="primary" href="/">Choose a step</a><a class="alt" href="/entries/">Browse the library</a></div></div>{{end}}

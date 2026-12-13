@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+/healthz
+  Content-Type: application/json
+  Cache-Control: no-store
+/version.json
+  Cache-Control: no-store

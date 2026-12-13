@@ -1,0 +1,119 @@
+[
+  {
+    "id": "first-stories",
+    "title": "From a first sound to a first story",
+    "description": "Follow interest and familiarity. Read aloud even after a child starts decoding words. The last two options offer different kinds of support.",
+    "resources": [
+      "reading-from-birth",
+      "barefoot-books-over-in-the-meadow",
+      "kindergarten-skills",
+      "ufli",
+      "khan-academy-kids",
+      "mentava",
+      "bookshare-accessible-books"
+    ]
+  },
+  {
+    "id": "number-theory",
+    "title": "From counting to number theory",
+    "description": "Start where the reasoning feels familiar. For the proof stage, switch from finding examples to explaining why a claim must hold. Lean is an optional detour.",
+    "resources": [
+      "mathical-book-prize-2026-picks",
+      "count-jack",
+      "factors-and-multiples",
+      "beast-academy-math-books",
+      "aops-introduction-to-number-theory",
+      "book-of-proof",
+      "lean-natural-number-game",
+      "mit-number-theory"
+    ]
+  },
+  {
+    "id": "nuclear-physics",
+    "title": "From atoms to nuclear physics",
+    "description": "After half-life, the next jump is substantial. Build calculus alongside mechanics, then work on fields, matrices and waves. Use MIT’s final syllabus as a readiness check.",
+    "resources": [
+      "build-a-nucleus",
+      "openstax-half-life-and-radiometric-dating",
+      "mit-18-01-single-variable-calculus",
+      "mit-8-01-classical-mechanics",
+      "mit-18-02-multivariable-calculus",
+      "mit-18-06-linear-algebra",
+      "mit-electricity-and-magnetism",
+      "mit-8-03-vibrations-and-waves",
+      "mit-nuclear-physics"
+    ]
+  },
+  {
+    "id": "making",
+    "title": "From a sketch to a working model",
+    "description": "Begin with directions a person can follow. Choose a digital project or a local workshop, then find other makers. Each stop is optional.",
+    "resources": [
+      "code-org-cs-fundamentals",
+      "microbit-create-ai",
+      "arcade-design-spot",
+      "playzeum-yuba-sutter",
+      "mosac-homeschool-days-and-design-lab",
+      "first-robotics-teams-events",
+      "harvard-cs50p-python"
+    ]
+  },
+  {
+    "id": "year-plans",
+    "title": "Compare year plans",
+    "description": "Start with the same sample week. Check adult teaching time, subjects left out and how each program handles science. The last two are California public school options with enrollment requirements.",
+    "resources": [
+      "build-your-library",
+      "bookshark",
+      "sonlight",
+      "core-knowledge-free-curriculum",
+      "koinonia-hybrid-academy",
+      "capital-city-school-independent-study",
+      "yuba-city-independence-academy"
+    ]
+  },
+  {
+    "id": "math-routines",
+    "title": "Choose a math routine",
+    "description": "What would your child do on a typical Tuesday? Compare a story problem, comic book, free lesson, guided practice and a sequenced course.",
+    "resources": [
+      "bedtime-math-daily-math",
+      "beast-academy-math-books",
+      "khan-academy",
+      "synthesis-tutor",
+      "goblins-for-parents",
+      "math-academy",
+      "math-circle-network"
+    ]
+  },
+  {
+    "id": "creative-arts",
+    "title": "Look, listen and tell a story",
+    "description": "Read a picture closely, draw an object, turn its shape into a beat or describe a scene with someone else. Then try a performance.",
+    "resources": [
+      "the-met-hokusais-great-wave",
+      "national-gallery-of-art-drawing-everyday-objects",
+      "ableton-learning-music",
+      "brave-writer-partnership-writing",
+      "library-of-congress-the-dust-bowl",
+      "folger-hamlets-opening-scene",
+      "folger-shakespeare-library-macbeth",
+      "yuba-sutter-youth-choir"
+    ]
+  },
+  {
+    "id": "bookshelf",
+    "title": "A family bookshelf",
+    "description": "Find a read-aloud, a bilingual counting book or a mystery to investigate. Check a library copy before buying a whole series.",
+    "resources": [
+      "the-first-days",
+      "lil-libros-las-posadas",
+      "barefoot-books-over-in-the-meadow",
+      "zoey-and-sassafras",
+      "greystone-kids-inside-in",
+      "mathical-book-prize-2026-picks",
+      "dolly-partons-imagination-library",
+      "bookshare-accessible-books"
+    ]
+  }
+]

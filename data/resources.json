@@ -1,0 +1,1478 @@
+[
+  {
+    "id": "4-h-county-clubs",
+    "name": "4-H County Clubs",
+    "url": "https://4-h.org/about/find/",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Community",
+    "access": "Varies",
+    "fit": "The 4-H directory connects families to county Extension offices for hands-on projects with other kids and teens.",
+    "try": "Select your state and county, then ask which clubs welcome beginners and what members made last term.",
+    "caveat": "The county handles enrollment. Confirm ages, fees and meeting dates with that office.",
+    "region": "us",
+    "location": "US directory",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "ableton-learning-music",
+    "name": "Ableton · Learning Music",
+    "url": "https://learningmusic.ableton.com/make-beats/make-beats.html",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Arts",
+    "format": "Tool",
+    "access": "Free",
+    "fit": "A browser grid lets a beginner hear their own drum pattern before learning to read music.",
+    "try": "Click a few squares to make a beat, then move just one note. Clap both versions.",
+    "caveat": "Needs a browser with JavaScript and sound.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "alpha-school",
+    "name": "Alpha School",
+    "url": "https://alpha.school/",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Paid",
+    "fit": "A private school network pairs academic software with in-person workshops and adult guides.",
+    "try": "Find the closest campus and ask for a sample day that shows how much time children spend on devices.",
+    "caveat": "This is a school commitment. Confirm the grades, campus status and tuition locally.",
+    "location": "Multiple US campuses",
+    "region": "more",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "aops-introduction-to-number-theory",
+    "name": "AoPS · Introduction to Number Theory",
+    "url": "https://artofproblemsolving.com/store/book/intro-number-theory",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Math",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "Mathew Crawford’s textbook opens each section with puzzles that lead into topics such as primes and modular arithmetic.",
+    "try": "Open the free sample and try one problem before reading the author’s solution.",
+    "caveat": "The author assumes basic algebra, including solving linear equations.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "arcade-design-spot",
+    "name": "Arcade Library · Design Spot",
+    "url": "https://www.saclibrary.org/explore-services/makerspaces",
+    "location": "Sacramento, CA",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Technology",
+    "format": "Place",
+    "access": "Free",
+    "fit": "Sacramento Public Library’s Tom Sanderson Design Spot gives young makers access to 3D printers and sewing equipment.",
+    "try": "Sketch a small name tag and ask staff how to turn it into a short print. Bring a paper version to work on while you wait.",
+    "caveat": "Kids need an adult and a library card to print. Printers are first come, first served, with same-day pickup.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "barefoot-books-over-in-the-meadow",
+    "name": "Barefoot Books · Over in the Meadow",
+    "url": "https://www.barefootbooks.com/singalongs/over-in-the-meadow",
+    "stage": [
+      "from-birth",
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Arts",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "A traditional song turned into a picture book for children who like repeated verses and animals.",
+    "try": "Sing one verse twice, then leave a gap for your child to supply a word or a movement.",
+    "caveat": "Check the edition if you want the accompanying audio and video.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "beast-academy-math-books",
+    "name": "Beast Academy · Math Books",
+    "url": "https://beastacademy.com/books",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Math",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "Comic guides and practice books turn elementary math into a series of hard puzzles for ages 6–13.",
+    "try": "Pick a sample page together. Ask which character’s strategy your child would borrow and why.",
+    "caveat": "Choose a level by the sample problems. A child may want a different level from their school grade.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bedtime-math-daily-math",
+    "name": "Bedtime Math · Daily Math",
+    "url": "https://bedtimemath.org/daily-math/",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Math",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "One daily story leads to questions at several levels so siblings can tackle the same topic together.",
+    "try": "Read today’s setup aloud. Let each child choose a question and draw how they got their answer.",
+    "caveat": "Topics change daily. Families looking for an ordered sequence will need another resource.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "book-of-proof",
+    "name": "Book of Proof",
+    "url": "https://richardhammack.github.io/BookOfProof/",
+    "stage": [
+      "high-school",
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Book",
+    "access": "Free",
+    "fit": "Richard Hammack’s free PDF helps a student turn a pattern they suspect into an argument that works every time.",
+    "try": "Read the direct proof section in chapter 4, then show why two odd numbers always add to an even number.",
+    "caveat": "If the symbols get in the way, start with chapter 2 on logic. Print editions cost extra.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bookshare-accessible-books",
+    "name": "Bookshare · Accessible books",
+    "url": "https://www.bookshare.org/help-and-learning-articles/which-students-qualify-for-a-free-bookshare-membership",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school",
+      "college"
+    ],
+    "subject": "Language",
+    "format": "Tool",
+    "access": "Free",
+    "fit": "Eligible U.S. students, including homeschoolers with qualifying print disabilities, can use an accessible digital library for assigned reading.",
+    "try": "Search for your next assigned novel and check the available reading formats before committing to a particular edition.",
+    "caveat": "Student status alone is insufficient. Bookshare requires confirmation of a qualifying disability.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bookshark",
+    "name": "BookShark · All-Subject Packages",
+    "url": "https://bookshark.com/about/faq",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Curriculum",
+    "access": "Paid",
+    "fit": "BookShark describes its four-day homeschool plan as faith-neutral. All-subject packages cover reading, history, language arts, math and science.",
+    "try": "Choose a history level by interest, then use the placement assessments for math and reading. Reserve day five for a co-op.",
+    "caveat": "The publisher leaves evolution and creationism out of its science and history programs.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "brave-writer-partnership-writing",
+    "name": "Brave Writer · Partnership Writing",
+    "url": "https://store.bravewriter.com/collections/core-products/products/partnership-writing-collection-one",
+    "stage": [
+      "elementary"
+    ],
+    "subject": "Language",
+    "format": "Curriculum",
+    "access": "Paid",
+    "fit": "Nine collaborative projects give children who tell lively stories a partner for getting those ideas onto paper.",
+    "try": "Try the mythical-creature guide. Take dictation as your child describes the animal, then trade roles to revise one detail.",
+    "caveat": "The adult writes alongside the child. Check the monthly PDF release schedule if you want a specific project.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "build-a-nucleus",
+    "name": "PhET · Build a Nucleus",
+    "url": "https://phet.colorado.edu/en/simulations/build-a-nucleus",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Science",
+    "format": "Tool",
+    "access": "Free",
+    "fit": "A visual simulation for students curious about why atoms of the same element can have different masses.",
+    "try": "Build a carbon nucleus with six protons and six neutrons. Add one neutron and see which labels change.",
+    "caveat": "Introduce protons and neutrons first. The picture is a model of a nucleus.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "build-your-library",
+    "name": "Build Your Library",
+    "url": "https://buildyourlibrary.com/frequently-asked-questions/",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Curriculum",
+    "access": "Paid",
+    "fit": "A secular year plan weaves literature, history, poetry, art and science together through shared reading and projects.",
+    "try": "Pick one level, then check the first month’s book list against your library catalog before buying the plan.",
+    "caveat": "Families source the books and add math separately. The science lessons include evolution.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "capital-city-school-independent-study",
+    "name": "Capital City School · Independent Study",
+    "url": "https://capitalcity.scusd.edu/about/independent-study-faq",
+    "location": "Sacramento, CA",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Curriculum",
+    "access": "Free",
+    "fit": "Sacramento City Unified’s K–12 independent study option pairs work outside the classroom with regular teacher contact and assessments.",
+    "try": "Look up the contact schedule for your child’s grade and ask the school how a typical week would fit your family’s routine.",
+    "caveat": "Confirm enrollment eligibility and travel time. The school requires on-campus unit assessments.",
+    "region": "sacramento",
+    "also": "https://capitalcity.scusd.edu/about",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "chicago-public-library-youmedia",
+    "name": "Chicago Public Library YOUmedia",
+    "url": "https://www.chipublib.org/austin-youmedia/",
+    "stage": [
+      "high-school"
+    ],
+    "subject": "Arts",
+    "format": "Place",
+    "access": "Free",
+    "fit": "At Chicago’s Austin branch, teens can use cameras, laptops and 3D printers with coaching from library staff.",
+    "try": "Bring a sketch of a small object and ask a staff member how to turn it into a printable model.",
+    "caveat": "Check the branch’s teen hours and allow time for a first-visit sign-up form.",
+    "region": "more",
+    "location": "Chicago, IL",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "code-org-cs-fundamentals",
+    "name": "Code.org · CS Fundamentals",
+    "url": "https://support.code.org/hc/en-us/articles/14961738901645-How-should-my-child-get-started-without-a-teacher",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Technology",
+    "format": "Curriculum",
+    "access": "Free",
+    "fit": "An introductory computer science course mixes programming puzzles with activities away from the screen.",
+    "try": "Draw a tiny grid and have your child give exact directions to move a counter to the corner. Run the instructions exactly as given.",
+    "caveat": "Some activities assume a classroom group. Take turns as programmer and computer at home.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "college-career-connection",
+    "name": "College Career Connection",
+    "url": "https://homeschool.asd20.org/programs/ccc/",
+    "stage": [
+      "high-school",
+      "college"
+    ],
+    "subject": "General",
+    "format": "Community",
+    "access": "Mixed",
+    "fit": "Colorado Springs’ Home School Academy pairs high school students taking college courses with a teacher for regular check-ins.",
+    "try": "Choose one college course and ask the academy to confirm eligibility, prerequisites and how the credit will count.",
+    "caveat": "The program covers tuition for eligible students. Families still pay college fees.",
+    "region": "more",
+    "location": "Colorado Springs, CO",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "core-knowledge-free-curriculum",
+    "name": "Core Knowledge · Free curriculum",
+    "url": "https://www.coreknowledge.org/download-free-curriculum/",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "General",
+    "format": "Curriculum",
+    "access": "Free",
+    "fit": "The download library includes grade-specific teacher and student materials across language arts, science, math, music, history and geography.",
+    "try": "Choose one unit and read the teacher guide’s materials list. Put just the first lesson on the calendar.",
+    "caveat": "Downloads require an adult to choose and prepare lessons. Printing and supplies can add cost.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "count-jack",
+    "name": "DREME · Count Jack Is Highest",
+    "url": "https://familymath.stanford.edu/activity/count-jack-is-the-highest/",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Math",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "Two to four players compare numbers with ordinary playing cards, with instructions in English and Spanish.",
+    "try": "Start with cards one through five, treating aces as ones. Flip a pair and ask how to tell which is larger.",
+    "caveat": "Add the special rule for jacks once comparing numbers feels easy.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "crocker-art-museum-kids-family",
+    "name": "Crocker Art Museum · Kids + Family",
+    "url": "https://www.crockerart.org/about/kids-family",
+    "location": "Sacramento, CA",
+    "stage": [
+      "from-birth",
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Arts",
+    "format": "Place",
+    "access": "Varies",
+    "fit": "The museum offers gallery walks for babies up to 18 months, storytime for preschoolers and family tours for children five and up.",
+    "try": "Look for Baby Loves Art or a family tour. Pick one painting and follow the colors that catch your child’s eye.",
+    "caveat": "Check the event date and admission terms. The baby walk allows strollers but excludes rear carriers.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "davis-math-circle",
+    "name": "Math Circle at UC Davis",
+    "url": "https://davismathcircle.wordpress.com/",
+    "location": "Davis, CA",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Math",
+    "format": "Community",
+    "access": "Varies",
+    "fit": "Confirm the current term before traveling. Volunteers at UC Davis describe problem-solving sessions mostly for grades 6–10.",
+    "try": "Look at the Activities page for themed story problems and ask the organizers about the current group before planning a trip.",
+    "caveat": "The public activity dates lack a year. Confirm that sessions are running and ask about fees.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "digital-inquiry-group-boston-massacre",
+    "name": "Digital Inquiry Group · Boston Massacre",
+    "url": "https://www.inquirygroup.org/history-lessons/boston-massacre",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Humanities",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A U.S. history lesson pairs conflicting pictures and firsthand accounts with student materials in English and Spanish.",
+    "try": "Compare the two illustrations before reading the accounts. Name one detail each artist chose to emphasize and ask who would benefit.",
+    "caveat": "An adult needs a free account to download the documents and teacher guide.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "dolly-partons-imagination-library",
+    "name": "Dolly Parton’s Imagination Library",
+    "url": "https://imaginationlibrary.com/usa/",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "Language",
+    "format": "Book",
+    "access": "Free",
+    "fit": "Participating communities mail enrolled children under five a book each month at no cost to the family.",
+    "try": "Check whether a local partner serves your area before filling out the application.",
+    "caveat": "A local partner must cover your address.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "effie-yeaw-nature-center",
+    "name": "Effie Yeaw Nature Center",
+    "url": "https://www.effieyeawnature.org/visit",
+    "location": "Carmichael, CA",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Science",
+    "format": "Place",
+    "access": "Varies",
+    "fit": "Families can use the trail map at Ancil Hoffman County Park to turn a walk into a wildlife observation project.",
+    "try": "Choose two stops along the trail. Make a tally of the bird calls you hear at each and compare the results.",
+    "caveat": "Drivers should enter from Tarshes Drive and California Avenue. Budget for parking unless you have a qualifying pass.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "factors-and-multiples",
+    "name": "Mathigon · Factors and Multiples",
+    "url": "https://mathigon.org/course/divisibility/factors-and-multiples",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Math",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A short interactive lesson for kids who know their times tables and wonder how to find every factor of a number.",
+    "try": "List the factor pairs of 42 together. Try 36 next and ask what happens in the middle.",
+    "caveat": "Review division with remainders first if the quiz feels like guesswork.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "first-robotics-teams-events",
+    "name": "FIRST Robotics Teams & Events",
+    "url": "https://www.firstinspires.org/team-event-search",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Technology",
+    "format": "Community",
+    "access": "Varies",
+    "fit": "A ZIP code search surfaces nearby FIRST LEGO League and robotics teams and competitions.",
+    "try": "Search Events first and look for a competition open to spectators. Have your child pick a robot to follow.",
+    "caveat": "Teams recruit independently. A listing does not guarantee an open seat.",
+    "region": "us",
+    "location": "US directory",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "folger-hamlets-opening-scene",
+    "name": "Folger · Hamlet’s Opening Scene",
+    "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Language",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A scene synopsis and the original text give readers an entry into Shakespeare through a ghost story.",
+    "try": "Take turns playing the guards. Read the opening exchange twice, once as a joke and once in fear.",
+    "caveat": "The text retains Shakespeare’s language. Read the synopsis first if the vocabulary slows things down.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "folger-shakespeare-library-macbeth",
+    "name": "Folger Shakespeare Library · Macbeth",
+    "url": "https://www.folger.edu/explore/shakespeares-works/macbeth/read/",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Language",
+    "format": "Book",
+    "access": "Free",
+    "fit": "The complete play, scene summaries and downloadable scripts suit a teen reading independently or a small group performing together.",
+    "try": "Divide the witches’ lines in the opening scene. Read it twice with different voices and ask which words make the second reading feel ominous.",
+    "caveat": "The text includes murder and disturbing scenes. Preview the play before assigning it to younger readers.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "goblins-for-parents",
+    "name": "Goblins for Parents",
+    "url": "https://goblins.com/parents",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Math",
+    "format": "Tool",
+    "access": "Paid",
+    "fit": "An interactive math tutor can work from an assignment and respond to the steps a learner draws or explains.",
+    "try": "Use a made-up fraction problem. Pause at the first hint and ask your child to finish it on paper.",
+    "caveat": "Study lists $8 per week and Speedrun $56 per week for the first child. Check renewal terms. Leave names and school details off uploads.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "greystone-kids-inside-in",
+    "name": "Greystone Kids · Inside In",
+    "url": "https://greystonebooks.com/collections/all/products/inside-in",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Science",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "X-ray photographs of plants and animals invite close looking, with a companion guide for parents and teachers.",
+    "try": "Cover a caption and ask which part of the animal gives away its identity. Compare your guess with the text.",
+    "caveat": "Preview the images first if a child finds skeletons unsettling.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "harvard-cs50p-python",
+    "name": "Harvard CS50P · Python",
+    "url": "https://cs50.harvard.edu/python/",
+    "stage": [
+      "high-school",
+      "college"
+    ],
+    "subject": "Technology",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Ten weeks of material take a beginning programmer from variables and functions to testing code and building a final project.",
+    "try": "Start with week 0 and write a program that asks for a name and prints a greeting.",
+    "caveat": "Materials are open. Submitting work for feedback requires an edX account.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "hmns-sugar-land-weekday-labs",
+    "name": "HMNS Sugar Land Weekday Labs",
+    "url": "https://sugarland.hmns.org/education/youth-family-opportunities/",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Science",
+    "format": "Place",
+    "access": "Paid",
+    "fit": "Homeschool groups in Sugar Land, Texas, can book hour-long museum labs for grades 1–8 using specimens, artifacts or equipment.",
+    "try": "Pick a topic in the school-year guide and poll your group on two possible dates before contacting the registrar.",
+    "caveat": "The museum charges a flat fee for up to 25 students, so group size changes the cost per family.",
+    "region": "more",
+    "location": "Sugar Land, TX",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "home-science-tools-introduction-to-chemistry",
+    "name": "Home Science Tools · Introduction to Chemistry",
+    "url": "https://www.homesciencetools.com/product/complete-introduction-to-chemistry-kit/",
+    "stage": [
+      "middle-school"
+    ],
+    "subject": "Science",
+    "format": "Activity",
+    "access": "Paid",
+    "fit": "A lab kit for grades six through eight includes a manual, equipment and materials for 27 hands-on investigations.",
+    "try": "Read the manual with an adult and choose one investigation. Set up a notebook page for a prediction, observations and a sketch.",
+    "caveat": "The kit contains chemicals and glassware. The manufacturer requires adult supervision.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "khan-academy",
+    "name": "Khan Academy · Homeschool guide",
+    "url": "https://support.khanacademy.org/hc/en-us/articles/36065978206221-How-can-I-use-Khan-Academy-to-homeschool-my-child",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Parents can combine lessons and practice in math, science, grammar, computing and more.",
+    "try": "Choose a single skill, try a practice question first and watch a lesson only where the reasoning breaks down.",
+    "caveat": "Parents still need to choose materials and set a pace. Extra tutoring services can cost money.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "khan-academy-kids",
+    "name": "Khan Academy Kids",
+    "url": "https://en.khanacademy.org/kids/pricing",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "General",
+    "format": "Tool",
+    "access": "Free",
+    "fit": "This free app offers books, math games and literacy lessons for children ages two to eight.",
+    "try": "Choose one book together and have your child retell a favorite scene after closing the app.",
+    "caveat": "The activities require a compatible device. School reporting tools are separate.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "kindergarten-skills",
+    "name": "Core Knowledge · Kindergarten Skills",
+    "url": "https://www.coreknowledge.org/free-resource/ckla-unit-01-kindergarten-skills/",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Language",
+    "format": "Curriculum",
+    "access": "Free",
+    "fit": "Ten lessons give adults a plan for drawing attention to sounds, words and the first strokes of handwriting.",
+    "try": "Open the Unit 1 teacher guide. Before the first worksheet, close your eyes together and name the sounds in the room.",
+    "caveat": "The lessons assume an adult teacher and need some preparation.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "koinonia-hybrid-academy",
+    "name": "Koinonia Hybrid Academy",
+    "url": "https://www.koinoniahybrid.org/",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Paid",
+    "fit": "This Catholic school in Nashville, Tennessee, combines two campus days with three family-led days using school lesson plans.",
+    "try": "Block out a sample week with Monday and Thursday on campus and name who will teach each home day.",
+    "caveat": "The 2026–27 tuition schedule covers pre-K3 through grade 6. Budget separately for books and uniforms.",
+    "region": "more",
+    "location": "Nashville, TN",
+    "also": "https://www.koinoniahybrid.org/tuition-and-fees",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lawrence-hall-of-science-outdoor-nature-lab",
+    "name": "Lawrence Hall of Science · Outdoor Nature Lab",
+    "url": "https://lawrencehallofscience.org/exhibits/outdoor-nature-lab/",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Science",
+    "format": "Place",
+    "access": "Paid",
+    "fit": "In Berkeley, children can choose a scavenger hunt or learn local plant names in Chochenyo.",
+    "try": "Pick up a sensory hunt. Sketch one plant and write down two details you would use to find it again.",
+    "caveat": "Check admission, lab hours and weather before the trip.",
+    "location": "Berkeley, CA",
+    "region": "bay-area",
+    "also": "https://lawrencehallofscience.org/visitors/plan-your-visit/",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lean-natural-number-game",
+    "name": "Lean · Natural Number Game",
+    "url": "https://leanprover-community.github.io/learn.html",
+    "stage": [
+      "high-school",
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Tool",
+    "access": "Free",
+    "fit": "Learners who enjoy programming can use the Lean proof assistant to check each step of a proof about ordinary arithmetic.",
+    "try": "Choose Natural Number Game under Hands-on approaches. Complete the first level and translate the proof back into plain words.",
+    "caveat": "Allow time to learn the commands. A keyboard makes this easier.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "library-of-congress-the-dust-bowl",
+    "name": "Library of Congress · The Dust Bowl",
+    "url": "https://blogs.loc.gov/teachers/2011/07/the-dust-bowl-an-iconic-catastrophe/",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Humanities",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A teacher’s guide uses photographs, interviews and songs to explore what American families experienced in the 1930s.",
+    "try": "Cover the caption on the photo of a farmer and his sons. Write down two observations and one guess before reading it.",
+    "caveat": "Some images depict families in distress. Preview them before sharing.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lil-libros-las-posadas",
+    "name": "Lil’ Libros · Las Posadas",
+    "url": "https://lillibros.com/collections/books/products/las-posadas",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "Math",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "An English–Spanish board book for families who want to count together through scenes from a holiday tradition.",
+    "try": "Point to the musicians one at a time. Count in one language, then turn back and count in the other.",
+    "caveat": "The focus is number words. A grown-up can add the story behind the celebration.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "math-academy",
+    "name": "Math Academy",
+    "url": "https://www.mathacademy.com/courses",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school",
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Course",
+    "access": "Paid",
+    "fit": "Adaptive courses span fourth-grade math through university subjects for learners comfortable reading on their own.",
+    "try": "Open the course list and ask your child to teach you one topic from the level just below their target.",
+    "caveat": "The first course expects multiplication through 12. The provider lists $49 per learner per month.",
+    "also": "https://www.mathacademy.com/",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "math-circle-network",
+    "name": "Math Circle Network",
+    "url": "https://mathcircles.org/map/",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Math",
+    "format": "Community",
+    "access": "Varies",
+    "fit": "The map helps families find a local or online group for kids who enjoy solving math problems together.",
+    "try": "Filter by school level and ask a nearby circle for a problem from its last meeting to try at dinner.",
+    "caveat": "Some groups serve teachers only. Check the student group’s current calendar before making plans.",
+    "region": "us",
+    "location": "US directory",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mathical-book-prize-2026-picks",
+    "name": "Mathical Book Prize · 2026 picks",
+    "url": "https://www.mathicalbooks.org/2026/02/2026-mathical-winners-announced/",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Math",
+    "format": "Book",
+    "access": "Varies",
+    "fit": "A curated list of stories and nonfiction with mathematical themes, from preschool counting to young adult fiction.",
+    "try": "Look for How Did You Count? at the library. Take turns finding different ways to count the same photograph.",
+    "caveat": "The list is free. Borrow or buy the individual books separately.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mentava",
+    "name": "Mentava",
+    "url": "https://www.mentava.com/mentava-trial",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Language",
+    "format": "Tool",
+    "access": "Paid",
+    "fit": "Guided iPad reading lessons and a separate coaching app suit families who want help directing early reading practice.",
+    "try": "Take the provider’s readiness check together before starting a trial. Decide which daily routine would make room for the lessons.",
+    "caveat": "The provider lists $500 per month after a 14-day trial. Check the renewal date and iPad requirements.",
+    "also": "https://www.mentava.com/",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "microbit-create-ai",
+    "name": "micro:bit CreateAI",
+    "url": "https://microbit.org/teach/lessons/first-lessons-with-microbit-createai/",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Technology",
+    "format": "Curriculum",
+    "access": "Mixed",
+    "fit": "Seven lessons let kids sort movement data, train a model to recognize gestures and test how well it works for another person.",
+    "try": "Try lesson 2 on paper. Sort the movement graphs and explain which clues you used.",
+    "caveat": "Lessons are free. Running the trained model on a device requires a micro:bit V2.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-18-01-single-variable-calculus",
+    "name": "MIT 18.01 · Single Variable Calculus",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Start calculus with change and slopes.",
+    "try": "Sketch the slope at two points on a curved distance graph and compare the speeds.",
+    "caveat": "Review functions, algebra and trigonometry first.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-18-02-multivariable-calculus",
+    "name": "MIT 18.02 · Multivariable Calculus",
+    "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Extend calculus to vectors and functions of several variables.",
+    "try": "Draw two arrows on graph paper and add them head to tail before trying the vector problems.",
+    "caveat": "Begin with single-variable calculus.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-18-06-linear-algebra",
+    "name": "MIT 18.06 · Linear Algebra",
+    "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Course",
+    "access": "Free",
+    "fit": "A route to the vectors and matrices used in advanced science.",
+    "try": "Solve two linear equations by drawing lines, then compare the picture to elimination.",
+    "caveat": "Use the relevant units as a companion to calculus. The full course is a substantial commitment.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-8-01-classical-mechanics",
+    "name": "MIT 8.01 · Classical Mechanics",
+    "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Science",
+    "format": "Course",
+    "access": "Free",
+    "fit": "A calculus-based introduction to motion, forces and energy.",
+    "try": "Draw the forces on a book lying on a table. Then sketch what changes when you tilt the surface.",
+    "caveat": "Study single-variable calculus alongside mechanics.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-8-03-vibrations-and-waves",
+    "name": "MIT 8.03 · Vibrations and Waves",
+    "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Science",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Video lectures take a student with college physics experience from simple oscillations to the wave behavior needed for advanced physics.",
+    "try": "Watch the first lecture on oscillators, then sketch how a swinging object’s position changes over time.",
+    "caveat": "Assumes mechanics, electromagnetism, multivariable calculus and some linear algebra.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-electricity-and-magnetism",
+    "name": "MIT 8.02 · Electricity and Magnetism",
+    "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Science",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Use fields to reason about electric and magnetic forces after studying mechanics.",
+    "try": "Sketch the field around a single positive charge. Predict what changes when a second charge appears.",
+    "caveat": "Review vectors and mechanics first and plan for multivariable calculus.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-nuclear-physics",
+    "name": "MIT 22.02 · Applied Nuclear Physics",
+    "url": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Science",
+    "format": "Course",
+    "access": "Free",
+    "fit": "Undergraduate lecture notes and problems connect the structure of nuclei and radioactive decay to quantum mechanics.",
+    "try": "Read the first lecture notes on nuclear notation. Explain how two isotopes of carbon differ using the symbols.",
+    "caveat": "MIT expects electricity and magnetism, waves, multivariable calculus and some linear algebra.",
+    "also": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/pages/syllabus/",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mit-number-theory",
+    "name": "MIT 18.781 · Theory of Numbers",
+    "url": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/",
+    "stage": [
+      "college"
+    ],
+    "subject": "Math",
+    "format": "Course",
+    "access": "Free",
+    "fit": "An undergraduate course with notes, problem sets and solutions for students ready to prove results about primes and divisibility.",
+    "try": "Try one problem from the first set. Write out the argument before opening the solution.",
+    "caveat": "MIT lists no formal prerequisites, but the homework asks for proofs from the outset.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mosac-homeschool-days-and-design-lab",
+    "name": "MOSAC · Homeschool Days and Design Lab",
+    "url": "https://visitmosac.org/learn/homeschool-programs/",
+    "location": "Sacramento, CA",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Science",
+    "format": "Place",
+    "access": "Varies",
+    "fit": "K–12 families can explore science labs and planetarium shows on Homeschool Days, and ages 10–13 can go deeper in a four-week maker workshop.",
+    "try": "Compare the museum’s next event theme with the Design Lab projects. Pick one question to investigate during the visit.",
+    "caveat": "Check event tickets and age limits separately. The maker workshop requires two hours a week for four weeks.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "museums-for-all",
+    "name": "Museums for All",
+    "url": "https://museums4all.org/for-visitors/",
+    "stage": [
+      "from-birth",
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Varies",
+    "fit": "Families with a SNAP EBT card can find free or reduced admission at participating US museums.",
+    "try": "Use the museum finder, pick one exhibit your child can explore and check whether you need a timed ticket.",
+    "caveat": "Bring a SNAP EBT card and photo ID. Ask the museum before relying on other forms of eligibility.",
+    "region": "us",
+    "location": "US directory",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "national-gallery-of-art-drawing-everyday-objects",
+    "name": "National Gallery of Art · Drawing Everyday Objects",
+    "url": "https://www.nga.gov/educational-resources/lesson-drawing-everyday-objects",
+    "stage": [
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Arts",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A middle-school studio lesson explores six ways to draw the same still life using pencil marks.",
+    "try": "Arrange a mug beside an apple. Make one drawing with outlines and another with crosshatching, then compare where the objects look roundest.",
+    "caveat": "Set aside six sheets of paper or divide one large sheet into six spaces. Keep the objects in place between sketches.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "national-park-service-junior-rangers",
+    "name": "National Park Service Junior Rangers",
+    "url": "https://www.nps.gov/kids/parks-with-junior-ranger-programs.htm",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Humanities",
+    "format": "Place",
+    "access": "Varies",
+    "fit": "The state directory connects families to Junior Ranger activities at historic sites, national parks and monuments.",
+    "try": "Filter by state and choose a historic site. Ask your child to find one object that tells you who lived there.",
+    "caveat": "Check the park’s own page for booklet pickup, visitor center hours and entrance fees.",
+    "region": "us",
+    "location": "US directory",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "northridge-park",
+    "name": "Born Learning at Northridge Park",
+    "location": "Yuba City, CA",
+    "url": "https://www.sutterkids.org/untied-way-born-learning-programs",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Free",
+    "fit": "Ten signs at Yuba City’s Northridge Park give caregivers ideas for playing and talking with young children on a walk.",
+    "try": "Start at Clark Avenue and Northridge Drive. Pick one sign, name a sound for your baby or let a preschooler lead a listening walk.",
+    "caveat": "The walk is self-guided. The separate six-workshop series for caregivers of children from birth to five requires enrollment.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "openstax-half-life-and-radiometric-dating",
+    "name": "OpenStax · Half-Life and Radiometric Dating",
+    "url": "https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating",
+    "stage": [
+      "high-school"
+    ],
+    "subject": "Science",
+    "format": "Book",
+    "access": "Free",
+    "fit": "A high school physics chapter connects the math of radioactive decay to the question of how old an object is.",
+    "try": "Draw a graph starting with 80 units of a sample. Mark how much remains after one, two and three half-lives.",
+    "caveat": "The later calculations use exponents. Start with the graph if the algebra is new.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "pbs-kids-bubbles-in-the-wind",
+    "name": "PBS KIDS · Bubbles in the Wind",
+    "url": "https://www.pbs.org/parents/crafts-and-experiments/bubbles-in-the-wind",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Science",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A short outdoor investigation for a child who wonders how we know air is moving.",
+    "try": "Predict where a bubble will go beside a wall and out in the open. Test both spots and draw arrows.",
+    "caveat": "Bring a bubble wand and solution. On a still day, compare your results with a breezier day.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "playzeum-yuba-sutter",
+    "name": "Playzeum Yuba-Sutter",
+    "location": "Yuba City, CA",
+    "url": "https://www.yubasutterplay.org/visit",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Paid",
+    "fit": "Children can build with blocks, make art and play in a miniature city at this hands-on center in Yuba City.",
+    "try": "Build a bridge together and see how far apart you can move its supports before it falls.",
+    "caveat": "Adults also pay admission. Check the separate homeschool program page for organized classes.",
+    "region": "yuba-city",
+    "also": "https://www.yubasutterplay.org/homeschool",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "reading-from-birth",
+    "name": "Reading Rockets · Reading from birth",
+    "url": "https://www.readingrockets.org/topics/activities/articles/reading-tips-parents-babies",
+    "stage": [
+      "from-birth"
+    ],
+    "subject": "Language",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "A new parent can start sharing language on day one with a voice, a familiar song or a single picture.",
+    "try": "During a change, sing a line you know. Pause, listen and echo any sound your baby makes.",
+    "caveat": "Follow the baby’s cues. One verse or one page can be plenty.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "recess-live-classes",
+    "name": "Recess Academy · Live classes",
+    "url": "https://recess.gg/school/catalog",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Community",
+    "access": "Paid",
+    "fit": "Online classes at Recess Academy bring learners together for projects in subjects such as engineering, music and game design.",
+    "try": "Find a project your child wants to finish and compare available sections by grade and meeting time.",
+    "caveat": "This is a school catalog. Confirm enrollment, tuition, meeting times and eligibility before planning on any single class.",
+    "also": "https://recess.gg/school/tuition",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sacramento-city-college",
+    "name": "Sacramento City College · Dual Enrollment",
+    "url": "https://scc.losrios.edu/dual-enrollment",
+    "location": "Sacramento, CA",
+    "stage": [
+      "high-school",
+      "college"
+    ],
+    "subject": "General",
+    "format": "Course",
+    "access": "Varies",
+    "fit": "High school students ready for college coursework can apply to study at Sacramento City College while staying in high school.",
+    "try": "Choose one class, check its prerequisites and show the Special Admit steps to your school official.",
+    "caveat": "Check age or grade eligibility, school recommendation and parent consent. Some fees can remain even with a tuition waiver.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sacramento-county-4-h-project-clubs",
+    "name": "Sacramento County 4-H · Project Clubs",
+    "url": "https://ucanr.edu/site/sacramento-4-h/4-h-club-projects",
+    "location": "Sacramento County, CA",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Community",
+    "access": "Paid",
+    "fit": "Local 4-H clubs offer guided projects for ages 5–19 in areas ranging from sewing to construction and animal care.",
+    "try": "Pick one skill to learn and find a club listing it. Ask what a beginner would make and when the project group meets.",
+    "caveat": "Confirm this year’s projects and age limits with the club. Supplies may cost extra, and fee assistance may be available.",
+    "region": "sacramento",
+    "also": "https://ucanr.edu/site/sacramento-4-h/4-h-club-program",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sacramento-early-learning",
+    "name": "Sacramento Public Library · Early Learning",
+    "url": "https://www.saclibrary.org/explore-services/early-learning",
+    "location": "Sacramento, CA",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "Language",
+    "format": "Community",
+    "access": "Free",
+    "fit": "Families can start at birth with baby storytimes, board book kits and playgroups at library branches.",
+    "try": "Borrow a Read Together with Your Baby kit or learn one rhyme from Baby Storytime at Home and sing it at bath time.",
+    "caveat": "Check your branch calendar for the age group and reserve kits ahead.",
+    "region": "sacramento",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "science-snacks",
+    "name": "Exploratorium · Science Snacks",
+    "url": "https://www.exploratorium.edu/snacks",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Science",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "Instructions and photos turn familiar materials into home experiments on light, motion, sound and more.",
+    "try": "Choose one question, check the materials list and make a prediction before reading the explanation.",
+    "caveat": "Activities span a wide range of ages. Choose one that fits your materials and available adult help.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sf-state-math-circle",
+    "name": "SF State Math Circle",
+    "url": "https://www.sfmathcircle.org/sf-state",
+    "stage": [
+      "elementary"
+    ],
+    "subject": "Math",
+    "format": "Community",
+    "access": "Paid",
+    "fit": "Small groups at San Francisco State University tackle mathematical games and puzzles with peers.",
+    "try": "Look at the public class for grades 2–5. Try a puzzle together before committing to the series.",
+    "caveat": "Confirm the term dates, grade range, fees and financial aid before registering.",
+    "location": "San Francisco, CA",
+    "region": "bay-area",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sfpl-storytime",
+    "name": "San Francisco Public Library Storytime",
+    "url": "https://sfpl.org/kids/kids/events/storytime-sfpl",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "Language",
+    "format": "Place",
+    "access": "Free",
+    "fit": "San Francisco librarians share songs, rhymes and books with babies, toddlers, preschoolers and their caregivers.",
+    "try": "Find a baby session at a nearby branch and take one rhyme home to sing during diaper changes.",
+    "caveat": "Branches run different age groups and schedules. Look for a family session if siblings are coming.",
+    "region": "bay-area",
+    "location": "San Francisco, CA",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sonlight",
+    "name": "Sonlight · Third Grade All-Subjects",
+    "url": "https://www.sonlight.com/pages/3rd-grade-curriculum",
+    "stage": [
+      "elementary"
+    ],
+    "subject": "General",
+    "format": "Curriculum",
+    "access": "Paid",
+    "fit": "A Christian homeschool year combines Bible study, history and family read-alouds with language arts, math and science.",
+    "try": "Compare the History, Bible and Literature package with All-Subjects. Check whether the default math and reading levels suit your child.",
+    "caveat": "Plan for an adult to lead the readings and discussions. The smaller package leaves out math and science.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sutter-county-museum",
+    "name": "Sutter County Museum",
+    "location": "Yuba City, CA",
+    "url": "https://www.suttercountymuseum.org/about",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Humanities",
+    "format": "Place",
+    "access": "Free",
+    "fit": "Permanent exhibits in Yuba City explore the Nisenan people, agriculture and the communities of the Yuba–Sutter region.",
+    "try": "Pick an object in the farming exhibit and sketch the job it helped someone do. What would you use today?",
+    "caveat": "The museum warns that staffing can cause unexpected closures. Call the day you plan to visit.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sutter-imagination-library",
+    "name": "Sutter County Imagination Library",
+    "location": "Yuba City, CA",
+    "url": "https://www.sutterkids.org/imagination-library",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "Language",
+    "format": "Book",
+    "access": "Free",
+    "fit": "Dolly Parton’s Imagination Library mails a free book each month to enrolled children in Yuba City and across Sutter County from birth until their fifth birthday.",
+    "try": "Sign up with your Sutter County address. While you wait, borrow The Little Engine That Could and invent a train sound together.",
+    "caveat": "Allow 8–12 weeks for the first book. Families across the river in Yuba County have a separate program.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sutter-wildlife-refuge",
+    "name": "Sutter National Wildlife Refuge · February to June",
+    "location": "Sutter, CA",
+    "url": "https://www.fws.gov/locations/sutter-national-wildlife-refuge/hiking",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Science",
+    "format": "Place",
+    "access": "Free",
+    "fit": "Seasonal trails south of Sutter let families compare birds in trees along the water with those in open wetlands.",
+    "try": "During the open season, spend five minutes in each habitat and tally birds by sight or sound. Compare the counts.",
+    "caveat": "Trails normally open February 15 through June 30 only. Check refuge alerts before visiting.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "sutter-yuba-4-h-clubs",
+    "name": "Sutter–Yuba 4-H Clubs",
+    "location": "Yuba City, CA",
+    "url": "https://ucanr.edu/county/cooperative-extension-sutter-yuba-counties/how-join-4-h",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Community",
+    "access": "Paid",
+    "fit": "The University of California’s Yuba City office connects ages 5–18 with local project clubs, including Feather River and Sutter Buttes.",
+    "try": "Open the club list and ask two leaders which projects a first-year member could join near home.",
+    "caveat": "Check the project’s age limits and meeting place. County fair eligibility has a separate deadline.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "synthesis-tutor",
+    "name": "Synthesis Tutor",
+    "url": "https://www.synthesis.com/tutor",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Math",
+    "format": "Tool",
+    "access": "Paid",
+    "fit": "Interactive math sessions for ages 5–11 suit children who want to move objects and see number relationships.",
+    "try": "Try a fractions lesson, then fold a piece of paper to show the same idea away from the screen.",
+    "caveat": "A trial leads to paid plans. Compare the renewal terms and the amount of live help.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "the-crucible-youth-classes",
+    "name": "The Crucible Youth Classes",
+    "url": "https://www.thecrucible.org/classes/youth-classes/",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Arts",
+    "format": "Place",
+    "access": "Paid",
+    "fit": "At this Oakland, California, workshop, ages 8–18 can try making a print, shaping clay or building a gadget.",
+    "try": "Look through the options for your child’s age and let them choose a project they want to bring home.",
+    "caveat": "Age limits are strict. Local families can apply for full or partial scholarships.",
+    "region": "bay-area",
+    "location": "Oakland, CA",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "the-first-days",
+    "name": "The Collective Book Studio · The First Days",
+    "url": "https://thecollectivebook.studio/products/the-first-days",
+    "stage": [
+      "from-birth"
+    ],
+    "subject": "Arts",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "This board book pairs spare black-and-white art with words about the experience of welcoming a baby.",
+    "try": "Look at one spread together. Trace a shape with your finger as you talk about it.",
+    "caveat": "The pictures are abstract. For naming everyday objects, choose a photo book.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "the-met-hokusais-great-wave",
+    "name": "The Met · Hokusai’s Great Wave",
+    "url": "https://www.metmuseum.org/art/collection/search/45434",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "Arts",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "The museum’s image of Hokusai’s woodblock print gives families a way to study perspective and scale together.",
+    "try": "Find Mount Fuji. Sketch the same scene with the mountain twice as large and compare how the wave feels.",
+    "caveat": "This is a single collection entry. Bring paper and a pencil for the drawing.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "ufli",
+    "name": "UFLI · Home practice and decodable stories",
+    "url": "https://ufli.education.ufl.edu/foundations/printable-resources/",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Language",
+    "format": "Activity",
+    "access": "Free",
+    "fit": "The University of Florida offers printable letter tiles and short passages keyed to specific phonics lessons.",
+    "try": "Build a word from a familiar passage with the paper tiles. Swap one letter and read the new word together.",
+    "caveat": "Match the passage to sounds your child has learned. Grade alone is a rough guide.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "yuba-city-independence-academy",
+    "name": "Yuba City Independence Academy",
+    "location": "Yuba City, CA",
+    "url": "https://alt.ycusd.org/Independent-Study-Program/index.html",
+    "stage": [
+      "elementary",
+      "middle-school",
+      "high-school"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Free",
+    "fit": "Yuba City Unified’s K–12 independent study program includes live teacher contact, with frequency set by grade.",
+    "try": "Request a family conference and ask for a sample week that marks teacher meetings and parent-led work.",
+    "caveat": "The district page describes health-related enrollment. Check eligibility with the school before planning a switch.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "yuba-college",
+    "name": "Yuba College Dual Enrollment",
+    "location": "Marysville, CA",
+    "url": "https://yc.yccd.edu/admissions/highschool/",
+    "stage": [
+      "high-school",
+      "college"
+    ],
+    "subject": "General",
+    "format": "Place",
+    "access": "Mixed",
+    "fit": "High school students who have completed eighth grade can apply for part-time college courses through Yuba College in Marysville.",
+    "try": "Pick one course and check prerequisites, campus and how it would count toward high school graduation.",
+    "caveat": "Eligible students get fee waivers. Homeschool and charter families should check the extra documents and registration priority.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "yuba-county-library-story-time-craft",
+    "name": "Yuba County Library Story Time & Craft",
+    "location": "Marysville, CA",
+    "url": "https://www.yuba.gov/departments/library/programs.php",
+    "stage": [
+      "from-birth",
+      "early-years"
+    ],
+    "subject": "Language",
+    "format": "Place",
+    "access": "Varies",
+    "fit": "The library in Marysville pairs a story with a craft for families with children from birth through age five.",
+    "try": "Register with the library and ask which book is on the program so you can read it again at home.",
+    "caveat": "Registration is required. The program page lists no fee or session times, so check before going.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "yuba-sutter-youth-choir",
+    "name": "Yuba Sutter Youth Choir",
+    "location": "Marysville, CA",
+    "url": "https://yubasutterarts.org/our-projects/youth-programs/yuba-sutter-youth-choir/",
+    "stage": [
+      "elementary",
+      "middle-school"
+    ],
+    "subject": "Arts",
+    "format": "Community",
+    "access": "Varies",
+    "fit": "Music educators teach ages 7–14 to sing together at the Burrows Theater in Marysville, working toward a group performance.",
+    "try": "Check the arts calendar for a choir session and ask whether a new singer can observe a rehearsal.",
+    "caveat": "The program description gives no upcoming dates or fees. Confirm both with Yuba Sutter Arts & Culture.",
+    "region": "yuba-city",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "zoey-and-sassafras",
+    "name": "The Innovation Press · Zoey and Sassafras",
+    "url": "https://www.theinnovationpress.com/zoeyandsassafrasseries",
+    "stage": [
+      "early-years",
+      "elementary"
+    ],
+    "subject": "Science",
+    "format": "Book",
+    "access": "Paid",
+    "fit": "These illustrated chapter books follow a girl who investigates the troubles of magical creatures and keeps a science journal.",
+    "try": "Read Dragons and Marshmallows aloud. Stop at the first mystery and sketch what you would test in Zoey’s place.",
+    "caveat": "Early readers may need a grown-up to read the chapters aloud.",
+    "checked": "2026-12-12"
+  }
+]
