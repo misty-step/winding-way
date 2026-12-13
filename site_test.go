@@ -148,3 +148,13 @@ func TestDirectory(t *testing.T) {
 		t.Error("orphaned highlight accepted")
 	}
 }
+
+func TestMainNavigation(t *testing.T) {
+	_, files := buildPages(t)
+	for path, section := range map[string]string{"index.html": "/", "resources/mentava/index.html": "/", "entries/index.html": "/", "paths/index.html": "/paths/", "paths/number-theory/index.html": "/paths/", "nearby/yuba-city/index.html": "/nearby/", "saved/index.html": "/saved/"} {
+		nav := strings.Split(string(files[path]), "</nav>")[0]
+		if strings.Count(nav, "aria-current=") != 1 || !strings.Contains(nav, `href="`+section+`" aria-current="page"`) {
+			t.Errorf("incorrect navigation for %s", path)
+		}
+	}
+}

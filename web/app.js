@@ -77,6 +77,7 @@
   function announce(text) {
     clearTimeout(removeNotice);
     notice.textContent = text;
+    notice.getAnimations?.().forEach((motion) => { motion.currentTime = 0; });
     removeNotice = setTimeout(() => {
       notice.textContent = "";
     }, 3300);
@@ -150,6 +151,11 @@
       count.textContent = "(" + saved.length + ")";
     for (const button of document.querySelectorAll("[data-save]")) {
       const active = saved.includes(button.dataset.save);
+      if (
+        !button.hidden &&
+        button.getAttribute("aria-pressed") === String(active)
+      )
+        continue;
       button.hidden = false;
       button.classList.add("save");
       button.dataset.itemName ??= (

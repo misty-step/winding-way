@@ -454,3 +454,12 @@
     gap: 4px;
   }
 }
+@media (min-width:871px) {
+ .topics {top:88px;max-height:calc(100dvh - 100px);overflow-y:auto}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .lookup {transition:box-shadow .2s,transform .2s}
+ .lookup:focus-within {box-shadow:0 6px 26px #0003;transform:translateY(-2px)}
+ .directory-hero .vista {animation:dawn .75s ease-out}
+ @keyframes dawn {from {opacity:.48;transform:translateY(8px)}}
+}

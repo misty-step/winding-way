@@ -193,3 +193,10 @@
     overflow-wrap: anywhere;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .ww-notice:not(:empty) { animation: acknowledge 3.3s both; }
+  @keyframes acknowledge {
+    0%, 100% { opacity: 0; translate: 0 8px; }
+    6%, 91% { opacity: 1; translate: 0 0; }
+  }
+}

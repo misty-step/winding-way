@@ -49,6 +49,7 @@ func identity() release {
 }
 
 type page struct {
+	Section string
 	release
 	Area, Title, Description, URL, Analytics, AnalyticsHost string
 	Home, Browse, Private                                   bool
@@ -127,6 +128,13 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		path := "/" + strings.TrimSuffix(file, "index.html")
 		p := shell
 		p.Title, p.Description, p.Area, p.Body, p.URL = title, desc, area, body, base+path
+		p.Section = area
+		switch {
+		case strings.HasPrefix(path, "/paths/"):
+			p.Section = "paths"
+		case area == "library" || area == "home" || area == "reference":
+			p.Section = "discover"
+		}
 		if p.Description == "" {
 			p.Description = "Find one practical learning activity, book, course or community for your child, from birth through college."
 		}

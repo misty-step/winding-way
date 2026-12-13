@@ -58,12 +58,28 @@
     );
   }
   function expand(open) {
+    if (more.getAttribute("aria-expanded") === String(open)) return;
     more.parentElement.classList.toggle("expanded", open);
     more.setAttribute("aria-expanded", open);
     more.textContent = open ? "Fewer topics" : "More topics";
-    if (open) topics.slice(5).forEach((t, i) => reveal(t, i));
+    if (open && matchMedia("(max-width:870px)").matches)
+      topics.slice(5).forEach((t, i) => reveal(t, i));
   }
-  more.onclick = () => expand(more.getAttribute("aria-expanded") !== "true");
+  more.onclick = () => {
+    const panel = more.parentElement;
+    const height = panel.offsetHeight;
+    expand(more.getAttribute("aria-expanded") !== "true");
+    if (!reduced.matches && panel.animate) {
+      panel.getAnimations().forEach((a) => a.cancel());
+      panel.animate(
+        [
+          { height: height + "px", overflow: "clip" },
+          { height: panel.offsetHeight + "px", overflow: "clip" },
+        ],
+        { duration: 220, easing: "ease-out" },
+      );
+    }
+  };
   const on = (btn, active) => btn.setAttribute("aria-pressed", active);
   let region = "sacramento",
     current = topics[0];
@@ -109,41 +125,51 @@
     $("no-results").hidden = !!rows.length;
     $("result-count").textContent =
       rows.length + (rows.length === 1 ? " resource" : " resources");
+    if (animate) reveal($("collection-title"));
     if (animate) rows.slice(0, 5).forEach((r, i) => reveal(r.row, i));
   }
   function select(btn, scroll = false) {
     search.value = "";
-    on(free, false);
     current = btn;
-    if (topics.indexOf(btn) > 4) expand(true);
-    else expand(false);
-    // Search terms never leave the page. Only public collection names are linked.
-    if (location.protocol !== "file:")
-      history.replaceState(
-        null,
-        "",
-        "#" +
-          btn.dataset.topic +
-          (btn.dataset.topic === "places" ? "/" + region : ""),
-      );
+    expand(topics.indexOf(btn) > 4);
+    const hash =
+      "#" +
+      btn.dataset.topic +
+      (btn.dataset.topic === "places" ? "/" + region : "");
+    if (location.hash !== hash) history.pushState(null, "", hash);
     refresh();
+    const heading = $("collection-title");
     if (
       scroll ||
+      heading.getBoundingClientRect().top < 90 ||
       (matchMedia("(max-width:870px)").matches && topics.indexOf(btn) > 4)
     ) {
-      $("collection-title").scrollIntoView({
+      heading.scrollIntoView({
         block: "start",
         behavior: reduced.matches ? "instant" : "smooth",
       });
     }
   }
-  function loadTopic() {
+  function loadTopic(animate = false) {
     const [topic, place] = location.hash.slice(1).split("/");
     current = topics.find((t) => t.dataset.topic === topic) || topics[0];
     if (locations.some((b) => b.dataset.local === place)) region = place;
     expand(topics.indexOf(current) > 4);
-    refresh(false);
+    search.value = "";
+    refresh(animate);
   }
+  // Keep Discover useful when the reader is far below the search field.
+  document.querySelector(".top nav a").addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (scrollY > 100) {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+      if (e.detail === 0) search.focus({ preventScroll: true });
+    }
+  });
   topics.forEach((btn) => (btn.onclick = () => select(btn)));
   locations.forEach(
     (btn) =>
@@ -152,13 +178,20 @@
         select(current);
       }),
   );
-  $("more").onclick = $("reset-all").onclick = () =>
-    select(topics.at(-1), true);
+  $("more").onclick = () => select(topics.at(-1), true);
+  $("reset-all").onclick = () => {
+    on(free, false);
+    $("more").click();
+  };
   free.onclick = () => {
     on(free, free.getAttribute("aria-pressed") !== "true");
     refresh();
   };
-  $("reset").onclick = () => select(current);
+  $("reset").onclick = () => {
+    on(free, false);
+    search.value = "";
+    refresh();
+  };
   $("clear-search").onclick = () => {
     search.value = "";
     refresh();
@@ -183,6 +216,6 @@
     },
     true,
   );
-  window.addEventListener("hashchange", loadTopic);
+  window.addEventListener("hashchange", () => loadTopic(true));
   loadTopic();
 })();

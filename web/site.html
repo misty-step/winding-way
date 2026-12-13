@@ -31,10 +31,10 @@
 <header><div class="top wrap">
 <a class="brand" href="/">Winding Way</a>
 <nav aria-label="Main">
-<a href="/" {{if eq .Area "discover"}}aria-current="page"{{end}}>Discover</a>
-<a href="/nearby/" {{if eq .Area "local"}}aria-current="page"{{end}}>Nearby</a>
-<a href="/paths/" {{if eq .Area "library"}}aria-current="page"{{end}}>Paths</a>
-<a href="/saved/" {{if eq .Area "saved"}}aria-current="page"{{end}}>Saved <span data-count></span></a>
+<a href="/" {{if eq .Section "discover"}}aria-current="page"{{end}}>Discover</a>
+<a href="/nearby/" {{if eq .Section "local"}}aria-current="page"{{end}}>Nearby</a>
+<a href="/paths/" {{if eq .Section "paths"}}aria-current="page"{{end}}>Paths</a>
+<a href="/saved/" {{if eq .Section "saved"}}aria-current="page"{{end}}>Saved <span data-count></span></a>
 </nav>
 <button id="theme" hidden aria-label="Change theme"></button>
 </div></header>
@@ -120,7 +120,7 @@
 <div class="rows sequence">{{range .Path.Resources}}{{template "card" (index $.Catalog.ByID .)}}{{end}}</div></div>{{end}}
 
 {{define "listing"}}<div class="narrow">
-{{if .Region}}<h1>Where can we go?</h1>
+{{if .Region}}<h1>Nearby learning programs</h1>
 <p class="sub">Check the provider’s schedule before heading out. Regional guides include neighboring towns.</p>
 <nav class="shelf group" aria-label="Region">{{range .Regions}}<a data-region href="/nearby/{{.ID}}/" {{if eq .ID $.Region}}aria-current="page"{{end}}>{{.Name}}</a>{{end}}</nav>
 {{else}}<h1>Find a resource</h1>

@@ -169,7 +169,8 @@ footer {
 .top nav a:hover {
   color: #ffe0a3;
 }
-.top nav [aria-current="page"]:after {
+.top nav a:after {
+  transform:scaleX(0);
   content: "";
   position: absolute;
   bottom: 0;
@@ -177,6 +178,7 @@ footer {
   width: 100%;
   background: #f6c78b;
 }
+.top nav a:is([aria-current],:hover,:focus-visible):after {transform:scaleX(1)}
 .top #theme {
   color: #fff1ca;
 }
@@ -730,7 +732,7 @@ textarea {
   top: -120px;
   background: var(--paper);
   padding: 0.6rem 1rem;
-  z-index: 2;
+  z-index: 20;
 }
 .skip:focus {
   top: 0;
@@ -1000,3 +1002,34 @@ footer nav a:hover {
   font: 1.15rem/1.52 var(--serif);
 }
 .copy-prompt { color: var(--accent); font-weight: 620; }
+
+@media screen and (min-height: 420px) {
+  header {position:sticky;top:0;z-index:12;box-shadow:0 1px 0 #ffffff12}
+  html {scroll-padding-top:86px}
+}
+@media screen and (max-width:810px) and (min-height:420px) {
+  header {top:calc(-44px - 12px)}
+  html {scroll-padding-top:62px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  header {view-transition-name:masthead}
+  .top nav a[aria-current]:after {view-transition-name:active-tab}
+  ::view-transition-group(*) {animation-duration:220ms;animation-timing-function:ease-out}
+  ::view-transition-old(root),::view-transition-new(root) {animation-duration:155ms}
+  .top nav a:after {transition:transform .2s ease-out}
+  .top nav a,.row,.group a,.group button,.primary,.alt,.save,.topics button,.locations button,#free {
+    transition:color .16s,background-color .18s,border-color .18s,transform .16s ease-out
+  }
+  .row .arrow,.provider svg {transition:transform .2s ease-out}
+  .row:hover .arrow {transform:translateX(4px)}
+  .provider a:hover svg {transform:translate(2px,-2px)}
+  .save:active,.topics button:active,#free:active {transform:scale(.95)}
+  .ww-item,#saved-rows table,#options:not([hidden]) {animation:rise .21s ease-out}
+  @keyframes rise {from {opacity:.45;transform:translateY(6px)}}
+  @supports (interpolate-size:allow-keywords) {
+    details {interpolate-size:allow-keywords}
+    details::details-content {block-size:0;overflow:clip;opacity:0;transition:block-size .25s cubic-bezier(.22,.72,.25,1),opacity .18s,content-visibility .25s allow-discrete}
+    details[open]::details-content {block-size:auto;opacity:1}
+  }
+}

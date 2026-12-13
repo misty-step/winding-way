@@ -5,3 +5,5 @@ A night walk through the California foothills. The masthead and illustrated ridg
 The title, reading position and controls stay steady when possible. A short ease-out brings new results into view. Chevrons turn on open and bookmarks respond to a tap. Reduced motion skips the transitions. A single disclosure keeps the footer quiet.
 
 Georgia headings and activity text, system sans for instructions. Ink #162d38 on warm paper #f9f7ef, deep green #096554 for action, amber #92510e for step numbers. Night mode uses #f6efdd over #0c1c27 with sea green #89ddbe and warm #f1bd82. The sky remains #102638 in both modes.
+
+The main navigation stays in reach on long lists. On phones the brand scrolls away while the four destinations stay visible. The active underline follows the destination, including detail pages. A topic change brings the results back into view. Disclosures ease open and closed, and movement between pages keeps the masthead steady.
