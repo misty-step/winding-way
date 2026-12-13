@@ -1012,11 +1012,9 @@ footer nav a:hover {
   html {scroll-padding-top:62px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  @view-transition {navigation:auto}
-  header {view-transition-name:masthead}
-  .top nav a[aria-current]:after {view-transition-name:active-tab}
-  ::view-transition-group(*) {animation-duration:220ms;animation-timing-function:ease-out}
-  ::view-transition-old(root),::view-transition-new(root) {animation-duration:155ms}
+  main {animation:rise .22s cubic-bezier(.2,.78,.2,1)}
+  .top nav a[aria-current]:after {animation:underline .23s ease-out}
+  @keyframes underline {from {transform:scaleX(.15);opacity:.3}}
   .top nav a:after {transition:transform .2s ease-out}
   .top nav a,.row,.group a,.group button,.primary,.alt,.save,.topics button,.locations button,#free {
     transition:color .16s,background-color .18s,border-color .18s,transform .16s ease-out
