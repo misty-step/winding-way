@@ -32,6 +32,8 @@ func Stage(id string) string  { return Label(Stages, id) }
 func Region(id string) string { return Label(Regions, id) }
 
 type Resource struct {
+	Price    string   `json:"price,omitempty"`
+	Prompt   string   `json:"prompt,omitempty"`
 	ID       string   `json:"id"`
 	Name     string   `json:"name"`
 	URL      string   `json:"url"`
@@ -48,6 +50,12 @@ type Resource struct {
 	Checked  string   `json:"checked"`
 }
 
+func (r Resource) Cost() string {
+	if r.Price != "" {
+		return r.Price
+	}
+	return r.Access
+}
 func (r Resource) Href() string { return "/resources/" + r.ID + "/" }
 func (r Resource) Stages() string {
 	var out []string
@@ -224,7 +232,7 @@ type Item struct {
 func (c *Catalog) Items() map[string]Item {
 	m := map[string]Item{}
 	for _, r := range c.Resources {
-		m[r.ID] = Item{r.Name, r.Format, r.Subject, r.Access, r.Fit, r.Try, r.Caveat, r.URL, r.Href(), "", r.Date(), r.Location}
+		m[r.ID] = Item{r.Name, r.Format, r.Subject, r.Cost(), r.Fit, r.Try, r.Caveat, r.URL, r.Href(), "", r.Date(), r.Location}
 	}
 	for _, s := range c.Steps {
 		r := c.ByID[s.Source]
@@ -241,7 +249,7 @@ func (c *Catalog) Search(q Query) []Resource {
 		if q.Stage != "" && !slices.Contains(r.Stage, q.Stage) || q.Region != "" && r.Region != q.Region || q.Subject != "" && !strings.EqualFold(q.Subject, r.Subject) || q.Format != "" && !strings.EqualFold(q.Format, r.Format) || q.Access != "" && !strings.EqualFold(q.Access, r.Access) {
 			continue
 		}
-		hay := strings.ToLower(strings.Join([]string{r.Name, r.Subject, r.Format, r.Location, r.Stages(), r.Access, r.Fit, r.Try, r.Caveat}, " "))
+		hay := strings.ToLower(strings.Join([]string{r.Name, r.Subject, r.Format, r.Location, r.Prompt, r.Stages(), r.Access, r.Fit, r.Try, r.Caveat}, " "))
 		if slices.ContainsFunc(strings.Fields(strings.ToLower(q.Text)), func(w string) bool { return !strings.Contains(hay, w) }) {
 			continue
 		}

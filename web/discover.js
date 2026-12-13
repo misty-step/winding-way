@@ -1,0 +1,188 @@
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const search = $("lookup"),
+    list = $("choices"),
+    free = $("free"),
+    more = $("other-topics");
+  const topics = [...document.querySelectorAll("[data-topic]")],
+    locations = [...document.querySelectorAll("[data-local]")];
+  const records = [...list.children].map((row) => {
+    const d = row.dataset;
+    const label = row.querySelector(".rname").textContent;
+    const tags = topics
+      .filter((t) => t.dataset.ids.split(" ").includes(d.key))
+      .map(
+        (t) =>
+          t.textContent +
+          " " +
+          (t.dataset.topic === "baby" ? "newborn infant first books" : ""),
+      )
+      .join(" ");
+    return {
+      row,
+      key: d.key,
+      title: label.toLowerCase(),
+      text: [
+        label,
+        tags,
+        d.region,
+        d.subject,
+        d.kind,
+        d.access,
+        d.key,
+        row.querySelector(".fit").textContent,
+        row.querySelector(".place")?.textContent,
+        row.querySelector(".prompt")?.textContent,
+      ]
+        .join(" ")
+        .replaceAll("-", " ")
+        .toLowerCase(),
+    };
+  });
+  const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+  function reveal(el, i = 0) {
+    if (reduced.matches || !el.animate) return;
+    el.getAnimations().forEach((a) => a.cancel());
+    el.animate(
+      [
+        { opacity: 0.58, transform: "translateY(6px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      {
+        duration: 195,
+        delay: i * 15,
+        fill: "backwards",
+        easing: "cubic-bezier(.2,.78,.2,1)",
+      },
+    );
+  }
+  function expand(open) {
+    more.parentElement.classList.toggle("expanded", open);
+    more.setAttribute("aria-expanded", open);
+    more.textContent = open ? "Fewer topics" : "More topics";
+    if (open) topics.slice(5).forEach((t, i) => reveal(t, i));
+  }
+  more.onclick = () => expand(more.getAttribute("aria-expanded") !== "true");
+  const on = (btn, active) => btn.setAttribute("aria-pressed", active);
+  let region = "sacramento",
+    current = topics[0];
+  function refresh(animate = true) {
+    const q = search.value.trim().toLowerCase().replaceAll("-", " ");
+    const words = q.split(/\s+/);
+    const onlyFree = free.getAttribute("aria-pressed") === "true";
+    const d = current.dataset,
+      nearby = !q && d.topic === "places";
+    const order = d.ids.trim().split(/\s+/);
+    topics.forEach((b) => on(b, !q && b === current));
+    locations.forEach((b) => on(b, b.dataset.local === region));
+
+    document.querySelector(".locations").hidden = !nearby;
+    $("collection-title").textContent = q ? "Search results" : d.title;
+    $("intro").textContent = q
+      ? "Searching every collection, including local programs."
+      : d.intro;
+    $("clear-search").hidden = !search.value;
+    $("reset").hidden = !q && !onlyFree;
+    $("more").hidden = !!q || d.topic === "all";
+    const rows = records.filter((r) => {
+      if (onlyFree && r.row.dataset.access !== "Free") return false;
+      if (q)
+        return words.every((w) =>
+          w === "ai" ? /\bai\b/.test(r.text) : r.text.includes(w),
+        );
+      if (nearby) return r.row.dataset.region === region;
+      return d.topic === "all" || order.includes(r.key);
+    });
+    if (q)
+      rows.sort(
+        (a, b) => Number(b.title.includes(q)) - Number(a.title.includes(q)),
+      );
+    else if (d.topic !== "all")
+      rows.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+    for (const detail of list.querySelectorAll("details[open]")) {
+      detail.open = false;
+      updateLabel(detail);
+    }
+    list.replaceChildren(...rows.map((r) => r.row));
+    document.dispatchEvent(new Event("winding:results"));
+    $("no-results").hidden = !!rows.length;
+    $("result-count").textContent =
+      rows.length + (rows.length === 1 ? " resource" : " resources");
+    if (animate) rows.slice(0, 5).forEach((r, i) => reveal(r.row, i));
+  }
+  function select(btn, scroll = false) {
+    search.value = "";
+    on(free, false);
+    current = btn;
+    if (topics.indexOf(btn) > 4) expand(true);
+    else expand(false);
+    // Search terms never leave the page. Only public collection names are linked.
+    if (location.protocol !== "file:")
+      history.replaceState(
+        null,
+        "",
+        "#" +
+          btn.dataset.topic +
+          (btn.dataset.topic === "places" ? "/" + region : ""),
+      );
+    refresh();
+    if (
+      scroll ||
+      (matchMedia("(max-width:870px)").matches && topics.indexOf(btn) > 4)
+    ) {
+      $("collection-title").scrollIntoView({
+        block: "start",
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+    }
+  }
+  function loadTopic() {
+    const [topic, place] = location.hash.slice(1).split("/");
+    current = topics.find((t) => t.dataset.topic === topic) || topics[0];
+    if (locations.some((b) => b.dataset.local === place)) region = place;
+    expand(topics.indexOf(current) > 4);
+    refresh(false);
+  }
+  topics.forEach((btn) => (btn.onclick = () => select(btn)));
+  locations.forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        region = btn.dataset.local;
+        select(current);
+      }),
+  );
+  $("more").onclick = $("reset-all").onclick = () =>
+    select(topics.at(-1), true);
+  free.onclick = () => {
+    on(free, free.getAttribute("aria-pressed") !== "true");
+    refresh();
+  };
+  $("reset").onclick = () => select(current);
+  $("clear-search").onclick = () => {
+    search.value = "";
+    refresh();
+    search.focus();
+  };
+  search.oninput = () => refresh(false);
+  search.onkeydown = (e) => {
+    if (e.key === "Enter") list.querySelector("summary")?.focus();
+  };
+  function updateLabel(detail) {
+    const label = detail.querySelector(".decision");
+    label.firstChild.nodeValue = detail.open
+      ? "Close details"
+      : detail.querySelector(".prompt")
+        ? "Details & AI prompt"
+        : "See details";
+  }
+  list.addEventListener(
+    "toggle",
+    (e) => {
+      if (e.target.tagName === "DETAILS") updateLabel(e.target);
+    },
+    true,
+  );
+  window.addEventListener("hashchange", loadTopic);
+  loadTopic();
+})();

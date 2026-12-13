@@ -1,8 +1,10 @@
 # Winding Way
 
-A parent who recognizes what a child can do or wonders about leaves with one practical next step. Home educators, hybrid families and families supplementing school use the same guide. A stage is a starting point. It never locks a child out of an interest, from talking with a newborn through university number theory and nuclear physics.
+A parent discovers a book, program, course or tool that opens a door for their child. The first visit answers what exists, who it suits, what it costs, what the parent has to do and where to look next. A useful next step might be a readiness check, a free alternative, an application or a sample chapter. Home educators, hybrid families and families supplementing school can browse without identifying a child or choosing a grade.
 
-A step gives an activity, time estimate, easier variation and a visible cue for going further. A family can move from that step to a source, a longer path or nearby help. Show the prerequisites between a child's question and a university course. The library also stands alone for families comparing a whole year. It distinguishes purchase terms, teaching responsibilities, readiness and access constraints, with a useful action and primary link for each option.
+Put early reading, advanced math, AI tutoring and general courses in view immediately. Group recommendations by purpose. A child can start at different points in different subjects. Name prerequisites and provider age restrictions when they change the decision. A family with a new baby finds free books and library services from birth. Give parents practical ways to use AI with their own materials, test the answer and protect personal details.
+
+Use a warm editorial voice. Explain why a resource might matter. Attribute provider claims and flag commitments before a trial. Suggested activities are optional supporting material. Never require a scripted exchange, a progress report or a series of questions to reach a resource.
 
 The first local guides cover Sacramento and Yuba City and their surrounding communities, followed by the San Francisco Bay Area. National finders and examples serve other regions. Clearly distinguish locations, program eligibility and availability. Present costs and dates as observations with review dates and keep family activities separate from provider claims. Flag changed or stale facts for rechecking before publication.
 

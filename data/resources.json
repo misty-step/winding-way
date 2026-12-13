@@ -101,8 +101,8 @@
     "subject": "Arts",
     "format": "Book",
     "access": "Paid",
-    "fit": "A traditional song turned into a picture book for children who like repeated verses and animals.",
-    "try": "Sing one verse twice, then leave a gap for your child to supply a word or a movement.",
+    "fit": "A picture book based on a traditional counting song, with animals to spot on every page.",
+    "try": "Look for the singalong edition if you’d like to hear the tune and follow the pictures together.",
     "caveat": "Check the edition if you want the accompanying audio and video.",
     "checked": "2026-12-12"
   },
@@ -405,9 +405,9 @@
     "subject": "Language",
     "format": "Book",
     "access": "Free",
-    "fit": "Participating communities mail enrolled children under five a book each month at no cost to the family.",
-    "try": "Check whether a local partner serves your area before filling out the application.",
-    "caveat": "A local partner must cover your address.",
+    "fit": "A monthly book in the mail, free from birth to age five in participating communities. It’s an easy way to start a home library.",
+    "try": "Look up your address in the US program finder. It will point you to the local group that handles enrollment.",
+    "caveat": "Funding is local. Two families in neighboring towns may have different options.",
     "checked": "2026-12-12"
   },
   {
@@ -498,7 +498,7 @@
   },
   {
     "id": "goblins-for-parents",
-    "name": "Goblins for Parents",
+    "name": "Goblins",
     "url": "https://goblins.com/parents",
     "stage": [
       "elementary",
@@ -508,10 +508,12 @@
     "subject": "Math",
     "format": "Tool",
     "access": "Paid",
-    "fit": "An interactive math tutor can work from an assignment and respond to the steps a learner draws or explains.",
-    "try": "Use a made-up fraction problem. Pause at the first hint and ask your child to finish it on paper.",
-    "caveat": "Study lists $8 per week and Speedrun $56 per week for the first child. Check renewal terms. Leave names and school details off uploads.",
-    "checked": "2026-12-12"
+    "fit": "An AI math tutor that can work through the homework your child already has. They can draw a step or explain their thinking as they go.",
+    "try": "Try one problem from a recent assignment. You’ll learn more from seeing how it handles a wrong turn than from watching it solve an easy one.",
+    "caveat": "Study costs $8 a week for the first child. Speedrun costs $56 a week. Check which plan follows the 14-day trial and leave names off uploads.",
+    "checked": "2026-12-12",
+    "price": "From $8/week",
+    "prompt": "I got 2/5 + 1/3 = 3/8. Ask me one question that will help me spot the mistake. Wait for my answer before you offer another hint."
   },
   {
     "id": "greystone-kids-inside-in",
@@ -580,7 +582,7 @@
   },
   {
     "id": "khan-academy",
-    "name": "Khan Academy · Homeschool guide",
+    "name": "Khan Academy",
     "url": "https://support.khanacademy.org/hc/en-us/articles/36065978206221-How-can-I-use-Khan-Academy-to-homeschool-my-child",
     "stage": [
       "elementary",
@@ -590,9 +592,9 @@
     "subject": "General",
     "format": "Course",
     "access": "Free",
-    "fit": "Parents can combine lessons and practice in math, science, grammar, computing and more.",
-    "try": "Choose a single skill, try a practice question first and watch a lesson only where the reasoning breaks down.",
-    "caveat": "Parents still need to choose materials and set a pace. Extra tutoring services can cost money.",
+    "fit": "Free lessons and practice across math, science, grammar and more. A good first stop if one missing skill is holding up a bigger project.",
+    "try": "Look for the skill by name, such as equivalent fractions. Try a practice problem to see whether the explanation or the practice is more useful.",
+    "caveat": "You choose the pace and sequence. The core courses are free. The optional Khanmigo tutor is a separate subscription.",
     "checked": "2026-12-12"
   },
   {
@@ -728,11 +730,12 @@
     "subject": "Math",
     "format": "Course",
     "access": "Paid",
-    "fit": "Adaptive courses span fourth-grade math through university subjects for learners comfortable reading on their own.",
-    "try": "Open the course list and ask your child to teach you one topic from the level just below their target.",
-    "caveat": "The first course expects multiplication through 12. The provider lists $49 per learner per month.",
+    "fit": "An adaptive math course for independent readers who know their times tables through 12. The course list goes all the way to university math.",
+    "try": "Look over the first course, then use the diagnostic to see which skills your child can skip and where they have gaps.",
+    "caveat": "The subscription covers one learner. If you just want help with a single topic, Khan Academy is a free place to start.",
     "also": "https://www.mathacademy.com/",
-    "checked": "2026-12-12"
+    "checked": "2026-12-12",
+    "price": "$49/month"
   },
   {
     "id": "math-circle-network",
@@ -774,7 +777,7 @@
   {
     "id": "mentava",
     "name": "Mentava",
-    "url": "https://www.mentava.com/mentava-trial",
+    "url": "https://www.mentava.com/readiness-check",
     "stage": [
       "early-years",
       "elementary"
@@ -782,11 +785,12 @@
     "subject": "Language",
     "format": "Tool",
     "access": "Paid",
-    "fit": "Guided iPad reading lessons and a separate coaching app suit families who want help directing early reading practice.",
-    "try": "Take the provider’s readiness check together before starting a trial. Decide which daily routine would make room for the lessons.",
-    "caveat": "The provider lists $500 per month after a 14-day trial. Check the renewal date and iPad requirements.",
-    "also": "https://www.mentava.com/",
-    "checked": "2026-12-12"
+    "fit": "Short iPad lessons take preschoolers from learning letter sounds to blending them into words. Mentava also offers coaching for parents.",
+    "try": "Start with the readiness check. Mentava says most children start around 3½ to 5 and most families spend 15 to 30 minutes a day practicing together.",
+    "caveat": "The 14-day trial converts to a $500 monthly subscription. If you’d prefer to teach from a printed lesson, look at Core Knowledge and UFLI first.",
+    "also": "https://www.mentava.com/mentava-trial",
+    "checked": "2026-12-12",
+    "price": "$500/month"
   },
   {
     "id": "microbit-create-ai",
@@ -1070,7 +1074,7 @@
   },
   {
     "id": "reading-from-birth",
-    "name": "Reading Rockets · Reading from birth",
+    "name": "Reading Rockets · Choosing books for babies",
     "url": "https://www.readingrockets.org/topics/activities/articles/reading-tips-parents-babies",
     "stage": [
       "from-birth"
@@ -1078,9 +1082,9 @@
     "subject": "Language",
     "format": "Activity",
     "access": "Free",
-    "fit": "A new parent can start sharing language on day one with a voice, a familiar song or a single picture.",
-    "try": "During a change, sing a line you know. Pause, listen and echo any sound your baby makes.",
-    "caveat": "Follow the baby’s cues. One verse or one page can be plenty.",
+    "fit": "Wondering what your baby might enjoy looking at? This short guide explains what makes a picture easy to see and why board books are handy for little hands.",
+    "try": "The section on baby-friendly books is a helpful place to start before you browse the library shelves.",
+    "caveat": "This is a free guide for parents. It covers sharing books and language from birth. For a structured phonics program, browse Early reading.",
     "checked": "2026-12-12"
   },
   {
@@ -1142,7 +1146,7 @@
   },
   {
     "id": "sacramento-early-learning",
-    "name": "Sacramento Public Library · Early Learning",
+    "name": "Sacramento Public Library · Baby book kits",
     "url": "https://www.saclibrary.org/explore-services/early-learning",
     "location": "Sacramento, CA",
     "stage": [
@@ -1152,9 +1156,9 @@
     "subject": "Language",
     "format": "Community",
     "access": "Free",
-    "fit": "Families can start at birth with baby storytimes, board book kits and playgroups at library branches.",
-    "try": "Borrow a Read Together with Your Baby kit or learn one rhyme from Baby Storytime at Home and sing it at bath time.",
-    "caveat": "Check your branch calendar for the age group and reserve kits ahead.",
+    "fit": "Borrow four board books at once. The library puts the sets together, so you can discover which books your baby enjoys before buying any.",
+    "try": "Look for “Kits for Babies” on the library page. You can browse the five sets in English or Spanish and check which ones are ready to borrow.",
+    "caveat": "Check the pickup branch and availability. If getting out of the house is tricky right now, the library also has Baby Storytime at Home videos.",
     "region": "sacramento",
     "checked": "2026-12-12"
   },
@@ -1257,9 +1261,9 @@
     "subject": "Language",
     "format": "Book",
     "access": "Free",
-    "fit": "Dolly Parton’s Imagination Library mails a free book each month to enrolled children in Yuba City and across Sutter County from birth until their fifth birthday.",
-    "try": "Sign up with your Sutter County address. While you wait, borrow The Little Engine That Could and invent a train sound together.",
-    "caveat": "Allow 8–12 weeks for the first book. Families across the river in Yuba County have a separate program.",
+    "fit": "Live in Yuba City or elsewhere in Sutter County? You can sign up from birth for a free book in the mail every month until your child turns five.",
+    "try": "Use the Sutter County enrollment form. Once you’ve signed up, the books keep coming without another trip to the library.",
+    "caveat": "Allow 8 to 12 weeks for the first book. If you live in Yuba County, use the national program finder to check your address.",
     "region": "yuba-city",
     "checked": "2026-12-12"
   },
@@ -1314,10 +1318,11 @@
     "subject": "Math",
     "format": "Tool",
     "access": "Paid",
-    "fit": "Interactive math sessions for ages 5–11 suit children who want to move objects and see number relationships.",
-    "try": "Try a fractions lesson, then fold a piece of paper to show the same idea away from the screen.",
-    "caveat": "A trial leads to paid plans. Compare the renewal terms and the amount of live help.",
-    "checked": "2026-12-12"
+    "fit": "For children who like to see how math works. An AI tutor uses puzzles and objects they can move on screen to explore ideas like fractions.",
+    "try": "Try the sample with your child. Watch how the tutor explains a second way to solve the same problem.",
+    "caveat": "Synthesis designs the lessons for ages 5 to 11. After the seven-day trial, a family plan for up to seven children costs $29 a month or $119 a year.",
+    "checked": "2026-12-12",
+    "price": "$29/month per family"
   },
   {
     "id": "the-crucible-youth-classes",
@@ -1340,7 +1345,7 @@
   },
   {
     "id": "the-first-days",
-    "name": "The Collective Book Studio · The First Days",
+    "name": "The First Days · A board book",
     "url": "https://thecollectivebook.studio/products/the-first-days",
     "stage": [
       "from-birth"
@@ -1348,9 +1353,9 @@
     "subject": "Arts",
     "format": "Book",
     "access": "Paid",
-    "fit": "This board book pairs spare black-and-white art with words about the experience of welcoming a baby.",
-    "try": "Look at one spread together. Trace a shape with your finger as you talk about it.",
-    "caveat": "The pictures are abstract. For naming everyday objects, choose a photo book.",
+    "fit": "Bold black-and-white pictures and a story about welcoming a baby make this a lovely first book to share.",
+    "try": "Preview the artwork on the publisher’s page to see whether it’s a book you’d enjoy reading again.",
+    "caveat": "The illustrations are abstract. If you’re looking for familiar faces and objects, you may prefer a photo book.",
     "checked": "2026-12-12"
   },
   {
@@ -1372,7 +1377,7 @@
   },
   {
     "id": "ufli",
-    "name": "UFLI · Home practice and decodable stories",
+    "name": "UFLI · Free phonics printables",
     "url": "https://ufli.education.ufl.edu/foundations/printable-resources/",
     "stage": [
       "early-years",
@@ -1381,9 +1386,9 @@
     "subject": "Language",
     "format": "Activity",
     "access": "Free",
-    "fit": "The University of Florida offers printable letter tiles and short passages keyed to specific phonics lessons.",
-    "try": "Build a word from a familiar passage with the paper tiles. Swap one letter and read the new word together.",
-    "caveat": "Match the passage to sounds your child has learned. Grade alone is a rough guide.",
+    "fit": "The University of Florida has short stories matched to the letter sounds a child already knows. It’s a useful way to find something they can read themselves.",
+    "try": "Look for the printable resources that match the last phonics lesson your child understood. The letter tiles and passages are especially useful at home.",
+    "caveat": "The printables are free. They work best alongside a set of lessons, since you’ll need to choose which sounds to practice next.",
     "checked": "2026-12-12"
   },
   {
@@ -1474,5 +1479,68 @@
     "try": "Read Dragons and Marshmallows aloud. Stop at the first mystery and sketch what you would test in Zoey’s place.",
     "caveat": "Early readers may need a grown-up to read the chapters aloud.",
     "checked": "2026-12-12"
+  },
+  {
+    "id": "khanmigo",
+    "url": "https://www.khanmigo.ai/parents",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school",
+      "college"
+    ],
+    "subject": "General",
+    "format": "Tool",
+    "access": "Paid",
+    "checked": "2026-12-12",
+    "name": "Khanmigo",
+    "fit": "If your family already uses Khan Academy, its AI tutor can give hints inside a lesson. A parent account lets you review the conversations.",
+    "caveat": "Khan Academy lists $4 per month or $44 per year before tax. Check eligibility for the family plan in your country.",
+    "try": "Look at the parent plan and try a lesson your child found difficult. Check whether the hint helps them do the next problem on their own.",
+    "price": "$4/month",
+    "prompt": "I’m working on percentages. I know 10% of 60 is 6. Help me work out 15% by asking one question at a time, then give me a different example to try on my own."
+  },
+  {
+    "id": "chatgpt-study",
+    "url": "https://openai.com/index/chatgpt-study-mode/",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school",
+      "college"
+    ],
+    "subject": "General",
+    "format": "Tool",
+    "access": "Mixed",
+    "checked": "2026-12-12",
+    "name": "ChatGPT · Study mode",
+    "fit": "Get help working out why a child is stuck. As the parent, you can rehearse an explanation or ask for a sequence of hints before sitting down together.",
+    "caveat": "Use your own account for preparation and leave personal details out. Check the math yourself. An AI can confidently suggest the wrong explanation.",
+    "try": "Use a problem you can check. Ask for one hint, then close the screen and see whether a similar problem makes sense without help.",
+    "price": "Free option",
+    "prompt": "A learner thinks 1/8 is bigger than 1/6 because 8 is bigger than 6. Give me two possible reasons for the confusion and a question that distinguishes them. Then wait. Don’t give me a lesson yet."
+  },
+  {
+    "id": "gemini-notebook",
+    "url": "https://notebook.google/",
+    "stage": [
+      "early-years",
+      "elementary",
+      "middle-school",
+      "high-school",
+      "college"
+    ],
+    "subject": "General",
+    "format": "Tool",
+    "access": "Varies",
+    "checked": "2026-12-12",
+    "name": "Gemini Notebook",
+    "fit": "Turn a chapter or a few articles you’ve chosen into practice questions. Useful when a child has read widely and you’d like to know what stuck.",
+    "caveat": "Available features and limits depend on your account. Keep personal school records out. Ask for the supporting passage and read it yourself.",
+    "try": "Use a public reading you’ve already checked. Generate questions, then compare the answer key with the original passage before using it.",
+    "price": "Check plan",
+    "prompt": "Using only these sources, write three questions about the main idea. Include one that asks for an inference and one that compares two claims. Put the answers at the end with the supporting section for each. Say if the text is inconclusive."
   }
 ]

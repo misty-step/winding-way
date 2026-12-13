@@ -118,3 +118,33 @@ func TestMarkupEscaping(t *testing.T) {
 		t.Fatal("configured analytics missing")
 	}
 }
+
+func TestDirectory(t *testing.T) {
+	c, files := buildPages(t)
+	home := string(files["index.html"])
+	for _, s := range []string{`data-topic="baby"`, `data-topic="ai"`, `data-topic="advanced"`, `data-topic="places"`, `id="lookup"`, `class="copy-prompt"`, `src="/discover.js"`, `href="/discover.css"`} {
+		if !strings.Contains(home, s) {
+			t.Errorf("directory missing %s", s)
+		}
+	}
+	if strings.Contains(home, "Choose a stage") || strings.Contains(string(files["steps/sing-and-wait/index.html"]), "Sing one line") {
+		t.Error("old starting instructions still present")
+	}
+	if strings.Count(home, `class="choice"`) != len(c.Resources) {
+		t.Error("directory must include every resource")
+	}
+	groups, err := collections(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"mentava", "math-academy", "goblins-for-parents", "khan-academy", "synthesis-tutor"} {
+		r := c.ByID[id]
+		if !strings.Contains(" "+groups[0].Picks+" ", " "+id+" ") || !strings.Contains(home, r.Cost()) || c.Items()[id].Access != r.Cost() {
+			t.Errorf("missing highlight or price for %s", id)
+		}
+	}
+	delete(c.ByID, "mentava")
+	if _, err := collections(c); err == nil {
+		t.Error("orphaned highlight accepted")
+	}
+}

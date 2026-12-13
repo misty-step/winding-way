@@ -1,0 +1,54 @@
+{{define "search"}}
+<div class="directory-hero"><div class="wrap">
+<img src="/foothills.svg" class="vista" width="900" height="320" alt="">
+<h1>Find learning resources</h1>
+<p>Books, courses, tutors and local programs, from birth through college.</p>
+<noscript><style>.lookup,.topics,.select-head,#intro,.result-meta,#more{display:none}.directory{display:block}</style></noscript>
+<div class="lookup" data-primary-task role="search">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" placeholder="Find a name, skill or place" aria-label="Search all resources" id="lookup" autocomplete="off">
+<button id="clear-search" aria-label="Clear search" hidden>Clear</button>
+</div></div></div>{{end}}
+{{define "discover"}}
+<div class="directory">
+<nav class="topics" aria-label="Collections">
+{{range .Collections}}<button data-topic="{{.ID}}" data-title="{{.Title}}" data-intro="{{.Intro}}" data-ids="{{.Picks}}" aria-pressed="{{if eq .ID "picks"}}true{{else}}false{{end}}">{{.Name}}</button>{{end}}
+<button id="other-topics" aria-expanded="false">More topics</button>
+</nav>
+<section class="selection" aria-labelledby="collection-title">
+<div class="select-head"><h2 id="collection-title">Worth a look</h2>
+<button id="free" aria-pressed="false">Free only</button></div>
+<p id="intro">{{(index .Collections 0).Intro}}</p>
+<div class="locations" aria-label="Choose region" role="group" hidden>
+{{range .Regions}}<button data-local="{{.ID}}" aria-pressed="false">{{.Name}}</button>{{end}}
+</div>
+<div class="result-meta"><span role="status" id="result-count"></span><button hidden id="reset">Clear filters</button></div>
+<div id="no-results" hidden><h3>No matches yet</h3><p>Try another name or browse all resources.</p>
+<button class="alt" id="reset-all">Show all resources</button></div>
+<div id="choices">
+{{range .Resources}}
+<article class="choice" data-key="{{.ID}}" data-region="{{.Region}}" data-access="{{.Access}}" data-subject="{{.Subject}}" data-kind="{{.Format}}">
+<details>
+<summary><span class="choice-text">
+<span class="identity"><span class="rname">{{.Name}}</span><span class="cost">{{.Cost}}</span></span>
+<span class="fit">{{.Fit}}</span>
+{{with .Location}}<span class="place">{{.}}</span>{{end}}
+<span class="decision">{{if .Prompt}}Details &amp; AI prompt{{else}}See details{{end}} {{template "arrow"}}</span>
+</span></summary>
+<div class="explain">
+<h3>Getting started</h3><p>{{.Try}}</p>
+<h3>Good to know</h3><p>{{.Caveat}}</p>
+{{template "prompt" .}}
+<div class="provider"><a class="primary" href="{{.URL}}" target="_blank" rel="noopener noreferrer" data-source-type="provider">{{if eq .ID "mentava"}}Check reading readiness{{else}}Visit {{.Name}}{{end}} {{template "out"}}</a>
+{{if .Also}}<a href="{{.Also}}" target="_blank" rel="noopener noreferrer" data-source-type="provider">{{if eq .ID "mentava"}}Pricing and trial{{else}}More details{{end}} {{template "out"}}</a>{{end}}
+</div><p class="date">Source reviewed {{.Date}}</p>
+</div>
+</details>
+<button hidden data-save="{{.ID}}" aria-label="Save {{.Name}}"></button>
+</article>
+{{end}}
+</div>
+<button class="more-resources" id="more">Browse all {{len .Resources}} resources {{template "arrow"}}</button>
+</section></div>{{end}}
+
+{{define "prompt"}}{{with .Prompt}}<div class="prompt"><h3>A prompt to try</h3><p>{{.}}</p><button class="copy-prompt">Copy prompt</button></div>{{end}}{{end}}

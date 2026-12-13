@@ -112,6 +112,22 @@
       ),
     ),
   ];
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest(".copy-prompt");
+    if (!b) return;
+    const p = b.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(p.textContent);
+      b.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(p);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      b.textContent = "Text selected. Copy to use it.";
+    }
+    setTimeout(() => (b.textContent = "Copy prompt"), 2800);
+  });
   const listKey = "winding-way-saved-v1";
   const shelf = byId("saved-guide");
   let saved = [];
@@ -128,6 +144,7 @@
       persistent = false;
     }
   }
+  document.addEventListener("winding:results", renderBookmarks);
   function renderBookmarks() {
     for (const count of document.querySelectorAll("[data-count]"))
       count.textContent = "(" + saved.length + ")";
@@ -223,7 +240,7 @@
     ]
       .filter(Boolean)
       .join(" · ");
-  const first = (item) => (isStep(item) ? "Make it easier" : "Try this");
+  const first = (item) => (isStep(item) ? "Make it easier" : "Getting started");
   const last = (item) => (isStep(item) ? "Take it further" : "Check first");
   function itemText(id) {
     const item = catalog[id];
@@ -309,7 +326,7 @@
         bothSteps
           ? "Make it easier"
           : bothResources
-            ? "Try this"
+            ? "Getting started"
             : "A first move",
         (item) => item.try,
       ],

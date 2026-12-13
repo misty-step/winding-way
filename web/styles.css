@@ -978,3 +978,25 @@ footer nav a:hover {
     font-size: 0.75rem;
   }
 }
+@media screen {
+  footer {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-block:12px 26px}
+  .guide-footer {flex:1}
+  .guide-footer summary {list-style:none;cursor:pointer;gap:10px;font-weight:600}
+  .guide-footer .arrow {transform:rotate(90deg);transition:transform .2s ease-out}
+  .guide-footer[open] .arrow {transform:rotate(-90deg)}
+  .publisher {white-space:nowrap;gap:8px;color:var(--dim)}
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.prompt {
+  margin: 18px 0 12px;
+  background: var(--tint);
+  padding: 16px 20px 5px;
+  border-radius: 10px;
+}
+.prompt p {
+  font: 1.15rem/1.52 var(--serif);
+}
+.copy-prompt { color: var(--accent); font-weight: 620; }

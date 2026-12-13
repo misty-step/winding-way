@@ -21,18 +21,19 @@
 <link rel="icon" type="image/svg+xml" href="/mist.svg">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
+{{if eq .Area "discover"}}<link rel="stylesheet" href="/discover.css"><script src="/discover.js" defer></script>{{end}}
 {{if .Browse}}<script src="/browse.js" defer></script>{{end}}
 {{if eq .Environment "production"}}<script async src="/sentry.js"></script>{{end}}
 {{if .Analytics}}<script async src="/posthog.js" data-key="{{.Analytics}}" data-host="{{.AnalyticsHost}}"></script>{{end}}
 {{if .Private}}<meta name="robots" content="noindex">{{end}}
 </head>
-<body><a href="#main" class="skip">Skip to content</a>
+<body class="{{.Area}}"><a href="#main" class="skip">Skip to content</a>
 <header><div class="top wrap">
 <a class="brand" href="/">Winding Way</a>
 <nav aria-label="Main">
-<a href="/" {{if eq .Area "home"}}aria-current="page"{{end}}>Next step</a>
+<a href="/" {{if eq .Area "discover"}}aria-current="page"{{end}}>Discover</a>
 <a href="/nearby/" {{if eq .Area "local"}}aria-current="page"{{end}}>Nearby</a>
-<a href="/entries/" {{if eq .Area "library"}}aria-current="page"{{end}}>Library</a>
+<a href="/paths/" {{if eq .Area "library"}}aria-current="page"{{end}}>Paths</a>
 <a href="/saved/" {{if eq .Area "saved"}}aria-current="page"{{end}}>Saved <span data-count></span></a>
 </nav>
 <button id="theme" hidden aria-label="Change theme"></button>
@@ -41,10 +42,12 @@
 <img class="vista" src="/foothills.svg" alt="" width="900" height="320" fetchpriority="high">
 <div class="wrap"><h1>What’s the next step?</h1>
 <p>Choose a stage, then pick something you’ve noticed about your child.</p></div></div>{{end}}
+{{if eq .Area "discover"}}{{template "search"}}{{end}}
 <main id="main">{{.Body}}</main>
 <footer>
-<nav aria-label="More from Winding Way"><a href="/paths/">Learning paths</a><a href="/states/">US state guide</a><a href="/approaches/">Approaches</a><a href="/about/">About &amp; sources</a></nav>
-<div class="footline"><a href="https://mistystep.io/" target="_blank" rel="noopener noreferrer"><img src="/mist.svg" width="19" height="19" alt="">Misty Step</a><span>Winding Way &nbsp;·&nbsp; A family learning guide</span></div>
+<details class="guide-footer"><summary>More from Winding Way {{template "arrow"}}</summary>
+<nav aria-label="More from Winding Way"><a href="/entries/">Library filters</a><a href="/paths/">Learning paths</a><a href="/states/">US state guide</a><a href="/approaches/">Approaches</a><a href="/about/">About &amp; sources</a><a href="/six-activities.pdf">Print activities (PDF)</a></nav></details>
+<a class="publisher" href="https://mistystep.io/" target="_blank" rel="noopener noreferrer"><img src="/mist.svg" width="19" height="19" alt=""> Misty Step</a>
 </footer></body></html>
 {{end}}
 
@@ -66,8 +69,8 @@
 <div class="time">{{.Step.Time}} &nbsp;·&nbsp; {{.Resource.Subject}}</div>
 <h1>{{.Step.Title}}</h1>
 <p class="lead">{{.Step.Activity}}</p>
-<div class="actions"><button class="alt" data-save="{{.Step.ID}}" data-label="Save activity" aria-label="Save {{.Step.Title}}" hidden></button>{{template "share"}}</div>
-<div class="move"><div><h2>Make it easier</h2><p>{{.Step.Easier}}</p></div><div><h2>Take it further</h2><p>{{.Step.Further}}</p></div></div>
+<div class="actions"><button class="alt" data-save="{{.Step.ID}}" data-label="{{if eq .Step.Stage "from-birth"}}Save guide{{else}}Save activity{{end}}" aria-label="Save {{.Step.Title}}" hidden></button>{{template "share"}}</div>
+<div class="move"><div><h2>{{if eq .Step.Stage "from-birth"}}Where to start{{else}}Make it easier{{end}}</h2><p>{{.Step.Easier}}</p></div><div><h2>{{if eq .Step.Stage "from-birth"}}You might also like{{else}}Take it further{{end}}</h2><p>{{.Step.Further}}</p></div></div>
 <h2 class="minor">Related resource</h2>
 {{template "card" .Resource}}
 <div class="actions"><a class="primary" href="{{.NextHref}}">{{.NextName}} {{template "arrow"}}</a><a class="alt" href="/nearby/?stage={{.Step.Stage}}">Find local options</a></div>
@@ -83,10 +86,11 @@
 <details><summary>
 <span class="card-text"><span class="title">{{.Name}}</span>
 <span class="info">{{.Fit}}</span>
-<span class="meta">{{if .Location}}{{.Location}}{{else}}{{.Subject}}{{end}} · {{.Format}} · {{.Access}} · {{.Stages}}</span></span>
+<span class="meta">{{if .Location}}{{.Location}}{{else}}{{.Subject}}{{end}} · {{.Format}} · {{.Cost}} · {{.Stages}}</span></span>
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
 </summary><div class="body">
-<p><strong>Try this</strong> &nbsp;{{.Try}}</p><p><strong>Check first</strong> &nbsp;{{.Caveat}}</p>
+<p><strong>Getting started</strong> &nbsp;{{.Try}}</p><p><strong>Check first</strong> &nbsp;{{.Caveat}}</p>
+{{template "prompt" .}}
 {{template "source" .}}
 <div class="byline"><span class="hint">Reviewed {{.Date}}</span><a href="{{.Href}}">Resource page {{template "arrow"}}</a></div></div></details>
 <button data-save="{{.ID}}" aria-label="Save {{.Name}}" hidden></button>
@@ -96,12 +100,13 @@
 <a class="back" href="{{if .Resource.Region}}/nearby/{{.Resource.Region}}/{{else}}/entries/{{end}}">{{template "arrow"}} {{if .Resource.Region}}{{region .Resource.Region}}{{else}}Library{{end}}</a>
 {{with .Resource}}
 <h1>{{.Name}}</h1>
-<p class="meta">{{if .Location}}{{.Location}} · {{end}}{{.Subject}} · {{.Format}} · {{.Access}} · {{.Stages}}</p>
+<p class="meta">{{if .Location}}{{.Location}} · {{end}}{{.Subject}} · {{.Format}} · {{.Cost}} · {{.Stages}}</p>
 <p class="lead">{{.Fit}}</p>
 <div class="actions"><a class="primary" href="{{.URL}}" target="_blank" rel="noopener noreferrer" data-source-type="provider">Visit source {{template "out"}}</a>
 <button class="alt" data-save="{{.ID}}" data-label="Save" aria-label="Save {{.Name}}" hidden></button>{{template "share"}}</div>
-<div class="move"><div><h2>Try this</h2><p>{{.Try}}</p></div>
+<div class="move"><div><h2>Getting started</h2><p>{{.Try}}</p></div>
 <div><h2>Check first</h2><p>{{.Caveat}}</p></div></div>
+{{template "prompt" .}}
 <div class="byline"><span class="hint">Reviewed {{.Date}} · Activities and stage suggestions are editorial.</span>
 {{if .Also}}<a href="{{.Also}}" data-source-type="provider" target="_blank" rel="noopener noreferrer">More details {{template "out"}}</a>{{end}}</div>
 {{end}}
@@ -134,9 +139,9 @@
 </div>{{end}}
 
 {{define "about"}}<div class="narrow prose">
-<h1>A guide for the next step</h1>
-<p class="lead">You know your child. Start with something you’ve noticed and try one small activity together.</p>
-<h2>How we choose</h2>
+<h1>How we choose resources</h1>
+<p class="lead">A book you hadn’t heard of, a course that fits just right, a library program down the street. We want to make those discoveries easier.</p>
+<h2>What we look for</h2>
 <p>We look for a practical starting point, an explanation a parent can check, and a reason a family might choose another option. We include free materials, paid programs and independent study. No one pays to be listed.</p>
 <p>Each listing links to a provider or publisher and gives the date we reviewed the information. That date refers to the source, not a hands-on product test. Our suggested activities, stages and time estimates are editorial judgments. Children can explore any stage.</p>
 <h2>Before you commit</h2>
@@ -148,4 +153,4 @@
 <h2>Check our work</h2>
 <div class="actions"><a href="/guide.json">Guide data</a><a href="/dump.json">Reference data</a><a href="https://github.com/misty-step/winding-way" target="_blank" rel="noopener noreferrer">Source code {{template "out"}}</a></div>
 </div>{{end}}
-{{define "missing"}}<div class="narrow"><h1>That path ends here.</h1><p class="sub">We couldn’t find this page. Try a different starting point.</p><div class="actions"><a class="primary" href="/">Choose a step</a><a class="alt" href="/entries/">Browse the library</a></div></div>{{end}}
+{{define "missing"}}<div class="narrow"><h1>That path ends here.</h1><p class="sub">We couldn’t find this page. Try a different starting point.</p><div class="actions"><a class="primary" href="/">Find resources</a><a class="alt" href="/entries/">Browse the library</a></div></div>{{end}}

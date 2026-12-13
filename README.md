@@ -1,6 +1,6 @@
 # Winding Way
 
-[Find a next step](https://windingway.mistystep.io/) for a child learning at home, in a hybrid program or alongside school. Pick a stage and a familiar observation to get an activity, an easier variation, a way to go further and a related resource.
+[Discover learning resources](https://windingway.mistystep.io/) from birth through college. Search by name, skill or place, browse overlapping collections and compare costs, prerequisites and ways to get started. Edit the collection order in `collections.go` and the resource descriptions in `data/resources.json`.
 
 Explore [learning paths](https://windingway.mistystep.io/paths/), [nearby programs](https://windingway.mistystep.io/nearby/) and [state references](https://windingway.mistystep.io/states/). Parents can compare, print and share saved activities and resources. Bookmarks and theme settings stay in the browser. Shared lists use public item IDs in a URL fragment. Search text stays on the device.
 

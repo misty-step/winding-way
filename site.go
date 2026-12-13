@@ -60,6 +60,7 @@ type filter struct {
 }
 type link struct{ Href, Name string }
 type view struct {
+	Collections                       []collection
 	Catalog                           *guide.Catalog
 	Stages, Regions                   []guide.Choice
 	Stage, Region, NextName, NextHref string
@@ -167,11 +168,13 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		if err := write("/stage/"+s.ID+"/", "home", s.Name+" activities", "", "home", v); err != nil {
 			return nil, err
 		}
-		if s.ID == "elementary" {
-			if err := write("/", "home", "Find your child’s next step", "", "home", v); err != nil {
-				return nil, err
-			}
-		}
+	}
+	groups, err := collections(c)
+	if err != nil {
+		return nil, err
+	}
+	if err := write("/", "discover", "Learning resources for families", "Find early reading programs, math courses, books, AI tutors and local opportunities. Compare costs, prerequisites and parent involvement.", "discover", view{Collections: groups, Resources: c.Resources}); err != nil {
+		return nil, err
 	}
 	for _, a := range c.Steps {
 		v := view{Step: a, Resource: c.ByID[a.Source]}
@@ -261,7 +264,7 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		}
 		files[k] = append(b, '\n')
 	}
-	for _, file := range []string{"app.js", "sentry.js", "posthog.js", "browse.js", "foothills.svg", "six-activities.pdf", "mist.svg", "styles.css", "_headers"} {
+	for _, file := range []string{"app.js", "discover.js", "discover.css", "sentry.js", "posthog.js", "browse.js", "foothills.svg", "six-activities.pdf", "mist.svg", "styles.css", "_headers"} {
 		if file == "posthog.js" && shell.Analytics == "" {
 			continue
 		}
