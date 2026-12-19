@@ -122,10 +122,19 @@ func TestMarkupEscaping(t *testing.T) {
 func TestDirectory(t *testing.T) {
 	c, files := buildPages(t)
 	home := string(files["index.html"])
-	for _, s := range []string{`data-topic="baby"`, `data-topic="ai"`, `data-topic="advanced"`, `data-topic="places"`, `id="lookup"`, `class="copy-prompt"`, `src="/discover.js"`, `href="/discover.css"`} {
+	for _, s := range []string{`data-topic="baby"`, `data-topic="ai"`, `data-topic="advanced"`, `data-topic="places"`, `id="lookup"`, `id="search-all"`, `id="widen-search"`, `class="copy-prompt"`, `src="/discover.js"`, `href="/discover.css"`} {
 		if !strings.Contains(home, s) {
 			t.Errorf("directory missing %s", s)
 		}
+	}
+	css := string(files["styles.css"])
+	for _, s := range []string{`min-height: 100dvh`, `display: flex`, `flex-direction: column`} {
+		if !strings.Contains(css, s) {
+			t.Errorf("styles.css missing grounded shell rule %s", s)
+		}
+	}
+	if !bytes.Contains(files["paths/number-theory/index.html"], []byte(`data-saved-link`)) {
+		t.Error("path page missing state-aware saved link hook")
 	}
 	if strings.Contains(home, "Choose a stage") || strings.Contains(string(files["steps/sing-and-wait/index.html"]), "Sing one line") {
 		t.Error("old starting instructions still present")

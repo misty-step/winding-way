@@ -30,7 +30,7 @@ type release struct {
 }
 
 func identity() release {
-	r := release{Version: "1.0.0", Environment: os.Getenv("MERCURY_ENVIRONMENT"), Commit: os.Getenv("MERCURY_COMMIT"), BuiltAt: time.Now().Unix()}
+	r := release{Version: "1.0.1", Environment: os.Getenv("MERCURY_ENVIRONMENT"), Commit: os.Getenv("MERCURY_COMMIT"), BuiltAt: time.Now().Unix()}
 	if r.Environment == "" {
 		r.Environment = "development"
 	}

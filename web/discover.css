@@ -132,9 +132,11 @@
 #free {
   font-size: 0.89rem;
   gap: 8px;
-  padding: 0 10px;
+  padding: 0 12px;
   white-space: nowrap;
+  background: var(--surface);
   border: 1px solid var(--line);
+  box-shadow: var(--control-shadow);
 }
 #free:before {
   content: "";
@@ -156,24 +158,41 @@
 .locations {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 12px;
 }
 .locations button {
   font-size: 0.88rem;
+  background: var(--surface);
   border: 1px solid var(--line);
+  box-shadow: var(--control-shadow);
+  white-space: nowrap;
 }
 .result-meta {
   min-height: 44px;
-  font-size: 0.86rem;
+  padding: 6px 0;
+  font-size: 0.88rem;
   color: var(--dim);
   border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-left: auto;
 }
 .result-meta button,
 .copy-prompt,
 .more-resources {
   color: var(--accent);
   font-weight: 630;
+}
+#search-all {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 .choice {
   display: grid;
@@ -194,9 +213,8 @@
   color: var(--accent);
 }
 .choice .save {
-  margin-top: 12px;
+  margin-top: 14px;
   align-self: start;
-  color: var(--dim);
 }
 .choice-text,
 .fit,
@@ -326,24 +344,32 @@
   }
   .topics {
     position: static;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-    margin-bottom: 24px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
   }
   .topics button {
+    flex: 0 1 auto;
     justify-content: center;
     text-align: center;
-    padding: 3px 5px;
+    padding: 0 14px;
+    min-height: 44px;
+    background: var(--surface);
     border: 1px solid var(--line);
-    font-size: 0.88rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    box-shadow: var(--control-shadow);
   }
   .topics button::before {
     display: none;
   }
   #other-topics {
-    display: flex;
+    display: inline-flex;
     color: var(--accent);
+    border-style: dashed;
   }
   .topics:not(.expanded) button[data-topic]:nth-child(n + 6) {
     display: none;
@@ -395,14 +421,30 @@
     padding: 0 11px;
   }
   .topics {
+    gap: 8px;
     margin-bottom: 16px;
   }
   .topics button {
-    padding-inline: 2px;
+    padding: 0 10px;
+    font-size: 0.85rem;
+    letter-spacing: 0;
   }
-  .topics button {
-    font-size: 0.82rem;
-    letter-spacing: -0.015em;
+  .locations {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 8px;
+    margin-inline: -5vw;
+    padding: 2px 5vw;
+  }
+  .locations::-webkit-scrollbar {
+    display: none;
+  }
+  .locations button {
+    flex: 0 0 auto;
+    padding: 0 13px;
+    font-size: 0.86rem;
   }
   #intro,
   .fit,
@@ -416,7 +458,7 @@
   .choice .save {
     margin: 0;
     position: absolute;
-    top: 10px;
+    top: 14px;
     right: 0;
   }
   .choice summary {
@@ -426,7 +468,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 5px;
-    margin-right: 48px;
+    margin-right: 58px;
   }
   .cost {
     font-size: 0.88rem;
@@ -448,7 +490,8 @@
     width: 320px;
   }
   .topics button {
-    font-size: 0.78rem;
+    padding: 0 10px;
+    font-size: 0.82rem;
   }
   .lookup {
     gap: 4px;

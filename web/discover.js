@@ -81,40 +81,63 @@
     }
   };
   const on = (btn, active) => btn.setAttribute("aria-pressed", active);
+  const matchesQuery = (r, words) =>
+    words.every((w) => (w === "ai" ? /\bai\b/.test(r.text) : r.text.includes(w)));
   let region = "sacramento",
     current = topics[0];
+  function scopeLabel() {
+    if (current.dataset.topic === "places")
+      return (
+        locations.find((b) => b.dataset.local === region)?.textContent ||
+        current.textContent
+      );
+    return current.textContent;
+  }
   function refresh(animate = true) {
     const q = search.value.trim().toLowerCase().replaceAll("-", " ");
-    const words = q.split(/\s+/);
+    const words = q ? q.split(/\s+/) : [];
     const onlyFree = free.getAttribute("aria-pressed") === "true";
     const d = current.dataset,
-      nearby = !q && d.topic === "places";
+      nearby = d.topic === "places",
+      scoped = d.topic !== "all";
     const order = d.ids.trim().split(/\s+/);
-    topics.forEach((b) => on(b, !q && b === current));
+    const scope = scopeLabel();
+    topics.forEach((b) => on(b, b === current));
     locations.forEach((b) => on(b, b.dataset.local === region));
 
     document.querySelector(".locations").hidden = !nearby;
-    $("collection-title").textContent = q ? "Search results" : d.title;
-    $("intro").textContent = q
-      ? "Searching every collection, including local programs."
-      : d.intro;
+    $("collection-title").textContent = d.title;
+    $("intro").textContent = d.intro;
+    search.setAttribute(
+      "aria-label",
+      scoped ? "Search in " + scope : "Search all resources",
+    );
     $("clear-search").hidden = !search.value;
     $("reset").hidden = !q && !onlyFree;
-    $("more").hidden = !!q || d.topic === "all";
+    $("reset").textContent =
+      q && onlyFree ? "Clear filters" : q ? "Clear search" : "Show all prices";
+    $("more").hidden = !!q || !scoped;
+
+    const matchesAccess = (r) => !onlyFree || r.row.dataset.access === "Free";
+    const inScope = (r) =>
+      nearby ? r.row.dataset.region === region : !scoped || order.includes(r.key);
+
     const rows = records.filter((r) => {
-      if (onlyFree && r.row.dataset.access !== "Free") return false;
-      if (q)
-        return words.every((w) =>
-          w === "ai" ? /\bai\b/.test(r.text) : r.text.includes(w),
-        );
-      if (nearby) return r.row.dataset.region === region;
-      return d.topic === "all" || order.includes(r.key);
+      if (!matchesAccess(r) || !inScope(r)) return false;
+      return !q || matchesQuery(r, words);
     });
+    const allMatches =
+      q && scoped
+        ? records.filter((r) => matchesAccess(r) && matchesQuery(r, words)).length
+        : rows.length;
+
     if (q)
       rows.sort(
-        (a, b) => Number(b.title.includes(q)) - Number(a.title.includes(q)),
+        (a, b) =>
+          Number(b.title.includes(q)) - Number(a.title.includes(q)) ||
+          (scoped && !nearby ? order.indexOf(a.key) - order.indexOf(b.key) : 0),
       );
-    else if (d.topic !== "all")
+    else if (scoped && !nearby)
       rows.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
     for (const detail of list.querySelectorAll("details[open]")) {
       detail.open = false;
@@ -122,14 +145,59 @@
     }
     list.replaceChildren(...rows.map((r) => r.row));
     document.dispatchEvent(new Event("winding:results"));
-    $("no-results").hidden = !!rows.length;
-    $("result-count").textContent =
-      rows.length + (rows.length === 1 ? " resource" : " resources");
+
+    const matchWord = rows.length === 1 ? "match" : "matches";
+    $("result-count").textContent = q
+      ? scoped
+        ? `${rows.length} ${matchWord} in ${scope}`
+        : `${rows.length} ${matchWord} across all resources`
+      : rows.length + (rows.length === 1 ? " resource" : " resources");
+
+    const searchAll = $("search-all");
+    const empty = !rows.length;
+    if (q && scoped && !(empty && allMatches > 0)) {
+      searchAll.hidden = false;
+      searchAll.textContent =
+        allMatches > rows.length
+          ? `Search all resources (${allMatches})`
+          : "Search all resources";
+    } else {
+      searchAll.hidden = true;
+    }
+
+    $("no-results").hidden = !empty;
+    if (empty) {
+      const widen = $("widen-search");
+      const resetAll = $("reset-all");
+      if (q && scoped) {
+        $("no-results-title").textContent = `No matches in ${scope}`;
+        if (allMatches > 0) {
+          $("no-results-text").textContent =
+            `${allMatches} ${allMatches === 1 ? "resource matches" : "resources match"} across all collections.`;
+          widen.hidden = false;
+          widen.textContent = `Search all resources (${allMatches})`;
+          resetAll.textContent = onlyFree ? "Clear filters" : "Clear search";
+        } else {
+          $("no-results-text").textContent = onlyFree
+            ? "No free resources match across any collection. Try clearing filters or another term."
+            : "Try another name, skill or place.";
+          widen.hidden = true;
+          resetAll.textContent = "Show all resources";
+        }
+      } else {
+        $("no-results-title").textContent = "No matches yet";
+        $("no-results-text").textContent = onlyFree
+          ? "No free resources match here. Try clearing filters or browsing all resources."
+          : "Try another name or browse all resources.";
+        widen.hidden = true;
+        resetAll.textContent = "Show all resources";
+      }
+    }
+
     if (animate) reveal($("collection-title"));
     if (animate) rows.slice(0, 5).forEach((r, i) => reveal(r.row, i));
   }
   function select(btn, scroll = false) {
-    search.value = "";
     current = btn;
     expand(topics.indexOf(btn) > 4);
     const hash =
@@ -155,7 +223,6 @@
     current = topics.find((t) => t.dataset.topic === topic) || topics[0];
     if (locations.some((b) => b.dataset.local === place)) region = place;
     expand(topics.indexOf(current) > 4);
-    search.value = "";
     refresh(animate);
   }
   // Keep Discover useful when the reader is far below the search field.
@@ -179,9 +246,14 @@
       }),
   );
   $("more").onclick = () => select(topics.at(-1), true);
+  $("search-all").onclick = () => select(topics.at(-1));
+  $("widen-search").onclick = () => select(topics.at(-1));
   $("reset-all").onclick = () => {
+    const stayInScope = !$("widen-search").hidden;
     on(free, false);
-    $("more").click();
+    search.value = "";
+    if (stayInScope) refresh();
+    else select(topics.at(-1), true);
   };
   free.onclick = () => {
     on(free, free.getAttribute("aria-pressed") !== "true");

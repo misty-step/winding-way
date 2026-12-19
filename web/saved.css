@@ -156,7 +156,11 @@
     line-height: 1.5;
   }
   #saved-actions {
-    gap: 0.4rem;
+    gap: 0.5rem;
+    margin: 0.95rem 0;
+  }
+  #saved-rows {
+    margin-top: 0.95rem;
   }
   #saved-actions > * {
     padding-inline: 0.7rem;

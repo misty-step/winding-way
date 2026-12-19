@@ -113,10 +113,10 @@
 {{if .Archive}}<a href="/entries/{{.Resource.ID}}/">Earlier research &amp; cited facts {{template "arrow"}}</a>{{end}}
 {{if .Related}}<h2 class="minor">Explore further</h2>{{range .Related}}<a class="row" href="{{.Href}}">{{.Name}}{{template "arrow"}}</a>{{end}}{{end}}</div>{{end}}
 
-{{define "paths"}}<div class="narrow"><h1>Learning paths</h1><p class="sub">Start anywhere along a path, or compare different ways to work toward the same goal.</p>
+{{define "paths"}}<div class="narrow"><h1>Learning paths</h1><p class="sub">Start anywhere along a path, or compare ways to reach the same goal.</p>
 <div class="rows">{{range $i,$p:=.Catalog.Paths}}<a class="row" href="{{$p.Href}}"><i>{{indexNumber $i}}</i><span>{{$p.Title}}</span>{{template "arrow"}}</a>{{end}}</div></div>{{end}}
 {{define "path"}}<div class="narrow"><a class="back" href="/paths/">{{template "arrow"}} Learning paths</a><h1>{{.Path.Title}}</h1>
-<p class="sub">{{.Path.Description}}</p><div class="actions">{{template "share"}}<a href="/saved/">Compare saved options {{template "arrow"}}</a></div>
+<p class="sub">{{.Path.Description}}</p><div class="actions">{{template "share"}}<a href="/saved/" data-saved-link>View saved list {{template "arrow"}}</a></div>
 <div class="rows sequence">{{range .Path.Resources}}{{template "card" (index $.Catalog.ByID .)}}{{end}}</div></div>{{end}}
 
 {{define "listing"}}<div class="narrow">

@@ -79,5 +79,8 @@
     search.focus();
   });
   byId("tools").hidden = false;
+  document
+    .querySelector('nav.shelf [aria-current="page"]')
+    ?.scrollIntoView({ inline: "nearest", block: "nearest" });
   update();
 })();

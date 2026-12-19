@@ -18,17 +18,19 @@
     return a;
   };
   const artwork = {
-    system:
-      '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>',
     light:
       '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
     dark: '<path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/>',
     bookmark: '<path d="M6 4q0-1 2-1h8q2 0 2 1v17l-6-4-6 4Z"/>',
   };
-  function icon(button, shape, fill = false) {
+  function icon(button, shape, fill = false, size = 21) {
     // All geometry is fixed here. Item names and URL fragments are never HTML.
     button.innerHTML =
-      '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="' +
+      '<svg aria-hidden="true" width="' +
+      size +
+      '" height="' +
+      size +
+      '" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="' +
       (fill ? "currentColor" : "none") +
       '">' +
       artwork[shape] +
@@ -37,20 +39,28 @@
 
   const theme = byId("theme");
   const themeKey = "winding-way-theme";
-  const themeCycle = { system: "light", light: "dark", dark: "system" };
+  const darkMedia = matchMedia("(prefers-color-scheme: dark)");
+  let themeMode = "system";
+  function resolvedTheme(value = themeMode) {
+    if (value === "light" || value === "dark") return value;
+    return darkMedia.matches ? "dark" : "light";
+  }
   function setTheme(value) {
-    const current = Object.hasOwn(themeCycle, value) ? value : "system";
-    document.documentElement.dataset.mode = current;
+    themeMode = value === "light" || value === "dark" ? value : "system";
+    document.documentElement.dataset.mode = themeMode;
     if (!theme) return;
+    const active = resolvedTheme(themeMode);
+    const next = active === "dark" ? "light" : "dark";
+    const description =
+      (active === "dark" ? "Dark" : "Light") +
+      " mode. Switch to " +
+      next +
+      " mode";
     theme.hidden = false;
-    theme.title =
-      current[0].toUpperCase() +
-      current.slice(1) +
-      " theme. Use " +
-      themeCycle[current] +
-      " theme";
-    theme.setAttribute("aria-label", theme.title);
-    icon(theme, current);
+    theme.title = "Switch to " + next + " mode";
+    theme.setAttribute("aria-label", description);
+    theme.setAttribute("aria-pressed", String(active === "dark"));
+    icon(theme, next);
   }
   function readTheme() {
     try {
@@ -60,9 +70,16 @@
     }
   }
   readTheme();
+  darkMedia.addEventListener?.("change", () => {
+    if (themeMode === "system") setTheme("system");
+  });
   theme?.addEventListener("click", () => {
-    const next = themeCycle[document.documentElement.dataset.mode];
+    const next = resolvedTheme() === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    root.dataset.switching = "";
     setTheme(next);
+    void root.offsetHeight;
+    delete root.dataset.switching;
     try {
       localStorage.setItem(themeKey, next);
     } catch {
@@ -152,6 +169,13 @@
     for (const count of document.querySelectorAll("[data-count]"))
       if (count.textContent !== "(" + saved.length + ")")
         count.textContent = "(" + saved.length + ")";
+    for (const savedLink of document.querySelectorAll("[data-saved-link]")) {
+      const node = savedLink.firstChild;
+      if (node && node.nodeType === Node.TEXT_NODE) {
+        node.nodeValue =
+          saved.length >= 2 ? "Compare saved options " : "View saved list ";
+      }
+    }
     for (const button of document.querySelectorAll("[data-save]")) {
       const active = saved.includes(button.dataset.save);
       if (
@@ -391,7 +415,7 @@
           : "Use the bookmark beside an activity or resource to keep it here."
         : shared
           ? "Keep the ideas that fit. Your own list stays separate."
-          : "This list stays on this device. Share a link to these choices or copy the activities and sources as text.";
+          : "Saved on this device. Share a link, copy as text, or print your choices.";
     const warnings = [];
     if (!persistent)
       warnings.push("Storage unavailable. Changes last only on this page.");

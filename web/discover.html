@@ -22,9 +22,9 @@
 <div class="locations" aria-label="Choose region" role="group" hidden>
 {{range .Regions}}<button data-local="{{.ID}}" aria-pressed="false">{{.Name}}</button>{{end}}
 </div>
-<div class="result-meta"><span role="status" id="result-count"></span><button hidden id="reset">Clear filters</button></div>
-<div id="no-results" hidden><h3>No matches yet</h3><p>Try another name or browse all resources.</p>
-<button class="alt" id="reset-all">Show all resources</button></div>
+<div class="result-meta"><span role="status" id="result-count"></span><div class="result-actions"><button hidden id="search-all">Search all resources</button><button hidden id="reset">Clear filters</button></div></div>
+<div id="no-results" hidden><h3 id="no-results-title">No matches yet</h3><p id="no-results-text">Try another name or browse all resources.</p>
+<div class="actions"><button class="primary" id="widen-search" hidden>Search all resources</button><button class="alt" id="reset-all">Show all resources</button></div></div>
 <div id="choices">
 {{range .Resources}}
 <article class="choice" data-key="{{.ID}}" data-region="{{.Region}}" data-access="{{.Access}}" data-subject="{{.Subject}}" data-kind="{{.Format}}">
