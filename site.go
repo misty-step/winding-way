@@ -106,15 +106,17 @@ func filters(resources []guide.Resource) []filter {
 
 func render(c *guide.Catalog, ref *reference.Catalog, base string, release release) (map[string][]byte, error) {
 	files := map[string][]byte{}
+	shell := page{release: release, Analytics: os.Getenv("POSTHOG_KEY"), AnalyticsHost: os.Getenv("POSTHOG_HOST")}
 	t, err := template.New("site").Funcs(template.FuncMap{
-		"stage": guide.Stage, "region": guide.Region,
+		"reportsErrors": func() bool { return release.Environment == "production" },
+		"countsUsage":   func() bool { return shell.Analytics != "" },
+		"stage":         guide.Stage, "region": guide.Region,
 		"indexNumber": func(i int) string { return fmt.Sprintf("%02d", i+1) },
 		"join":        func(ss []string) string { return strings.Join(ss, " ") },
 	}).ParseFS(assets, "web/*.html")
 	if err != nil {
 		return nil, err
 	}
-	shell := page{release: release, Analytics: os.Getenv("POSTHOG_KEY"), AnalyticsHost: os.Getenv("POSTHOG_HOST")}
 	if shell.AnalyticsHost == "" {
 		shell.AnalyticsHost = "https://us.i.posthog.com"
 	}

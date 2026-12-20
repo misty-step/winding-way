@@ -15,8 +15,10 @@ hello@mistystep.io</a>
 <h2>When you share a list</h2>
 <p>When you choose “Copy link” in Saved, the link includes only the items you picked. Anyone with the link can see those items. Changing your list later won’t change a link you’ve already sent.</p>
 
+{{if or countsUsage reportsErrors}}
 <h2>How we check the guide</h2>
-<p>We use PostHog to count page views and actions like opening a source. Sentry helps us spot browser errors. These reports leave out search text and shared lists. We don’t build personal profiles or record your screen.</p>
+<p>{{if countsUsage}}We use PostHog to count page views and actions like opening a source. {{end}}{{if reportsErrors}}Sentry helps us spot browser errors. {{end}}These reports leave out search text and shared lists. We don’t build personal profiles or record your screen.</p>
+{{end}}
 
 <h2>When you follow a link</h2>
 <p>Other sites have their own privacy policies. Check them before sharing your child’s work or signing up for a program.</p>

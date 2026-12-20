@@ -197,3 +197,34 @@ func TestPoliciesAndHealth(t *testing.T) {
 		t.Errorf("unexpected release: %+v", r)
 	}
 }
+
+func TestPrivacyMatchesReporting(t *testing.T) {
+	c, err := guide.Load("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ref, err := reference.Load("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("POSTHOG_HOST", "")
+	for _, env := range []string{"development", "production"} {
+		for _, key := range []string{"", "sample"} {
+			t.Setenv("POSTHOG_KEY", key)
+			files, err := render(c, ref, "https://example.test", release{Environment: env})
+			if err != nil {
+				t.Fatal(err)
+			}
+			privacy := string(files["privacy.html"])
+			for fragment, want := range map[string]bool{
+				"PostHog": key != "", `src="/posthog.js"`: key != "",
+				"Sentry": env == "production", `src="/sentry.js"`: env == "production",
+				"How we check the guide": key != "" || env == "production",
+			} {
+				if strings.Contains(privacy, fragment) != want {
+					t.Errorf("%s (analytics %t): expected %q present: %t", env, key != "", fragment, want)
+				}
+			}
+		}
+	}
+}

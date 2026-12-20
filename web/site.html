@@ -23,8 +23,8 @@
 <script src="/app.js" defer></script>
 {{if eq .Area "discover"}}<link rel="stylesheet" href="/discover.css"><script src="/discover.js" defer></script>{{end}}
 {{if .Browse}}<script src="/browse.js" defer></script>{{end}}
-{{if eq .Environment "production"}}<script async src="/sentry.js"></script>{{end}}
-{{if .Analytics}}<script async src="/posthog.js" data-key="{{.Analytics}}" data-host="{{.AnalyticsHost}}"></script>{{end}}
+{{if reportsErrors}}<script async src="/sentry.js"></script>{{end}}
+{{if countsUsage}}<script async src="/posthog.js" data-key="{{.Analytics}}" data-host="{{.AnalyticsHost}}"></script>{{end}}
 {{if .Private}}<meta name="robots" content="noindex">{{end}}
 </head>
 <body class="{{.Area}}"><a href="#main" class="skip">Skip to content</a>
@@ -154,7 +154,7 @@
 <p>The state guide preserves dated research and links to statutes and agencies. Check the current official source before relying on it.</p>
 <h2>Saving and sharing</h2>
 <p>Taking the guide to a playgroup or library? <a href="/six-activities.pdf">Print six activities on one page (PDF)</a> to share with other families.</p>
-<p>This browser stores your bookmarks and theme. A shared list includes the public IDs of your selections. Anyone with its link can see those items. We don’t ask for a child’s name or address. Search runs on your device. We use limited error reporting and usage analytics that omit search text, query strings and shared lists.</p>
+<p>This browser stores your bookmarks and theme. A shared list includes the public IDs of your selections. Anyone with its link can see those items. We don’t ask for a child’s name or address. Search runs on your device.</p>
 <h2>Check our work</h2>
 <div class="actions"><a href="/guide.json">Guide data</a><a href="/dump.json">Reference data</a><a href="https://github.com/misty-step/winding-way" target="_blank" rel="noopener noreferrer">Source code {{template "out"}}</a></div>
 </div>{{end}}
