@@ -22,6 +22,7 @@ import (
 var assets embed.FS
 
 type release struct {
+	Service     string `json:"service"`
 	Version     string `json:"version"`
 	Commit      string `json:"commit"`
 	Environment string `json:"environment"`
@@ -30,7 +31,7 @@ type release struct {
 }
 
 func identity() release {
-	r := release{Version: "1.0.1", Environment: os.Getenv("MERCURY_ENVIRONMENT"), Commit: os.Getenv("MERCURY_COMMIT"), BuiltAt: time.Now().Unix()}
+	r := release{Service: "winding-way", Version: "1.1.0", Environment: os.Getenv("MERCURY_ENVIRONMENT"), Commit: os.Getenv("MERCURY_COMMIT"), BuiltAt: time.Now().Unix()}
 	if r.Environment == "" {
 		r.Environment = "development"
 	}
@@ -44,7 +45,7 @@ func identity() release {
 	if r.Commit == "" {
 		r.Commit = "local"
 	}
-	r.Release = "project-mercury@" + r.Version + "+" + r.Commit
+	r.Release = r.Service + "@" + r.Version + "+" + r.Commit
 	return r
 }
 
@@ -126,6 +127,9 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 			return fmt.Errorf("invalid or duplicate route %q", file)
 		}
 		path := "/" + strings.TrimSuffix(file, "index.html")
+		if file != "404.html" {
+			path = strings.TrimSuffix(path, ".html")
+		}
 		p := shell
 		p.Title, p.Description, p.Area, p.Body, p.URL = title, desc, area, body, base+path
 		p.Section = area
@@ -159,9 +163,12 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		if e := t.ExecuteTemplate(&body, kind, v); e != nil {
 			return fmt.Errorf("%s: %w", path, e)
 		}
-		file := strings.TrimPrefix(path, "/") + "index.html"
-		if kind == "missing" {
-			file = "404.html"
+		// Cloudflare serves foo.html at /foo and foo/index.html at /foo/.
+		file := strings.TrimPrefix(path, "/")
+		if strings.HasSuffix(path, "/") {
+			file += "index.html"
+		} else if !strings.HasSuffix(path, ".html") {
+			file += ".html"
 		}
 		// Only the output of the escaping HTML templates enters the shell as markup.
 		return emit(file, title, desc, area, template.HTML(body.String()))
@@ -179,6 +186,12 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 	}
 	groups, err := collections(c)
 	if err != nil {
+		return nil, err
+	}
+	if err := write("/privacy", "privacy", "Privacy Policy", "How Winding Way handles searches, bookmarks, shared lists and requests to delete information.", "legal", view{}); err != nil {
+		return nil, err
+	}
+	if err := write("/terms", "terms", "Terms of Service", "Using Winding Way, sharing resources and checking details with outside providers.", "legal", view{}); err != nil {
 		return nil, err
 	}
 	if err := write("/", "discover", "Learning resources for families", "Find early reading programs, math courses, books, AI tutors and local opportunities. Compare costs, prerequisites and parent involvement.", "discover", view{Collections: groups, Resources: c.Resources}); err != nil {
@@ -265,7 +278,7 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 	}); err != nil {
 		return nil, err
 	}
-	for k, obj := range map[string]any{"version.json": release, "healthz": release, "items.json": c.Items(), "guide.json": c, "dump.json": ref} {
+	for k, obj := range map[string]any{"version.json": release, "healthz": release, "api/health": release, "items.json": c.Items(), "guide.json": c, "dump.json": ref} {
 		b, e := json.Marshal(obj)
 		if e != nil {
 			return nil, e

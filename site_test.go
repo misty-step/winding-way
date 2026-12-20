@@ -71,6 +71,10 @@ func TestLinksAndIdentity(t *testing.T) {
 		if bytes.Contains(data, []byte("#ZgotmplZ")) || !bytes.Contains(data, []byte(`name="mercury-commit" content="sample"`)) || !bytes.Contains(data, []byte(`src="/sentry.js"`)) {
 			t.Errorf("broken template or identity in %s", name)
 		}
+		_, footer, ok := strings.Cut(string(data), "<footer>")
+		if !ok || !strings.Contains(footer, `href="/privacy">Privacy Policy</a>`) || !strings.Contains(footer, `href="/terms">Terms of Service</a>`) {
+			t.Errorf("missing policy links on %s", name)
+		}
 		for _, m := range href.FindAllSubmatch(data, -1) {
 			u, err := url.Parse(html.UnescapeString(string(m[1])))
 			if err != nil {
@@ -79,6 +83,8 @@ func TestLinksAndIdentity(t *testing.T) {
 			dest := strings.TrimPrefix(u.Path, "/")
 			if strings.HasSuffix(u.Path, "/") {
 				dest += "index.html"
+			} else if _, ok := files[dest]; !ok {
+				dest += ".html"
 			}
 			if _, ok := files[dest]; !ok {
 				t.Errorf("missing target %s in %s", dest, name)
@@ -165,5 +171,29 @@ func TestMainNavigation(t *testing.T) {
 		if strings.Count(nav, "aria-current=") != 1 || !strings.Contains(nav, `href="`+section+`" aria-current="page"`) {
 			t.Errorf("incorrect navigation for %s", path)
 		}
+	}
+}
+
+func TestPoliciesAndHealth(t *testing.T) {
+	_, files := buildPages(t)
+	for path, want := range map[string][]string{
+		"privacy": {"Privacy Policy", "bookmarks", "30 days"},
+		"terms":   {"Terms of Service", "State of Tennessee, USA", "as is"},
+	} {
+		page := string(files[path+".html"])
+		for _, text := range append(want, "Misty Step", "mailto:hello@mistystep.io", `rel="canonical" href="https://windingway.mistystep.io/`+path+`"`, "<h1>"+want[0]+"</h1>") {
+			if !strings.Contains(page, text) {
+				t.Errorf("/%s missing %q", path, text)
+			}
+		}
+	}
+	for _, path := range []string{"api/health", "healthz"} {
+		if !bytes.Equal(files[path], files["version.json"]) || !bytes.Contains(files["_headers"], []byte("/"+path+"\n  Content-Type: application/json\n  Cache-Control: no-store")) {
+			t.Errorf("inconsistent release or headers for %s", path)
+		}
+	}
+	r := identity()
+	if r.Service != "winding-way" || !regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+$`).MatchString(r.Version) || r.Release != "winding-way@"+r.Version+"+"+r.Commit {
+		t.Errorf("unexpected release: %+v", r)
 	}
 }

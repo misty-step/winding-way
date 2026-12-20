@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0 — 2026-12-20
+
+- Publish standalone Privacy Policy and Terms of Service pages linked from every footer. Families can check what stays on their device, how shared links work and how to request deletion.
+- Emit the same Winding Way service name, semantic version and commit at `/healthz`, `/api/health` and `/version.json` without changing the existing Worker or domains.
+
 ## v1.0.1 — 2026-12-19
 
 - **Theme switcher (`web/app.js`, `web/styles.css`):** Replaced the 3-step `system → light → dark` click cycle with an OS-aware one-tap toggle that displays the target mode icon (moon on light pages, sun on dark pages) and disables color transitions for a single repaint frame so every control switches synchronously on the first click.

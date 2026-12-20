@@ -1,0 +1,51 @@
+{{define "contact"}}
+<a class="primary" href="mailto:hello@mistystep.io">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+hello@mistystep.io</a>
+{{end}}
+
+{{define "privacy"}}
+<article class="prose">
+<p class="lead">You can search Winding Way without an account. Your searches and bookmarks stay in this browser.</p>
+
+<h2>What stays on your device</h2>
+<p>Misty Step runs Winding Way, a learning directory for families. We don’t collect personal details about you or your child as you browse. Your browser remembers your bookmarks and theme. They don’t sync across devices.</p>
+<p>To remove a bookmark, open Saved and tap its bookmark icon. Clearing site data in your browser removes the whole list and your theme choice.</p>
+
+<h2>When you share a list</h2>
+<p>When you choose “Copy link” in Saved, the link includes only the items you picked. Anyone with the link can see those items. Changing your list later won’t change a link you’ve already sent.</p>
+
+<h2>How we check the guide</h2>
+<p>We use PostHog to count page views and actions like opening a source. Sentry helps us spot browser errors. These reports leave out search text and shared lists. We don’t build personal profiles or record your screen.</p>
+
+<h2>When you follow a link</h2>
+<p>Other sites have their own privacy policies. Check them before sharing your child’s work or signing up for a program.</p>
+
+<h2>Questions or deletion requests</h2>
+<p>If you email us, we use your address and message to respond. To ask a question or have us delete information you’ve sent us, write to Misty Step. We’ll delete it within 30 days of your request.</p>
+{{template "contact"}}
+</article>
+{{end}}
+
+{{define "terms"}}
+<article class="prose">
+<p class="lead">Misty Step runs Winding Way to help families find learning resources. By using the guide, you agree to these terms.</p>
+
+<h2>Using the guide</h2>
+<p>Feel free to save activities, print them or share a list with another family. Use the guide lawfully. Don’t interfere with other readers, disrupt the site or try to access systems without permission.</p>
+
+<h2>Who owns what</h2>
+<p>Misty Step owns the original writing and artwork in Winding Way. Other creators keep the rights to their materials. Respect those rights and any licenses that apply when you reuse work.</p>
+
+<h2>Outside providers</h2>
+<p>A listing isn’t an endorsement. We don’t control other sites or take responsibility for their content, services or privacy practices. Check costs, eligibility and schedules with the provider before you commit.</p>
+
+<h2>Limits of our responsibility</h2>
+<p>We offer the guide “as is,” without warranties. We can’t guarantee that every listing is current, that the site will always be available or that an activity will suit your child. The state guide is a dated reference, not legal advice.</p>
+<p>To the extent the law allows, Misty Step isn’t liable for indirect or consequential losses from using the guide or being unable to use it.</p>
+
+<h2>Governing law and contact</h2>
+<p>The laws of the State of Tennessee, USA, govern these terms. For questions about the guide or these terms, email Misty Step.</p>
+{{template "contact"}}
+</article>
+{{end}}

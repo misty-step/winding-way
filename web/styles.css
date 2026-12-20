@@ -824,6 +824,14 @@ footer a,
 .top nav a {
   gap: 0.25em;
 }
+#theme[hidden] {
+  display: inline-flex !important;
+  visibility: hidden;
+}
+#saved-count {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
 #theme {
   width: 44px;
   height: 44px;
@@ -1142,4 +1150,60 @@ footer nav a:hover {
     details::details-content {block-size:0;overflow:clip;opacity:0;transition:block-size .25s cubic-bezier(.22,.72,.25,1),opacity .18s,content-visibility .25s allow-discrete}
     details[open]::details-content {block-size:auto;opacity:1}
   }
+}
+
+.legal main,
+.legal .sky .wrap {
+  max-width: 720px;
+}
+.legal .lead {
+  margin-top: 0;
+  color: var(--accent);
+  text-wrap: pretty;
+}
+.legal article p {
+  text-wrap: pretty;
+}
+.legal article .primary {
+  margin-top: 16px;
+  min-height: 48px;
+  font-size: 1rem;
+}
+footer nav[aria-label="Policies"] a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+footer nav[aria-label="Policies"] a:hover {
+  text-decoration-color: currentColor;
+}
+@media screen {
+  .legal .sky .wrap {
+    min-height: 184px;
+  }
+  .legal .sky p {
+    margin-top: 8px;
+    font-size: 0.94rem;
+  }
+  .legal .sky .vista {
+    mask-image: linear-gradient(90deg, transparent, black 62%);
+  }
+  .legal main {
+    min-height: auto;
+  }
+  footer {column-gap: 32px}
+}
+@media screen and (max-width: 810px) {
+  footer {flex-wrap: wrap; gap: 0 12px}
+  .guide-footer summary {font-size: 0.875rem}
+  footer nav[aria-label="Policies"] {order: 3; width: 100%}
+  .legal .sky .vista {
+    height: 108px;
+    right: 0;
+    mask-image: linear-gradient(transparent, black 36%);
+  }
+}
+@media print {
+  .legal .sky {background: white; color: black}
+  .legal .sky p {color: black}
+  .legal .sky .vista {display: none}
 }

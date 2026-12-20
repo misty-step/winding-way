@@ -16,6 +16,8 @@ go run . build
 python3 -m http.server 8327 --bind 127.0.0.1 --directory dist
 ```
 
+To test extensionless URLs like `/privacy` and `/terms` with production routing and headers, use `npx wrangler@4.173.1 dev --local` instead of the Python server.
+
 Open [the local guide](http://127.0.0.1:8327/). Rebuild after edits. A failed validation leaves the previous output intact.
 
 ## Query the guide
@@ -56,6 +58,6 @@ npx wrangler@4.173.1 deployments list
 npx wrangler@4.173.1 deploy --keep-vars
 ```
 
-Record the previous version ID before deployment. Verify `/version.json` and `/healthz` against `git rev-parse HEAD` on windingway.mistystep.io and projectmercury.mistystep.io. If a release breaks the guide, restore the previous Worker version with `npx wrangler@4.173.1 rollback VERSION_ID` and verify both addresses again.
+Record the previous version ID before deployment. Verify `/version.json`, `/api/health` and `/healthz` against `git rev-parse HEAD` on windingway.mistystep.io and projectmercury.mistystep.io. If a release breaks the guide, restore the previous Worker version with `npx wrangler@4.173.1 rollback VERSION_ID` and verify both addresses again.
 
 On desktop and a narrow phone, open an activity, save it and its source, reload, compare them and open a copied link in another browser. Confirm an existing list survives. Try a library search, clear an empty result, switch from Sacramento to Yuba City, follow a college path and expand a California citation. Check a missing URL returns the guide’s 404 page.

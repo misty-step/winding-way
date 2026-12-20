@@ -38,6 +38,10 @@
 </nav>
 <button id="theme" hidden aria-label="Change theme"></button>
 </div></header>
+{{if eq .Area "legal"}}<div class="sky">
+<img class="vista" src="/foothills.svg" alt="" width="900" height="320">
+<div class="wrap"><h1>{{.Title}}</h1>
+<p>Effective <time datetime="2026-12-20">December 20, 2026</time></p></div></div>{{end}}
 {{if .Home}}<div class="sky">
 <img class="vista" src="/foothills.svg" alt="" width="900" height="320" fetchpriority="high">
 <div class="wrap"><h1>What’s the next step?</h1>
@@ -47,6 +51,7 @@
 <footer>
 <details class="guide-footer"><summary>More from Winding Way {{template "arrow"}}</summary>
 <nav aria-label="More from Winding Way"><a href="/entries/">Library filters</a><a href="/paths/">Learning paths</a><a href="/states/">US state guide</a><a href="/approaches/">Approaches</a><a href="/about/">About &amp; sources</a><a href="/six-activities.pdf">Print activities (PDF)</a></nav></details>
+<nav aria-label="Policies"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav>
 <a class="publisher" href="https://mistystep.io/" target="_blank" rel="noopener noreferrer"><img src="/mist.svg" width="19" height="19" alt=""> Misty Step</a>
 </footer></body></html>
 {{end}}
