@@ -71,10 +71,14 @@
   text-decoration: underline;
 }
 .ww-item p,
+.ww-item .prompt,
 .ww-item > a {
   grid-column: 1 / -1;
   max-width: 720px;
   justify-self: start;
+}
+.ww-item .prompt {
+  width: 100%;
 }
 .ww-item p + p {
   margin-top: 0.7rem;

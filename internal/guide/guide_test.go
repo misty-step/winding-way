@@ -50,3 +50,27 @@ func TestInvalidCatalog(t *testing.T) {
 		})
 	}
 }
+
+func TestItemsPreservePrompts(t *testing.T) {
+	c := catalog(t)
+	items := c.Items()
+	prompts := 0
+	for _, r := range c.Resources {
+		got, ok := items[r.ID]
+		if !ok {
+			t.Fatalf("missing item for %s", r.ID)
+		}
+		if got.Prompt != r.Prompt {
+			t.Errorf("%s: item prompt %q != resource prompt %q", r.ID, got.Prompt, r.Prompt)
+		}
+		if r.Prompt != "" {
+			prompts++
+		}
+	}
+	if prompts == 0 {
+		t.Fatal("expected at least one resource prompt")
+	}
+	if items["synthesis-tutor"].Prompt != "" {
+		t.Errorf("synthesis-tutor should not carry a fake prompt, got %q", items["synthesis-tutor"].Prompt)
+	}
+}

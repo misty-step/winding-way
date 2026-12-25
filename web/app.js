@@ -285,6 +285,7 @@
       item.fit,
       first(item) + " — " + item.try,
       last(item) + " — " + item.caveat,
+      item.prompt && "A prompt to try — " + item.prompt,
       location.origin + item.href,
       item.url,
     ]
@@ -312,6 +313,15 @@
       const p = make("p");
       p.append(make("strong", label + " "), detail);
       article.append(p);
+    }
+    if (item.prompt) {
+      const box = make("div", "", "prompt");
+      box.append(
+        make("h3", "A prompt to try"),
+        make("p", item.prompt),
+        make("button", "Copy prompt", "copy-prompt"),
+      );
+      article.append(box);
     }
     if (item.url)
       article.append(
@@ -373,6 +383,9 @@
             : "What to consider",
         (item) => item.caveat,
       ],
+      ...(pair.some((id) => catalog[id].prompt)
+        ? [["AI prompt", (item) => item.prompt || "No starter prompt"]]
+        : []),
       [
         "Sources",
         (item) =>

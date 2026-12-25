@@ -257,8 +257,17 @@
   transition: transform 0.22s cubic-bezier(0.18, 0.8, 0.25, 1);
   transform: rotate(90deg);
 }
-.choice details[open] .arrow {
+.choice details[open] .decision .arrow {
   transform: rotate(-90deg);
+}
+.explain .byline {
+  margin-top: 6px;
+}
+.explain .byline .date {
+  margin-top: 0;
+}
+.explain .byline a {
+  font-size: 0.9rem;
 }
 .choice .explain {
   max-width: 690px;

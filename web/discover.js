@@ -204,7 +204,10 @@
       "#" +
       btn.dataset.topic +
       (btn.dataset.topic === "places" ? "/" + region : "");
-    if (location.hash !== hash) history.pushState(null, "", hash);
+    if (location.hash !== hash) {
+      history.pushState(null, "", hash);
+      lastHash = location.hash;
+    }
     refresh();
     const heading = $("collection-title");
     if (
@@ -218,25 +221,46 @@
       });
     }
   }
+  let lastHash = location.hash;
   function loadTopic(animate = false) {
+    lastHash = location.hash;
     const [topic, place] = location.hash.slice(1).split("/");
     current = topics.find((t) => t.dataset.topic === topic) || topics[0];
     if (locations.some((b) => b.dataset.local === place)) region = place;
     expand(topics.indexOf(current) > 4);
     refresh(animate);
   }
-  // Keep Discover useful when the reader is far below the search field.
-  document.querySelector(".top nav a").addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    if (scrollY > 100) {
+  // Reset Discover cleanly from a topic hash or filter instead of trapping the reader.
+  for (const navHome of document.querySelectorAll('.top a[href="/"]')) {
+    navHome.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const needsReset =
+        location.hash !== "" ||
+        current !== topics[0] ||
+        search.value !== "" ||
+        free.getAttribute("aria-pressed") === "true";
+      if (!needsReset && scrollY <= 100) return;
       e.preventDefault();
-      window.scrollTo({
-        top: 0,
-        behavior: reduced.matches ? "instant" : "smooth",
-      });
+      if (needsReset) {
+        current = topics[0];
+        search.value = "";
+        on(free, false);
+        expand(false);
+        if (location.hash) {
+          history.pushState(null, "", location.pathname + location.search);
+          lastHash = "";
+        }
+        refresh(true);
+      }
+      if (scrollY > 0) {
+        window.scrollTo({
+          top: 0,
+          behavior: reduced.matches ? "instant" : "smooth",
+        });
+      }
       if (e.detail === 0) search.focus({ preventScroll: true });
-    }
-  });
+    });
+  }
   topics.forEach((btn) => (btn.onclick = () => select(btn)));
   locations.forEach(
     (btn) =>
@@ -288,6 +312,11 @@
     },
     true,
   );
-  window.addEventListener("hashchange", () => loadTopic(true));
+  function onRouteChange() {
+    if (location.hash === lastHash) return;
+    loadTopic(true);
+  }
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("popstate", onRouteChange);
   loadTopic();
 })();
