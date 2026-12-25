@@ -222,6 +222,7 @@ type Item struct {
 	Fit      string `json:"fit"`
 	Try      string `json:"try"`
 	Caveat   string `json:"caveat"`
+	Prompt   string `json:"prompt,omitempty"`
 	URL      string `json:"url"`
 	Href     string `json:"href"`
 	Time     string `json:"time,omitempty"`
@@ -232,11 +233,35 @@ type Item struct {
 func (c *Catalog) Items() map[string]Item {
 	m := map[string]Item{}
 	for _, r := range c.Resources {
-		m[r.ID] = Item{r.Name, r.Format, r.Subject, r.Cost(), r.Fit, r.Try, r.Caveat, r.URL, r.Href(), "", r.Date(), r.Location}
+		m[r.ID] = Item{
+			Name:     r.Name,
+			Kind:     r.Format,
+			Subject:  r.Subject,
+			Access:   r.Cost(),
+			Fit:      r.Fit,
+			Try:      r.Try,
+			Caveat:   r.Caveat,
+			Prompt:   r.Prompt,
+			URL:      r.URL,
+			Href:     r.Href(),
+			Checked:  r.Date(),
+			Location: r.Location,
+		}
 	}
 	for _, s := range c.Steps {
 		r := c.ByID[s.Source]
-		m[s.ID] = Item{s.Title, "Activity", r.Subject, "", s.Activity, s.Easier, s.Further, r.URL, s.Href(), s.Time, r.Date(), ""}
+		m[s.ID] = Item{
+			Name:    s.Title,
+			Kind:    "Activity",
+			Subject: r.Subject,
+			Fit:     s.Activity,
+			Try:     s.Easier,
+			Caveat:  s.Further,
+			URL:     r.URL,
+			Href:    s.Href(),
+			Time:    s.Time,
+			Checked: r.Date(),
+		}
 	}
 	return m
 }

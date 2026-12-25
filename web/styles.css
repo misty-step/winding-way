@@ -1103,6 +1103,12 @@ footer nav a:hover {
   padding: 16px 20px 5px;
   border-radius: 10px;
 }
+.prompt h3 {
+  font: 650 1rem/1.45 system-ui, sans-serif;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
 .prompt p {
   font: 1.15rem/1.52 var(--serif);
 }

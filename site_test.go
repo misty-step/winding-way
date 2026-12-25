@@ -228,3 +228,119 @@ func TestPrivacyMatchesReporting(t *testing.T) {
 		}
 	}
 }
+
+func TestContentIntegrityAndDiscoverability(t *testing.T) {
+	c, files := buildPages(t)
+	groups, err := collections(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Every resource must belong to at least one curated collection (other than "all").
+	covered := map[string]bool{}
+	var aiGroup collection
+	for _, g := range groups {
+		if g.ID == "ai" {
+			aiGroup = g
+		}
+		if g.ID == "all" {
+			continue
+		}
+		for _, id := range strings.Fields(g.Picks) {
+			covered[id] = true
+		}
+	}
+	for _, r := range c.Resources {
+		if !covered[r.ID] {
+			t.Errorf("resource %q is orphaned from all curated collections", r.ID)
+		}
+	}
+
+	// Verify the 6 rescued Free Arts, Humanities, and Math resources are also connected to paths.
+	inPath := map[string]bool{}
+	for _, p := range c.Paths {
+		for _, id := range p.Resources {
+			inPath[id] = true
+		}
+	}
+	for _, id := range []string{
+		"ableton-learning-music",
+		"count-jack",
+		"digital-inquiry-group-boston-massacre",
+		"library-of-congress-the-dust-bowl",
+		"national-gallery-of-art-drawing-everyday-objects",
+		"the-met-hokusais-great-wave",
+	} {
+		if !covered[id] || !inPath[id] {
+			t.Errorf("rescued resource %q must appear in both a curated collection and a learning path", id)
+		}
+	}
+
+	// Verify AI collection copy is honest about puzzle-first tools without prompts.
+	if strings.Contains(aiGroup.Intro, "Each prompt below") || !strings.Contains(aiGroup.Intro, "Synthesis Tutor") {
+		t.Errorf("ai collection intro should honestly distinguish prompt tools from Synthesis Tutor: %q", aiGroup.Intro)
+	}
+
+	// Verify items.json preserves prompts for prompt-based AI tools and omits them for Synthesis Tutor.
+	var items map[string]guide.Item
+	if err := json.Unmarshal(files["items.json"], &items); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"chatgpt-study", "gemini-notebook", "goblins-for-parents", "khanmigo"} {
+		if items[id].Prompt == "" || items[id].Prompt != c.ByID[id].Prompt {
+			t.Errorf("items.json dropped prompt for %s", id)
+		}
+	}
+	if items["synthesis-tutor"].Prompt != "" {
+		t.Errorf("items.json should omit prompt for puzzle-first synthesis-tutor")
+	}
+
+	// Verify / links directly to all /resources/* pages and to /stage/*, and /paths/ links to every stage.
+	home := string(files["index.html"])
+	for _, r := range c.Resources {
+		if !strings.Contains(home, `href="`+r.Href()+`"`) {
+			t.Errorf("index.html missing direct link to %s", r.Href())
+		}
+	}
+	if !strings.Contains(home, `href="/stage/from-birth/"`) {
+		t.Error("index.html missing link to /stage/from-birth/")
+	}
+	pathsPage := string(files["paths/index.html"])
+	for _, st := range guide.Stages {
+		if !strings.Contains(pathsPage, `href="/stage/`+st.ID+`/"`) {
+			t.Errorf("paths/index.html missing link to /stage/%s/", st.ID)
+		}
+	}
+
+	// Verify every generated HTML page (except 404.html) is reachable from / via internal links.
+	href := regexp.MustCompile(`href="(/[^"#?]*)"`)
+	toFile := func(path string) string {
+		dest := strings.TrimPrefix(path, "/")
+		if strings.HasSuffix(path, "/") {
+			dest += "index.html"
+		} else if _, ok := files[dest]; !ok {
+			dest += ".html"
+		}
+		return dest
+	}
+	visited := map[string]bool{"index.html": true}
+	queue := []string{"index.html"}
+	for len(queue) > 0 {
+		cur := queue[0]
+		queue = queue[1:]
+		for _, m := range href.FindAllSubmatch(files[cur], -1) {
+			dest := toFile(html.UnescapeString(string(m[1])))
+			if strings.HasSuffix(dest, ".html") && !visited[dest] {
+				if _, ok := files[dest]; ok {
+					visited[dest] = true
+					queue = append(queue, dest)
+				}
+			}
+		}
+	}
+	for name := range files {
+		if strings.HasSuffix(name, ".html") && name != "404.html" && !visited[name] {
+			t.Errorf("generated route %s is unreachable from /", name)
+		}
+	}
+}

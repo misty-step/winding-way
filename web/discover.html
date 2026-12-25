@@ -41,7 +41,7 @@
 {{template "prompt" .}}
 <div class="provider"><a class="primary" href="{{.URL}}" target="_blank" rel="noopener noreferrer" data-source-type="provider">{{if eq .ID "mentava"}}Check reading readiness{{else}}Visit {{.Name}}{{end}} {{template "out"}}</a>
 {{if .Also}}<a href="{{.Also}}" target="_blank" rel="noopener noreferrer" data-source-type="provider">{{if eq .ID "mentava"}}Pricing and trial{{else}}More details{{end}} {{template "out"}}</a>{{end}}
-</div><p class="date">Source reviewed {{.Date}}</p>
+</div><div class="byline"><span class="date">Source reviewed {{.Date}}</span><a href="{{.Href}}">Resource page {{template "arrow"}}</a></div>
 </div>
 </details>
 <button hidden data-save="{{.ID}}" aria-label="Save {{.Name}}"></button>
