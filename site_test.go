@@ -344,3 +344,83 @@ func TestContentIntegrityAndDiscoverability(t *testing.T) {
 		}
 	}
 }
+
+func TestLLMsTxtHealthAndModernLightSurface(t *testing.T) {
+	c, files := buildPages(t)
+
+	// Verify /api/health, /healthz, and /version.json include ok:true and release metadata.
+	for _, path := range []string{"api/health", "healthz", "version.json"} {
+		var payload map[string]any
+		if err := json.Unmarshal(files[path], &payload); err != nil {
+			t.Fatalf("%s invalid JSON: %v", path, err)
+		}
+		if payload["ok"] != true {
+			t.Errorf("%s expected ok=true, got %#v", path, payload["ok"])
+		}
+		if payload["release"] == "" {
+			t.Errorf("%s missing release field", path)
+		}
+	}
+
+	// Verify /llms.txt summarizes collections, stages, paths, local guides, state refs, and JSON endpoints.
+	llms := string(files["llms.txt"])
+	for _, want := range []string{
+		"# Winding Way",
+		"https://windingway.mistystep.io/guide.json",
+		"https://windingway.mistystep.io/items.json",
+		"https://windingway.mistystep.io/dump.json",
+		"https://windingway.mistystep.io/api/health",
+		"https://windingway.mistystep.io/sitemap.xml",
+		"https://windingway.mistystep.io/states/",
+		"https://windingway.mistystep.io/privacy",
+		"https://windingway.mistystep.io/terms",
+		"## Curated Collections",
+		"## Developmental Stages & Activities",
+		"## Learning Paths",
+		"## Local Guides & US State References",
+	} {
+		if !strings.Contains(llms, want) {
+			t.Errorf("llms.txt missing %q", want)
+		}
+	}
+	for _, st := range guide.Stages {
+		if !strings.Contains(llms, "/stage/"+st.ID+"/") {
+			t.Errorf("llms.txt missing stage %s", st.ID)
+		}
+	}
+	for _, p := range c.Paths {
+		if !strings.Contains(llms, p.Href()) {
+			t.Errorf("llms.txt missing path %s", p.Href())
+		}
+	}
+	headers := string(files["_headers"])
+	if !strings.Contains(headers, "/llms.txt\n  Content-Type: text/plain; charset=utf-8") {
+		t.Error("_headers missing /llms.txt text/plain header")
+	}
+	if !strings.Contains(headers, "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable") {
+		t.Error("_headers missing immutable cache rule for /fonts/*")
+	}
+
+	// Verify self-hosted IBM Plex fonts are emitted and zero Georgia / warm cream broadsheet defaults remain.
+	for _, font := range []string{
+		"fonts/ibm-plex-sans-latin-400-normal.woff2",
+		"fonts/ibm-plex-sans-latin-500-normal.woff2",
+		"fonts/ibm-plex-sans-latin-600-normal.woff2",
+		"fonts/ibm-plex-mono-latin-400-normal.woff2",
+		"fonts/ibm-plex-mono-latin-500-normal.woff2",
+		"fonts/OFL-IBMPlex.txt",
+	} {
+		if len(files[font]) == 0 {
+			t.Errorf("missing font asset %s", font)
+		}
+	}
+	combinedCSS := string(files["styles.css"]) + string(files["discover.css"])
+	for _, forbidden := range []string{"Georgia", "Times New Roman", "#f9f7ef", "#fffdf7", "#fffdf6", "--serif"} {
+		if strings.Contains(combinedCSS, forbidden) {
+			t.Errorf("CSS still contains broadsheet token %q", forbidden)
+		}
+	}
+	if !strings.Contains(combinedCSS, "IBM Plex Sans") || !strings.Contains(combinedCSS, "IBM Plex Mono") {
+		t.Error("CSS missing IBM Plex Sans / IBM Plex Mono declarations")
+	}
+}

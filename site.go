@@ -18,10 +18,11 @@ import (
 	"github.com/misty-step/winding-way/internal/reference"
 )
 
-//go:embed web/*
+//go:embed web/* web/fonts/*
 var assets embed.FS
 
 type release struct {
+	OK          bool   `json:"ok"`
 	Service     string `json:"service"`
 	Version     string `json:"version"`
 	Commit      string `json:"commit"`
@@ -31,7 +32,7 @@ type release struct {
 }
 
 func identity() release {
-	r := release{Service: "winding-way", Version: "1.1.0", Environment: os.Getenv("MERCURY_ENVIRONMENT"), Commit: os.Getenv("MERCURY_COMMIT"), BuiltAt: time.Now().Unix()}
+	r := release{OK: true, Service: "winding-way", Version: "1.1.0", Environment: os.Getenv("MERCURY_ENVIRONMENT"), Commit: os.Getenv("MERCURY_COMMIT"), BuiltAt: time.Now().Unix()}
 	if r.Environment == "" {
 		r.Environment = "development"
 	}
@@ -280,6 +281,7 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 	}); err != nil {
 		return nil, err
 	}
+	release.OK = true
 	for k, obj := range map[string]any{"version.json": release, "healthz": release, "api/health": release, "items.json": c.Items(), "guide.json": c, "dump.json": ref} {
 		b, e := json.Marshal(obj)
 		if e != nil {
@@ -287,7 +289,16 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		}
 		files[k] = append(b, '\n')
 	}
-	for _, file := range []string{"app.js", "discover.js", "discover.css", "sentry.js", "posthog.js", "browse.js", "foothills.svg", "six-activities.pdf", "mist.svg", "styles.css", "_headers"} {
+	for _, file := range []string{
+		"app.js", "discover.js", "discover.css", "sentry.js", "posthog.js", "browse.js",
+		"foothills.svg", "six-activities.pdf", "mist.svg", "styles.css", "_headers",
+		"fonts/ibm-plex-sans-latin-400-normal.woff2",
+		"fonts/ibm-plex-sans-latin-500-normal.woff2",
+		"fonts/ibm-plex-sans-latin-600-normal.woff2",
+		"fonts/ibm-plex-mono-latin-400-normal.woff2",
+		"fonts/ibm-plex-mono-latin-500-normal.woff2",
+		"fonts/OFL-IBMPlex.txt",
+	} {
 		if file == "posthog.js" && shell.Analytics == "" {
 			continue
 		}
@@ -304,8 +315,65 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 	files["styles.css"] = append(append(files["styles.css"], css...), reference.CSS...)
 	files["robots.txt"] = []byte("User-agent: *\nAllow: /\nSitemap: " + base + "/sitemap.xml\n")
 	files["sitemap.xml"] = []byte("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>" + strings.Join(urls, "</loc></url>\n<url><loc>") + "</loc></url>\n</urlset>\n")
-	files["llms.txt"] = []byte("# Winding Way\n\nA family learning guide from birth to college. Activities and suggested stages are editorial. Confirm current details with each provider.\n\n- [Resources, steps and paths](" + base + "/guide.json)\n- [Dated entry and state research](" + base + "/dump.json)\n- [State references](" + base + "/states/)\n- [All pages](" + base + "/sitemap.xml)\n")
+	files["llms.txt"] = renderLLMsTxt(base, c, groups, ref)
 	return files, nil
+}
+
+func renderLLMsTxt(base string, c *guide.Catalog, groups []collection, ref *reference.Catalog) []byte {
+	var b strings.Builder
+	fmt.Fprintf(&b, "# Winding Way\n\n")
+	fmt.Fprintf(&b, "> A family learning resource directory and activity guide from birth through college by Misty Step. Account-free, locally searchable, with dated provider sources and US state home-education references.\n\n")
+	fmt.Fprintf(&b, "Activities, curated collections, and suggested developmental stages are editorial. Confirm live prices, schedules, and eligibility with each provider. No personal data is collected; bookmarks stay in the reader's browser.\n\n")
+
+	fmt.Fprintf(&b, "## Machine-Readable Endpoints\n\n")
+	fmt.Fprintf(&b, "- [Guide catalog JSON](%s/guide.json): All %d resources, %d activities/steps, and %d learning paths.\n", base, len(c.Resources), len(c.Steps), len(c.Paths))
+	fmt.Fprintf(&b, "- [Indexed items JSON](%s/items.json): Lookup table of all %d resources and activities for bookmarks, comparisons, and copyable AI starter prompts.\n", base, len(c.Items()))
+	fmt.Fprintf(&b, "- [Dated reference archive JSON](%s/dump.json): %d sourced entries, %d US state/DC guides, and %d archived citations.\n", base, len(ref.Entries), len(ref.States), len(ref.Sources))
+	fmt.Fprintf(&b, "- [Health & build identity](%s/api/health): Static JSON health and release marker (also at %s/healthz and %s/version.json).\n", base, base, base)
+	fmt.Fprintf(&b, "- [Sitemap XML](%s/sitemap.xml): Complete list of published HTML routes.\n\n", base)
+
+	fmt.Fprintf(&b, "## Curated Collections\n\n")
+	for _, g := range groups {
+		anchor := base + "/"
+		if g.ID != "picks" {
+			anchor = base + "/#" + g.ID
+		}
+		label := g.Name
+		if g.Title != "" && g.Title != g.Name {
+			label = g.Name + " — " + g.Title
+		}
+		fmt.Fprintf(&b, "- [%s](%s): %s\n", label, anchor, g.Intro)
+	}
+	b.WriteString("\n## Developmental Stages & Activities\n\n")
+	for _, st := range guide.Stages {
+		count := 0
+		for _, s := range c.Steps {
+			if s.Stage == st.ID {
+				count++
+			}
+		}
+		fmt.Fprintf(&b, "- [%s](%s/stage/%s/): %d hands-on activities and starting guides.\n", st.Name, base, st.ID, count)
+	}
+	b.WriteString("\n## Learning Paths\n\n")
+	for _, p := range c.Paths {
+		fmt.Fprintf(&b, "- [%s](%s%s): %s (%d resources)\n", p.Title, base, p.Href(), p.Description, len(p.Resources))
+	}
+	b.WriteString("\n## Local Guides & US State References\n\n")
+	for _, reg := range guide.Regions {
+		count := len(c.Search(guide.Query{Region: reg.ID}))
+		fmt.Fprintf(&b, "- [%s](%s/nearby/%s/): %d local and regional programs.\n", reg.Name, base, reg.ID, count)
+	}
+	fmt.Fprintf(&b, "- [Resource library](%s/entries/): Filter all %d resources by stage, subject, format, and access.\n", base, len(c.Resources))
+	fmt.Fprintf(&b, "- [US state home-education guide](%s/states/): Dated pathways, duties, and statutory citations for all 50 states and DC.\n", base)
+	fmt.Fprintf(&b, "- [Educational approaches](%s/approaches/): Curated references grouped by pedagogy and approach.\n", base)
+	fmt.Fprintf(&b, "- [Saved & side-by-side comparison](%s/saved/): Local browser bookmarks, print view, and shareable URL-fragment lists.\n\n", base)
+
+	b.WriteString("## About, Policies & Printables\n\n")
+	fmt.Fprintf(&b, "- [About & editorial standards](%s/about/)\n", base)
+	fmt.Fprintf(&b, "- [Six activities printable handout (PDF)](%s/six-activities.pdf)\n", base)
+	fmt.Fprintf(&b, "- [Privacy Policy](%s/privacy)\n", base)
+	fmt.Fprintf(&b, "- [Terms of Service](%s/terms)\n", base)
+	return []byte(b.String())
 }
 
 func build(c *guide.Catalog, ref *reference.Catalog) error {
