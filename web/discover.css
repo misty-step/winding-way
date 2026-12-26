@@ -55,7 +55,7 @@
   color: #475569;
 }
 .lookup button {
-  color: #0a6655;
+  color: light-dark(var(--accent), #0a6655);
   font-size: 0.89rem;
   font-weight: 600;
 }
