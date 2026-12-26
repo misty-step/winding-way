@@ -39,14 +39,14 @@
   --paper: #f7f9fc;
   --surface: #ffffff;
   --wash: #eef2f6;
-  --accent: #0a6655;
+  --accent: #085748;
   --on-accent: #ffffff;
   --dim: #425466;
   --line: #cbd5e1;
   --tint: #e6f4f0;
-  --gold: #8c4a08;
+  --gold: #7c4006;
   --navy: #102638;
-  --focus: #0a6655;
+  --focus: var(--accent);
   --control-shadow: none;
   --primary-shadow: none;
   --header-edge: rgba(148, 163, 184, 0.24);

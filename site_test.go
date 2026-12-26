@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"encoding/json"
 	"html"
+	"math"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -422,5 +424,43 @@ func TestLLMsTxtHealthAndModernLightSurface(t *testing.T) {
 	}
 	if !strings.Contains(combinedCSS, "IBM Plex Sans") || !strings.Contains(combinedCSS, "IBM Plex Mono") {
 		t.Error("CSS missing IBM Plex Sans / IBM Plex Mono declarations")
+	}
+}
+
+func TestLightModeContrast(t *testing.T) {
+	css, err := assets.ReadFile("web/styles.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The first :root block defines the light palette before dark mode overrides.
+	root := regexp.MustCompile(`:root\s*\{[^}]*\}`).Find(css)
+	luminance := func(name string) float64 {
+		t.Helper()
+		match := regexp.MustCompile(`--` + name + `:\s*#([[:xdigit:]]{6});`).FindSubmatch(root)
+		if match == nil {
+			t.Fatalf("missing light color --%s", name)
+		}
+		rgb, _ := strconv.ParseUint(string(match[1]), 16, 24)
+		channel := func(c byte) float64 {
+			v := float64(c) / 255
+			if v <= 0.04045 {
+				return v / 12.92
+			}
+			return math.Pow((v+0.055)/1.055, 2.4)
+		}
+		return 0.2126*channel(byte(rgb>>16)) + 0.7152*channel(byte(rgb>>8)) + 0.0722*channel(byte(rgb))
+	}
+	for _, pair := range [][2]string{
+		{"gold", "paper"},   // prices
+		{"accent", "paper"}, // links
+		{"accent", "surface"},
+		{"accent", "wash"},
+		{"accent", "tint"},
+		{"on-accent", "accent"}, // selected topics
+	} {
+		a, b := luminance(pair[0]), luminance(pair[1])
+		if ratio := (max(a, b) + 0.05) / (min(a, b) + 0.05); ratio < 7 {
+			t.Errorf("--%s on --%s has contrast %.3f:1, want at least 7:1", pair[0], pair[1], ratio)
+		}
 	}
 }
