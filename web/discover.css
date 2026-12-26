@@ -3,18 +3,19 @@
   isolation: isolate;
   overflow: hidden;
   background: var(--navy);
-  color: #fff1d3;
+  color: #f8fafc;
 }
 .directory-hero .wrap {
-  padding: 24px 0 38px;
+  padding: 26px 0 38px;
 }
 .directory-hero h1 {
-  font-size: clamp(2rem, 4.2vw, 3.6rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(1.9rem, 3.8vw, 3.05rem);
+  letter-spacing: -0.03em;
+  color: #f8fafc;
 }
 .directory-hero p {
-  font-size: 1.06rem;
-  color: #e1e9eb;
+  font-size: 1.04rem;
+  color: #cbd5e1;
   margin: 11px 0 23px;
   max-width: 55%;
   text-wrap: balance;
@@ -27,8 +28,8 @@
 }
 .lookup {
   width: min(520px, 55%);
-  background: #fffdf6;
-  color: #162d38;
+  background: #ffffff;
+  color: #0f1f2c;
   display: flex;
   align-items: center;
   padding: 0 14px;
@@ -47,14 +48,14 @@
   display: none;
 }
 .lookup:focus-within {
-  outline: 3px solid #edb16d;
+  outline: 2px solid #7be3c3;
   outline-offset: 3px;
 }
 .lookup input::placeholder {
-  color: #536367;
+  color: #475569;
 }
 .lookup button {
-  color: #096554;
+  color: #0a6655;
   font-size: 0.89rem;
   font-weight: 600;
 }
@@ -75,8 +76,8 @@
 .locations button,
 #free {
   min-height: 44px;
-  font-size: 0.96rem;
-  font-weight: 560;
+  font-size: 0.93rem;
+  font-weight: 500;
   justify-content: flex-start;
   padding: 0 14px;
   border-radius: 7px;
@@ -93,7 +94,8 @@
 .locations [aria-pressed="true"]:hover,
 #free[aria-pressed="true"] {
   background: var(--accent);
-  color: var(--paper);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 .topics button::before {
   content: "";
@@ -127,7 +129,7 @@
   gap: 14px;
 }
 .select-head h2 {
-  font-size: clamp(1.7rem, 3.3vw, 2.25rem);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
 }
 #free {
   font-size: 0.89rem;
@@ -171,7 +173,8 @@
 .result-meta {
   min-height: 44px;
   padding: 6px 0;
-  font-size: 0.88rem;
+  font: 500 0.82rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--dim);
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
@@ -188,7 +191,8 @@
 .copy-prompt,
 .more-resources {
   color: var(--accent);
-  font-weight: 630;
+  font-family: var(--sans);
+  font-weight: 600;
 }
 #search-all {
   text-decoration: underline;
@@ -223,12 +227,12 @@
   display: block;
 }
 .rname {
-  font: normal clamp(1.34rem, 2.1vw, 1.68rem) / 1.17 var(--serif);
-  letter-spacing: -0.025em;
+  font: 600 clamp(1.12rem, 1.6vw, 1.28rem) / 1.3 var(--sans);
+  letter-spacing: -0.015em;
 }
 .cost {
-  font-size: 0.92rem;
-  font-weight: 630;
+  font: 500 0.84rem/1.25 var(--mono);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--gold);
 }
@@ -238,9 +242,14 @@
   max-width: 665px;
   color: var(--dim);
 }
-.place,
-.date {
+.place {
   font-size: 0.875rem;
+  color: var(--dim);
+  margin-top: 6px;
+}
+.date {
+  font: 400 0.8rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--dim);
   margin-top: 6px;
 }
@@ -249,7 +258,7 @@
   gap: 6px;
   color: var(--accent);
   font-size: 0.9rem;
-  font-weight: 620;
+  font-weight: 600;
   min-height: 28px;
 }
 .decision .arrow {
@@ -274,7 +283,7 @@
   padding: 0 0 20px;
 }
 .explain h3 {
-  font: 650 1rem/1.45 system-ui;
+  font: 600 0.96rem/1.45 var(--sans);
   letter-spacing: 0;
   margin: 15px 0 4px;
   color: var(--ink);
@@ -388,7 +397,7 @@
     right: -82px;
   }
   .directory-hero h1 {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
   }
 }
 @media (max-width: 680px) {
@@ -488,10 +497,10 @@
     gap: 5px;
   }
   .select-head h2 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
   }
   .choice .prompt p {
-    font-size: 1.1rem;
+    font-size: 0.88rem;
   }
 }
 @media (max-width: 370px) {

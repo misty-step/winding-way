@@ -4,10 +4,10 @@ package reference
 const CSS = `
 .ref{max-width:830px;margin:auto;overflow-wrap:anywhere}
 .ref-index{max-width:1080px}
-.ref h1{font-size:clamp(2.3rem,5vw,3.65rem)}
-.ref h2{font-size:clamp(1.55rem,3vw,2.05rem);margin:1.7rem 0 .7rem}
+.ref h1{font-size:clamp(1.85rem,3.8vw,2.75rem)}
+.ref h2{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:1.7rem 0 .7rem}
 .ref section{scroll-margin-top:1rem}
-.ref .ref-intro{font:1.25rem/1.5 var(--serif);margin:1rem 0;max-width:65ch}
+.ref .ref-intro{font:400 1.12rem/1.55 var(--sans);color:var(--dim);margin:1rem 0;max-width:65ch}
 .ref .ref-note{color:var(--dim);font-size:.92rem;margin:.55rem 0}
 .ref a,.ref summary{color:var(--accent);min-height:44px;max-width:100%;display:inline-flex;align-items:center;justify-content:flex-start;text-align:left;white-space:normal}
 .ref summary{cursor:pointer;font-size:.93rem;font-weight:600}
@@ -23,11 +23,11 @@ const CSS = `
 .ref .ref-grid a:hover{text-decoration:underline}
 .ref .ref-map h2{margin-top:0;font-size:1.5rem}
 .ref .ref-key{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.7rem;font-size:.93rem;margin:.85rem 0}
-.ref .ref-badge{display:inline-block;min-width:85px;text-align:center;font:600 .8rem/1.55 system-ui,sans-serif;border-radius:4px;padding:.2rem .42rem;white-space:nowrap}
-.ref .ref-no_notice{background:#e4efdc;color:#26513e}
-.ref .ref-low{background:#8ec3af;color:#123a33}
-.ref .ref-moderate{background:#366579;color:#fff}
-.ref .ref-high{background:#173344;color:#fff;box-shadow:inset 0 0 0 1px #517382}
+.ref .ref-badge{display:inline-block;min-width:85px;text-align:center;font:500 .76rem/1.5 var(--mono);border-radius:4px;padding:.2rem .42rem;white-space:nowrap}
+.ref .ref-no_notice{background:#e6f4f0;color:#0a5446}
+.ref .ref-low{background:#c8e7df;color:#0d3b33}
+.ref .ref-moderate{background:#2c5d78;color:#fff}
+.ref .ref-high{background:#102638;color:#fff;border:1px solid #3c5c70}
 .ref-table{border-collapse:collapse;width:100%;font-size:.92rem;text-align:left;font-variant-numeric:tabular-nums}
 .ref-table th,.ref-table td{padding:.37rem .55rem;border-bottom:1px solid var(--line)}
 .ref-table td:nth-child(4){white-space:nowrap}
@@ -38,9 +38,9 @@ const CSS = `
 .ref-rows dt span{display:block;font-weight:450;font-size:.87rem;color:var(--dim)}
 .ref-rows dd{margin:0;min-width:0}
 .ref-rows details{margin-top:.25rem}
-.ref-proof{padding:.85rem 1rem;background:var(--wash);border-radius:5px;font-size:.97rem}
+.ref-proof{padding:.85rem 1rem;background:var(--wash);border:1px solid var(--line);border-radius:8px;font-size:.96rem}
 .ref-proof+.ref-proof{margin-top:.65rem}
-.ref-proof blockquote{font:1.1rem/1.5 var(--serif);margin:1rem 0 0}
+.ref-proof blockquote{font:400 1rem/1.55 var(--sans);margin:.75rem 0 0}
 .ref-proof blockquote::before{content:"“"}
 .ref-proof blockquote::after{content:"”"}
 .ref-proof .ref-note{font-size:.83rem;margin:0}
@@ -72,7 +72,7 @@ const CSS = `
 .ref-table{margin-top:1rem}
 .ref-rows>div{grid-template-columns:1fr;gap:.5rem}
 .ref-rows dt span{margin-top:.15rem}
-.ref .ref-intro{font-size:1.15rem}
+.ref .ref-intro{font-size:1.05rem}
 }
 @media print{.ref .ref-grid,.ref .ref-back{display:none}.ref-proof a::after{content:attr(href);font-weight:400;margin-left:1em}}
 `

@@ -32,7 +32,7 @@
   border-radius: 6px;
 }
 #saved-title {
-  font-size: clamp(2.15rem, 5vw, 3.5rem);
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
 }
 #saved-warning:not(:empty) {
   color: var(--gold);
@@ -54,8 +54,8 @@
 }
 .ww-item h2,
 .ww-pair thead th {
-  font: normal clamp(1.3rem, 2.3vw, 1.7rem) / 1.25 var(--serif);
-  letter-spacing: -0.02em;
+  font: 600 clamp(1.12rem, 1.8vw, 1.32rem) / 1.3 var(--sans);
+  letter-spacing: -0.015em;
   text-align: left;
 }
 .ww-item h2 a,
@@ -118,7 +118,7 @@
   background: var(--wash);
   padding: 0.45rem 0.65rem;
   font-size: 0.9rem;
-  font-weight: 620;
+  font-weight: 600;
   color: var(--accent);
 }
 .ww-pair td {
@@ -126,8 +126,7 @@
 }
 .ww-pair details {
   font:
-    0.94rem/1.4 system-ui,
-    sans-serif;
+    0.94rem/1.4 var(--sans);
   letter-spacing: 0;
 }
 .ww-pair summary {
@@ -153,7 +152,7 @@
     padding-left: 0.7rem;
   }
   .ww-pair thead th {
-    font-size: 1.2rem;
+    font-size: 1.08rem;
   }
   .ww-pair td {
     font-size: 0.93rem;

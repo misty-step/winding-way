@@ -1,53 +1,95 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
 :root {
   color-scheme: light;
-  --ink: #162d38;
-  --paper: #f9f7ef;
-  --surface: #fffdf7;
-  --wash: #eeeee4;
-  --accent: #096554;
-  --dim: #486067;
-  --line: #c6cec6;
-  --tint: #e3eee4;
-  --gold: #92510e;
+  --ink: #0f1f2c;
+  --paper: #f7f9fc;
+  --surface: #ffffff;
+  --wash: #eef2f6;
+  --accent: #0a6655;
+  --on-accent: #ffffff;
+  --dim: #425466;
+  --line: #cbd5e1;
+  --tint: #e6f4f0;
+  --gold: #8c4a08;
   --navy: #102638;
-  --control-shadow: 0 1px 0 rgba(22, 45, 56, 0.08);
-  --primary-shadow: 0 1px 2px rgba(9, 101, 84, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --header-edge: rgba(255, 244, 219, 0.18);
-  --header-shadow: 0 3px 12px rgba(10, 24, 36, 0.18);
-  --serif: Georgia, "Times New Roman", serif;
+  --focus: #0a6655;
+  --control-shadow: none;
+  --primary-shadow: none;
+  --header-edge: rgba(148, 163, 184, 0.24);
+  --header-shadow: none;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --ink: #f6efdd;
-  --paper: #0c1c27;
-  --surface: #132836;
-  --wash: #182f3b;
-  --accent: #89ddbe;
-  --dim: #b3c6ce;
-  --line: #36505d;
-  --tint: #153f3c;
+  --ink: #edf3f7;
+  --paper: #0b1822;
+  --surface: #112230;
+  --wash: #172c3d;
+  --accent: #6ee0bc;
+  --on-accent: #0b1822;
+  --dim: #9fb4c4;
+  --line: #2f4a5c;
+  --tint: #123736;
   --gold: #f1bd82;
-  --control-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-  --primary-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  --header-edge: rgba(137, 221, 190, 0.24);
-  --header-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  --focus: #6ee0bc;
+  --control-shadow: none;
+  --primary-shadow: none;
+  --header-edge: rgba(110, 224, 188, 0.24);
+  --header-shadow: none;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
     color-scheme: dark;
-    --ink: #f6efdd;
-    --paper: #0c1c27;
-    --surface: #132836;
-    --wash: #182f3b;
-    --accent: #89ddbe;
-    --dim: #b3c6ce;
-    --line: #36505d;
-    --tint: #153f3c;
+    --ink: #edf3f7;
+    --paper: #0b1822;
+    --surface: #112230;
+    --wash: #172c3d;
+    --accent: #6ee0bc;
+    --on-accent: #0b1822;
+    --dim: #9fb4c4;
+    --line: #2f4a5c;
+    --tint: #123736;
     --gold: #f1bd82;
-    --control-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-    --primary-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    --header-edge: rgba(137, 221, 190, 0.24);
-    --header-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+    --focus: #6ee0bc;
+    --control-shadow: none;
+    --primary-shadow: none;
+    --header-edge: rgba(110, 224, 188, 0.24);
+    --header-shadow: none;
   }
 }
 * {
@@ -62,8 +104,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    16px/1.55 system-ui,
-    sans-serif;
+    400 16px/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 header,
@@ -82,20 +124,20 @@ h1,
 h2,
 h3,
 .brand {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 600;
   text-wrap: balance;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
 }
 h1 {
-  font-size: clamp(2.4rem, 5.3vw, 4.2rem);
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
 }
 h2 {
-  font-size: clamp(1.65rem, 3.15vw, 2.35rem);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
 }
 h3 {
-  font-size: 1.45rem;
+  font-size: 1.2rem;
 }
 button,
 a,
@@ -121,7 +163,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.55em;
-  font-weight: 570;
+  font-weight: 500;
   font-size: 0.925rem;
 }
 a {
@@ -147,7 +189,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #cb7a2a;
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 svg {
@@ -155,8 +197,13 @@ svg {
   display: block;
 }
 header {
-  color: #fff4db;
+  color: #f8fafc;
   background: var(--navy);
+}
+header :focus-visible,
+.sky :focus-visible,
+.directory-hero :focus-visible {
+  outline-color: #7be3c3;
 }
 .wrap,
 main,
@@ -168,31 +215,33 @@ footer {
   display: flex;
   align-items: center;
   gap: 2.1rem;
-  min-height: 72px;
+  min-height: 64px;
 }
 .brand {
-  color: #ffefcb;
-  font-size: 2rem;
+  color: #f8fafc;
+  font-size: 1.32rem;
+  font-weight: 600;
   margin-right: auto;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 .top button:hover,
 .top a:hover {
-  color: #ffcb82;
+  color: #7be3c3;
 }
 .top nav {
   display: flex;
-  gap: 1.85rem;
+  gap: 1.75rem;
 }
 .top nav a {
-  color: #cddae1;
+  color: #cbd5e1;
   text-decoration: none;
   position: relative;
   white-space: nowrap;
+  font-weight: 500;
 }
 .top nav [aria-current="page"],
 .top nav a:hover {
-  color: #ffe0a3;
+  color: #f8fafc;
 }
 .top nav a:after {
   transform:scaleX(0);
@@ -201,18 +250,18 @@ footer {
   bottom: 4px;
   height: 2px;
   width: 100%;
-  background: #f6c78b;
+  background: #7be3c3;
 }
 .top nav a:is([aria-current],:hover,:focus-visible):after {transform:scaleX(1)}
 .top #theme {
-  color: #fff1ca;
+  color: #e2e8f0;
 }
 .sky {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background: var(--navy);
-  color: #fff4db;
+  color: #f8fafc;
 }
 .vista {
   height: 100%;
@@ -230,7 +279,7 @@ footer {
   padding-bottom: 1.5rem;
 }
 .sky p {
-  color: #e0e6e2;
+  color: #cbd5e1;
   max-width: 415px;
   margin-top: 15px;
   font-size: 1.08rem;
@@ -286,7 +335,7 @@ footer {
 .primary:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--paper);
+  color: var(--on-accent);
   text-decoration: none;
   box-shadow: var(--primary-shadow);
 }
@@ -313,8 +362,8 @@ footer {
   min-height: 76px;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 1.15rem;
-  font-weight: 510;
+  font-size: 1.05rem;
+  font-weight: 500;
 }
 .row > :last-child {
   margin-left: auto;
@@ -322,7 +371,7 @@ footer {
 }
 .row i {
   color: var(--gold);
-  font: italic 1.16rem var(--serif);
+  font: 500 0.9rem/1.4 var(--mono);
   font-variant-numeric: tabular-nums;
 }
 .row:hover svg {
@@ -348,11 +397,13 @@ footer {
   margin-bottom: 1rem;
 }
 .lead {
-  font-family: var(--serif);
-  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-  line-height: 1.42;
-  margin: 1.1rem 0 1.6rem;
-  max-width: 690px;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+  line-height: 1.55;
+  color: var(--dim);
+  margin: 0.9rem 0 1.5rem;
+  max-width: 660px;
 }
 .move {
   display: grid;
@@ -378,9 +429,9 @@ footer {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
+  font: 500 0.85rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
   margin-bottom: 10px;
-  font-size: 0.92rem;
 }
 .entry {
   border-bottom: 1px solid var(--line);
@@ -405,7 +456,7 @@ summary::-webkit-details-marker {
 }
 .info {
   color: var(--dim);
-  font-weight: 430;
+  font-weight: 400;
   display: block;
   font-size: 0.96rem;
   margin-top: 6px;
@@ -414,12 +465,12 @@ summary::-webkit-details-marker {
   display: block;
   margin-top: 0.5rem;
   color: var(--accent);
-  font-weight: 565;
+  font-weight: 500;
   font-size: 0.835rem;
   line-height: 1.6;
 }
 .title {
-  font: 1.45rem/1.25 var(--serif);
+  font: 600 1.18rem/1.3 var(--sans);
   letter-spacing: -0.015em;
 }
 .entry details[open] summary svg {
@@ -472,7 +523,8 @@ summary::-webkit-details-marker {
 }
 .entry .idx {
   color: var(--gold);
-  font: italic 1.05rem var(--serif);
+  font: 500 0.86rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .bar {
   margin: 1.35rem 0;
@@ -501,8 +553,10 @@ input::placeholder {
 }
 .filters h3 {
   font:
-    600 0.86rem/1.5 system-ui,
-    sans-serif;
+    600 0.82rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dim);
   letter-spacing: 0;
   margin-bottom: 0.5rem;
 }
@@ -515,7 +569,8 @@ input::placeholder {
   border-bottom: 1px solid var(--line);
   margin-top: 10px;
   color: var(--dim);
-  font-size: 0.9rem;
+  font: 500 0.82rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .shelf {
   margin-top: 1.5rem;
@@ -597,7 +652,7 @@ textarea {
     min-height: unset;
   }
   .brand {
-    font-size: 1.77rem;
+    font-size: 1.24rem;
   }
   .top nav {
     order: 3;
@@ -665,7 +720,7 @@ textarea {
     font-size: 0.92rem;
   }
   .entry .title {
-    font-size: 1.3rem;
+    font-size: 1.12rem;
   }
   .entry summary > svg {
     width: 16px;
@@ -799,10 +854,10 @@ textarea {
   top: 0;
 }
 h1 {
-  font-size: clamp(2.15rem, 4.8vw, 3.4rem);
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
 }
 .sky h1 {
-  font-size: clamp(2.4rem, 5.3vw, 4.2rem);
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
 }
 .top a,
 .row,
@@ -819,7 +874,7 @@ footer a,
 .top nav a:hover,
 .top .brand:hover,
 .top #theme:hover {
-  color: #ffcb82;
+  color: #7be3c3;
 }
 .top nav a {
   gap: 0.25em;
@@ -830,6 +885,8 @@ footer a,
 }
 #saved-count {
   min-width: 3ch;
+  font-family: var(--mono);
+  font-size: 0.84em;
   font-variant-numeric: tabular-nums;
 }
 #theme {
@@ -838,7 +895,7 @@ footer a,
   border-radius: 8px;
 }
 #theme:hover {
-  background: rgba(255, 241, 202, 0.1);
+  background: rgba(123, 227, 195, 0.14);
 }
 main a.row {
   color: var(--ink);
@@ -870,7 +927,7 @@ main a.row:hover {
 }
 .group a[aria-current="page"] {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--on-accent);
   border-color: var(--accent);
   box-shadow: var(--primary-shadow);
 }
@@ -903,12 +960,12 @@ main a.row:hover {
   justify-content: center;
 }
 .move h2 {
-  font-size: 1.55rem;
+  font-size: 1.25rem;
   margin-bottom: 0.65rem;
   color: var(--accent);
 }
 .minor {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   margin: 1.3rem 0 0.6rem;
 }
 .entry summary {
@@ -956,17 +1013,18 @@ footer nav a:hover {
 }
 .prose h2 {
   margin: 2rem 0 0.75rem;
-  font-size: 1.68rem;
+  font-size: 1.42rem;
 }
 .prose p + p {
   margin-top: 1em;
 }
 .filter-title {
   font:
-    600 0.89rem/1.3 system-ui,
-    sans-serif;
+    500 0.78rem/1.3 var(--mono);
+  text-transform: uppercase;
   margin: 0.55rem 0;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
+  color: var(--dim);
 }
 .sequence {
   counter-reset: num;
@@ -976,7 +1034,8 @@ footer nav a:hover {
 }
 .sequence summary:before {
   content: counter(num, decimal-leading-zero);
-  font: italic 1.02rem var(--serif);
+  font: 500 0.86rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--gold);
 }
 .totals button {
@@ -987,7 +1046,7 @@ footer nav a:hover {
     font-size: clamp(2.1rem, 6.7vw, 3rem);
   }
   .top .brand {
-    font-size: 1.8rem;
+    font-size: 1.24rem;
   }
   .group a {
     font-size: 0.87rem;
@@ -1099,20 +1158,23 @@ footer nav a:hover {
 
 .prompt {
   margin: 18px 0 12px;
-  background: var(--tint);
-  padding: 16px 20px 5px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  padding: 14px 18px 8px;
   border-radius: 10px;
 }
 .prompt h3 {
-  font: 650 1rem/1.45 system-ui, sans-serif;
-  letter-spacing: 0;
-  margin: 0 0 6px;
-  color: var(--ink);
+  font: 500 0.78rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  color: var(--dim);
 }
 .prompt p {
-  font: 1.15rem/1.52 var(--serif);
+  font: 400 0.92rem/1.58 var(--mono);
+  color: var(--ink);
 }
-.copy-prompt { color: var(--accent); font-weight: 620; }
+.copy-prompt { color: var(--accent); font-weight: 600; }
 
 @media screen and (min-height: 420px) {
   header {
@@ -1164,7 +1226,8 @@ footer nav a:hover {
 }
 .legal .lead {
   margin-top: 0;
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 500;
   text-wrap: pretty;
 }
 .legal article p {
