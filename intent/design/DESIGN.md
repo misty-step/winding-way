@@ -9,3 +9,7 @@ Self-hosted IBM Plex Sans handles headings, directory listings, and instructions
 The main navigation stays in reach on long lists with a clear lower border separating it from scrolling copy. On phones the brand scrolls away while the four destinations stay visible. The active underline sits cleanly inside the bar and follows the destination, including detail pages. A topic change brings the results back into view. Disclosures ease open and closed, and movement between pages keeps the masthead steady.
 
 Privacy and terms stay visible beside the footer disclosure, even when it’s closed. A short illustrated ridge and effective date lead into one reading column. Put the family’s most likely question first, with short, descriptive headings and no accordion between the reader and the answer.
+
+## Visual references
+
+Compare the [Winding Way light original](https://windingway.mistystep.io/) with the archived 1440px capture `thing-06hb1afk4unv6u5t`. Keep prices, detail links and selected topics at least 7:1 against their light backgrounds. In Marmalade’s [Linear original](https://linear.app/) (`overmind look ref-linear`), a hairline separates the header from a quiet dark surface. Borrow that separation for the sticky navigation and the restraint of the row dividers. Keep the foothills, warm road, and familiar green selection here.

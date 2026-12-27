@@ -1,9 +1,7 @@
 # Standalone Privacy Policy and Terms of Service for Winding Way
 
-Publish Winding Way's own high-quality, plain-English, non-overscrupulous Privacy Policy (`/privacy`) and Terms of Service (`/terms`), linked clearly from the footer and matching Winding Way's native visual theme.
-
-## Requirements
-
-- **Standalone `/privacy` and `/terms` routes:** Both routes must return true standalone pages (never missing 404s or empty fallbacks), link clearly from the site footer, and honor OS Light/Dark preference and 390px phone ergonomics.
-- **Misty Step studio baseline:** Reuse Misty Step's concise contract (operator **Misty Step**, governed by the laws of the **State of Tennessee, USA**, privacy/deletion and general contact via `hello@mistystep.io` with a 30-day deletion SLA, acceptable use, intellectual property, "as is" disclaimers, and limitation of liability).
-- **Accurate to Winding Way's real product:** Reflect Winding Way's actual features and data handling accurately: account-free family learning directory, local browser bookmarks only (no account or personal data collection), and clear third-party external-link disclaimer. Do not claim advertising pixels or third-party tracking are active unless deployed.
+1. Winding Way’s own plain-English Privacy Policy at /privacy and Terms of Service at /terms are real standalone pages linked clearly from the footer. Keep them concise, approachable and accurate, in the native theme with OS light and dark support and comfortable reading at 390px.
+2. Identify Misty Step as operator, hello@mistystep.io for general, privacy and deletion requests, and a 30-day deletion commitment.
+3. Terms cover acceptable use, intellectual property, “as is” disclaimers, limitation of liability and governance by the laws of the State of Tennessee, USA. Make responsibility for external sites clear.
+4. This account-free family learning directory stores bookmarks and theme only in the browser. No personal details are collected while browsing. No family, child, search or location profile is collected.
+5. Explain the reports enabled in the actual build. Do not claim advertising pixels or third-party tracking are active unless deployed. Search text and shared lists stay out of reports.

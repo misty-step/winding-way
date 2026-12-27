@@ -1,0 +1,4 @@
+trigger = "45 13 * * mon"
+action = "Read the existing Monday source-review summary and run go run . review offline. Inspect flagged provider pages for changed cost, trial terms, access, eligibility or location. Separate blocks and redirects from confirmed changes. Check local and potentially paid listings after 30 days and other free resources after 180."
+fence = "Use public sources only. Never sign up, pay, contact a provider, edit facts, bump review dates or include the dated statutory archive in provider review."
+proof = "Report the workflow date or missing run, affected IDs, dated sources, discrepancies and what still needs human review. Keep skipped and inconclusive checks visible."

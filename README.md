@@ -40,7 +40,7 @@ Age suggests a starting stage. Use `--stage` to choose one directly. The website
 
 ## Edit and review
 
-- Keep [the product intent](intent/learning.md), [reference commitments](intent/continuity.md) and [visual design](DESIGN.md) current when changing the experience.
+- Keep [the product intent](intent/learning.md), [reference commitments](intent/continuity.md) and [visual design](intent/design/DESIGN.md) current when changing the experience.
 - In `data/resources.json`, record the primary source, who it suits, something a parent can try, a specific caveat and the date the source was read. Confirm terms, access, location and eligibility before changing that date.
 - In `data/steps.json`, pair a recognizable observation with an activity, variations, source ID and follow-up resource or path. In `data/paths.json`, list resource IDs in reading order. Keep published IDs stable for bookmarks.
 - The one-page handout in `web/six-activities.pdf` links to six activities and the local guides. If these routes change, check the PDF links and scan its printed QR code before publishing.

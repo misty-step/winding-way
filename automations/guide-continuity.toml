@@ -1,0 +1,4 @@
+trigger = "release"
+action = "In isolated builds compare the last accepted guide and candidate. Run go test ./..., go vet ./..., validate and build. Diff every published path, resource, activity, path ID, archived duty and quotation. Check both public hosts against the expected revision at /api/health, /healthz, /version.json and a Mercury deep link. Check the handout links and QR destination when routes change."
+fence = "Read only on public hosts. Never deploy, discard a record or rewrite an approved baseline. Distinguish an unavailable candidate from a verified release."
+proof = "Give both revisions, test results, path and ID differences, the affected citations, health responses and handout checks. Flag every loss."
