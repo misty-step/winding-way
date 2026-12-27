@@ -40,7 +40,7 @@ Age suggests a starting stage. Use `--stage` to choose one directly. The website
 
 ## Edit and review
 
-- Keep [the product intent](intent/learning.md), [reference commitments](intent/continuity.md) and [visual design](DESIGN.md) current when changing the experience.
+- Keep [the product intent](intent/learning.md), [reference commitments](intent/continuity.md) and [visual design](intent/design/DESIGN.md) current when changing the experience.
 - In `data/resources.json`, record the primary source, who it suits, something a parent can try, a specific caveat and the date the source was read. Confirm terms, access, location and eligibility before changing that date.
 - In `data/steps.json`, pair a recognizable observation with an activity, variations, source ID and follow-up resource or path. In `data/paths.json`, list resource IDs in reading order. Keep published IDs stable for bookmarks.
 - The one-page handout in `web/six-activities.pdf` links to six activities and the local guides. If these routes change, check the PDF links and scan its printed QR code before publishing.
@@ -61,3 +61,19 @@ npx wrangler@4.173.1 deploy --keep-vars
 Record the previous version ID before deployment. Verify `/version.json`, `/api/health` and `/healthz` against `git rev-parse HEAD` on windingway.mistystep.io and projectmercury.mistystep.io. If a release breaks the guide, restore the previous Worker version with `npx wrangler@4.173.1 rollback VERSION_ID` and verify both addresses again.
 
 On desktop and a narrow phone, open an activity, save it and its source, reload, compare them and open a copied link in another browser. Confirm an existing list survives. Try a library search, clear an empty result, switch from Sacramento to Yuba City, follow a college path and expand a California citation. Check a missing URL returns the guide’s 404 page.
+
+## Release checks
+
+[Domain promises](intent/) use permanent `filename/number` IDs. The [visual contract](intent/design/DESIGN.md) can change independently. [Visitor walks](automations/simulacra/) map those IDs to scheduled visits. Keep the visitor brief separate from observer checks. The [pack selection](automations/packs.toml) inherits the studio baseline. Local orders check [guide continuity](automations/guide-continuity.toml) and [review flagged providers](automations/source-triage.toml).
+
+The build keeps the original asset URLs and serves content-addressed copies from `/assets/`. The digest of a stylesheet includes its font URLs. HTML and the public catalog URLs remain revalidatable. The primary navigation uses the browser Navigation API where available. Static links still work independently.
+
+To repeat the Chrome checks, build with `MERCURY_ENVIRONMENT=production go run . build` without analytics and serve with `npx wrangler@4.173.1 dev --local --port 8327`. In another terminal run the following with Chrome and Node 24 installed.
+
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" playwright-core@1.66.1
+NODE_PATH="$tools/node_modules" node scripts/check-guide.cjs "$tools/captures"
+```
+
+Check the exact revision on its deployed HTTPS preview. From the pinned Supercortex checkout, run `node scripts/live-feel-probe.mjs "$PREVIEW_URL" --selector '#free'` and repeat for `[data-save="mentava"]`, `.top nav a[href="/"]` and `.top nav a[href="/saved/"]`. On `/nearby/` use `[data-region]:nth-child(2)`. Keep cold and warm timings, the waterfall, immutable headers, conditional responses and five-second interaction traces with that revision.

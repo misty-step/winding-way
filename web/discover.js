@@ -1,5 +1,9 @@
-(() => {
+function initDiscover() {
   "use strict";
+  if (!document.getElementById("choices")) return;
+  const life = new AbortController();
+  const { signal } = life;
+  window.addEventListener("winding:leave", () => life.abort(), { once: true });
   const $ = (id) => document.getElementById(id);
   const search = $("lookup"),
     list = $("choices"),
@@ -210,11 +214,8 @@
     }
     refresh();
     const heading = $("collection-title");
-    if (
-      scroll ||
-      heading.getBoundingClientRect().top < 90 ||
-      (matchMedia("(max-width:870px)").matches && topics.indexOf(btn) > 4)
-    ) {
+    const bounds = heading.getBoundingClientRect();
+    if (scroll || bounds.top < 90 || bounds.bottom > innerHeight) {
       heading.scrollIntoView({
         block: "start",
         behavior: reduced.matches ? "instant" : "smooth",
@@ -239,7 +240,6 @@
         current !== topics[0] ||
         search.value !== "" ||
         free.getAttribute("aria-pressed") === "true";
-      if (!needsReset && scrollY <= 100) return;
       e.preventDefault();
       if (needsReset) {
         current = topics[0];
@@ -258,7 +258,12 @@
           behavior: reduced.matches ? "instant" : "smooth",
         });
       }
-      if (e.detail === 0) search.focus({ preventScroll: true });
+      if (!needsReset) {
+        navHome.classList.add("reselected");
+        setTimeout(() => navHome.classList.remove("reselected"), 240);
+      }
+      if (e.detail === 0 || (!needsReset && matchMedia("(pointer:fine)").matches))
+        search.focus({ preventScroll: true });
     });
   }
   topics.forEach((btn) => (btn.onclick = () => select(btn)));
@@ -313,10 +318,12 @@
     true,
   );
   function onRouteChange() {
-    if (location.hash === lastHash) return;
+    if (location.pathname !== "/" || location.hash === lastHash) return;
     loadTopic(true);
   }
-  window.addEventListener("hashchange", onRouteChange);
-  window.addEventListener("popstate", onRouteChange);
+  window.addEventListener("hashchange", onRouteChange, { signal });
+  window.addEventListener("popstate", onRouteChange, { signal });
   loadTopic();
-})();
+}
+window.addEventListener("winding:page", initDiscover);
+initDiscover();

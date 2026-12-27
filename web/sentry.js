@@ -64,6 +64,26 @@
   loader.src = "https://js.sentry-cdn.com/6615a621d9cbea0470f7db6d7792eb31.min.js";
   loader.async = true;
   loader.crossOrigin = "anonymous";
-  loader.onerror = () => console.warn("Mercury error reporting is unavailable.");
-  document.head.append(loader);
+  // Buffer the first exceptions locally until Sentry's lazy loader can take
+  // over. A healthy visit makes no third-party request for error reporting.
+  const pending = [];
+  const waiting = new AbortController();
+  function report(event) {
+    if (pending.length >= 5) return;
+    const error = event.type === "error" ? event.error : event.reason;
+    pending.push(error ?? new Error("Browser error"));
+    if (pending.length === 1) document.head.append(loader);
+  }
+  loader.onload = () => {
+    waiting.abort();
+    for (const error of pending) window.Sentry?.captureException(error);
+    pending.length = 0;
+  };
+  loader.onerror = () => {
+    waiting.abort();
+    pending.length = 0;
+    console.warn("Mercury error reporting is unavailable.");
+  };
+  for (const type of ["error", "unhandledrejection"])
+    window.addEventListener(type, report, { signal: waiting.signal });
 })();

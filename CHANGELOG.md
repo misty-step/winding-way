@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Discover, Nearby, Paths and Saved can open in place in modern browsers. Regional filters keep their position, and a failed Saved request can be retried without reloading.
+- Return visits reuse versioned scripts, styles, illustrations and fonts. The external Sentry loader waits for a browser error.
+- The guide’s promises, visual references, automated checks and scheduled visitor walks now live in `intent/` and `automations/`.
+
 ## v1.1.0 — 2026-12-20
 
 - Publish standalone Privacy Policy and Terms of Service pages linked from every footer. Families can check what stays on their device, how shared links work and how to request deletion.

@@ -24,9 +24,12 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/discover.css">
+<script src="/discover.js" defer></script>
 <script src="/app.js" defer></script>
-{{if eq .Area "discover"}}<link rel="stylesheet" href="/discover.css"><script src="/discover.js" defer></script>{{end}}
-{{if .Browse}}<script src="/browse.js" defer></script>{{end}}
+<script src="/browse.js" defer></script>
+<script src="/navigation.js" defer></script>
+{{if eq .Area "saved"}}<link rel="preload" href="/items.json" as="fetch" crossorigin>{{end}}
 {{if reportsErrors}}<script async src="/sentry.js"></script>{{end}}
 {{if countsUsage}}<script async src="/posthog.js" data-key="{{.Analytics}}" data-host="{{.AnalyticsHost}}"></script>{{end}}
 {{if .Private}}<meta name="robots" content="noindex">{{end}}
@@ -51,7 +54,7 @@
 <div class="wrap"><h1>What’s the next step?</h1>
 <p>Choose a stage, then pick something you’ve noticed about your child.</p></div></div>{{end}}
 {{if eq .Area "discover"}}{{template "search"}}{{end}}
-<main id="main">{{.Body}}</main>
+<main id="main" tabindex="-1">{{.Body}}</main>
 <footer>
 <details class="guide-footer"><summary>More from Winding Way {{template "arrow"}}</summary>
 <nav aria-label="More from Winding Way"><a href="/stage/from-birth/">Activities by stage</a><a href="/entries/">Library filters</a><a href="/paths/">Learning paths</a><a href="/states/">US state guide</a><a href="/approaches/">Approaches</a><a href="/about/">About &amp; sources</a><a href="/six-activities.pdf">Print activities (PDF)</a></nav></details>
