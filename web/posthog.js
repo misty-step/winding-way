@@ -32,6 +32,10 @@
     const state = document.querySelector("[data-state-code]");
     if (state) capture("state_viewed", { code: state.dataset.stateCode, regulation: state.dataset.regulation });
   };
+  window.addEventListener("winding:page", () => {
+    capture("$pageview", {});
+    viewed();
+  });
   const sdk = document.createElement("script");
   sdk.src = "https://cdn.jsdelivr.net/npm/posthog-js@1.434.0/dist/array.js";
   sdk.async = true;

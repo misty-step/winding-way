@@ -54,7 +54,7 @@ type page struct {
 	Section string
 	release
 	Area, Title, Description, URL, Analytics, AnalyticsHost string
-	Home, Browse, Private                                   bool
+	Home, Private                                           bool
 	Body                                                    template.HTML
 }
 type filter struct {
@@ -146,7 +146,6 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 			p.Description = "Find one practical learning activity, book, course or community for your child, from birth through college."
 		}
 		p.Home = area == "home" && !strings.HasPrefix(path, "/steps/")
-		p.Browse = path == "/entries/" || area == "local"
 		p.Private = area == "saved" || file == "404.html"
 		if !p.Private {
 			urls = append(urls, p.URL)
@@ -290,7 +289,7 @@ func render(c *guide.Catalog, ref *reference.Catalog, base string, release relea
 		files[k] = append(b, '\n')
 	}
 	for _, file := range []string{
-		"app.js", "discover.js", "discover.css", "sentry.js", "posthog.js", "browse.js",
+		"app.js", "navigation.js", "discover.js", "discover.css", "sentry.js", "posthog.js", "browse.js",
 		"foothills.svg", "six-activities.pdf", "mist.svg", "styles.css", "_headers",
 		"fonts/ibm-plex-sans-latin-400-normal.woff2",
 		"fonts/ibm-plex-sans-latin-500-normal.woff2",
@@ -382,6 +381,7 @@ func build(c *guide.Catalog, ref *reference.Catalog) error {
 	if err != nil {
 		return err
 	}
+	fingerprintAssets(files)
 	// Build in isolation. Only replace a directory owned by this generator.
 	tmp, err := os.MkdirTemp(".", "dist-build-")
 	if err != nil {

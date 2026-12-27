@@ -1,4 +1,5 @@
-(() => {
+function initBrowse() {
+  if (!document.getElementById("results")) return;
   const byId = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const groups = [...document.querySelectorAll("[data-filter]")];
@@ -66,7 +67,8 @@
     for (const a of document.querySelectorAll("[data-region]")) {
       a.search = suffix;
     }
-    history.replaceState(null, "", location.pathname + suffix + location.hash);
+    if (location.search !== suffix)
+      history.replaceState(null, "", location.pathname + suffix + location.hash);
   }
   search.addEventListener("input", update);
   toggle.addEventListener("click", () => {
@@ -76,11 +78,18 @@
   byId("clear").addEventListener("click", () => {
     search.value = "";
     update();
-    search.focus();
+    search.focus({ preventScroll: true });
   });
   byId("tools").hidden = false;
-  document
-    .querySelector('nav.shelf [aria-current="page"]')
-    ?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  const active = document.querySelector('nav.shelf [aria-current="page"]');
+  if (active) {
+    const shelf = active.parentElement;
+    const left = active.getBoundingClientRect().left - shelf.getBoundingClientRect().left;
+    if (left < 0) shelf.scrollLeft += left;
+    else if (left + active.offsetWidth > shelf.clientWidth)
+      shelf.scrollLeft += left + active.offsetWidth - shelf.clientWidth;
+  }
   update();
-})();
+}
+window.addEventListener("winding:page", initBrowse);
+initBrowse();

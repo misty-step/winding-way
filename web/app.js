@@ -1,6 +1,9 @@
-(() => {
+function initApp(event) {
   "use strict";
 
+  const life = new AbortController();
+  const { signal } = life;
+  window.addEventListener("winding:leave", () => life.abort(), { once: true });
   const byId = (id) => document.getElementById(id);
   const make = (tag, text = "", cls = "") => {
     const el = document.createElement(tag);
@@ -72,7 +75,7 @@
   readTheme();
   darkMedia.addEventListener?.("change", () => {
     if (themeMode === "system") setTheme("system");
-  });
+  }, { signal });
   theme?.addEventListener("click", () => {
     const next = resolvedTheme() === "dark" ? "light" : "dark";
     const root = document.documentElement;
@@ -147,7 +150,7 @@
       b.textContent = "Text selected. Copy to use it.";
     }
     setTimeout(() => (b.textContent = "Copy prompt"), 2800);
-  });
+  }, { signal });
   const listKey = "winding-way-saved-v1";
   const shelf = byId("saved-guide");
   let saved = [];
@@ -164,7 +167,7 @@
       persistent = false;
     }
   }
-  document.addEventListener("winding:results", renderBookmarks);
+  document.addEventListener("winding:results", renderBookmarks, { signal });
   function renderBookmarks() {
     for (const count of document.querySelectorAll("[data-count]"))
       if (count.textContent !== "(" + saved.length + ")")
@@ -235,7 +238,7 @@
         byId("saved-empty").querySelector("a")
       ).focus({ preventScroll: true });
     }
-  });
+  }, { signal });
   function sync() {
     readSaved();
     refresh();
@@ -247,13 +250,13 @@
   window.addEventListener("storage", (event) => {
     if (event.key === listKey || !event.key) sync();
     if (event.key === themeKey || !event.key) readTheme();
-  });
+  }, { signal });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
       readTheme();
       sync();
     }
-  });
+  }, { signal });
   sync();
   if (!shelf) return;
 
@@ -349,7 +352,7 @@
         button.addEventListener("click", () => {
           pair[side] = choice;
           renderShelf();
-          rows.querySelectorAll("summary")[side].focus();
+          rows.querySelectorAll("summary")[side].focus({ preventScroll: true });
         });
         picker.append(button);
       }
@@ -453,12 +456,12 @@
   compare.addEventListener("click", () => {
     pair = pair.length ? [] : shown.slice(0, 2);
     refresh();
-    compare.focus();
+    compare.focus({ preventScroll: true });
   });
   add.addEventListener("click", () => {
     readSaved();
     update([...saved, ...shown]);
-    byId("saved-mine").focus();
+    byId("saved-mine").focus({ preventScroll: true });
   });
   link.addEventListener("click", () => {
     const ids = pair.length ? pair : shown;
@@ -479,36 +482,46 @@
   window.addEventListener("hashchange", () => {
     pair = [];
     refresh();
-  });
-  intro.textContent = "Opening your list…";
-  fetch("/items.json")
-    .then((response) => {
-      if (!response.ok) throw new Error();
-      return response.json();
-    })
-    .then((data) => {
-      if (
-        !data ||
-        Array.isArray(data) ||
-        !Object.keys(data).length ||
-        Object.values(data).some(
-          (item) =>
-            !item?.name ||
-            !/^\/(steps|resources)\/[a-z0-9-]+\/$/.test(item.href) ||
-            !item.url?.startsWith("https://"),
+  }, { signal });
+  function loadItems(request = fetch("/items.json", { signal })) {
+    intro.textContent = "Opening your list…";
+    request
+      .then((response) => {
+        if (!response.ok) throw new Error();
+        return response.json();
+      })
+      .then((data) => {
+        if (
+          !data ||
+          Array.isArray(data) ||
+          !Object.keys(data).length ||
+          Object.values(data).some(
+            (item) =>
+              !item?.name ||
+              !/^\/(steps|resources)\/[a-z0-9-]+\/$/.test(item.href) ||
+              !item.url?.startsWith("https://"),
+          )
         )
-      )
-        throw new Error();
-      catalog = data;
-      refresh();
-    })
-    .catch(() => {
-      catalog = undefined;
-      byId("saved-actions").hidden = true;
-      intro.textContent =
-        "Couldn’t load the guide. Your saved choices are unchanged.";
-      const retry = make("button", "Try again", "alt");
-      retry.addEventListener("click", () => location.reload());
-      rows.replaceChildren(retry);
-    });
-})();
+          throw new Error();
+        if (signal.aborted) return;
+        catalog = data;
+        refresh();
+      })
+      .catch(() => {
+        if (signal.aborted) return;
+        catalog = undefined;
+        byId("saved-actions").hidden = true;
+        intro.textContent =
+          "Couldn’t load the guide. Your saved choices are unchanged.";
+        const retry = make("button", "Try again", "alt");
+        retry.addEventListener("click", () => {
+          retry.disabled = true;
+          loadItems();
+        });
+        rows.replaceChildren(retry);
+      });
+  }
+  loadItems(event?.detail?.items);
+}
+window.addEventListener("winding:page", initApp);
+initApp();
