@@ -23,7 +23,7 @@ const usage = `Winding Way
   go run . next STEP
   go run . near REGION
   go run . compare ID ID ...
-  go run . review [--check-links]
+  go run . review [--against approved/guide.json] [--check-links]
 
 Use --data DIR before a command to read another catalog. Query commands write JSON.`
 
@@ -75,23 +75,23 @@ func run() error {
 		}
 		return nil
 	case "review":
-		if len(args) > 1 || len(args) == 1 && args[0] != "--check-links" {
-			return fmt.Errorf("use review [--check-links]")
+		f := flag.NewFlagSet("review", flag.ContinueOnError)
+		against := f.String("against", "", "previously approved guide.json")
+		links := f.Bool("check-links", false, "check public provider links")
+		if err := f.Parse(args); err != nil {
+			return err
 		}
-		var sources []review.Source
-		for _, r := range c.Resources {
-			group := "resource"
-			if r.Region != "" {
-				group = "local"
-			} else if r.Access != "Free" {
-				group = "price"
-			}
-			sources = append(sources, review.Source{ID: r.ID, URL: r.URL, Checked: r.Checked, Group: group})
-			if r.Also != "" {
-				sources = append(sources, review.Source{ID: r.ID + "-details", URL: r.Also, Checked: r.Checked, Group: group})
+		if f.NArg() != 0 {
+			return fmt.Errorf("unexpected review argument %q", f.Arg(0))
+		}
+		var previous *guide.Catalog
+		if *against != "" {
+			previous, err = guide.LoadExport(*against)
+			if err != nil {
+				return fmt.Errorf("approved guide: %w", err)
 			}
 		}
-		return review.Report(context.Background(), os.Stdout, sources, len(args) == 1)
+		return review.Report(context.Background(), os.Stdout, review.Sources(c, previous), *links)
 	case "near":
 		if len(args) != 1 || guide.Region(args[0]) == "" {
 			return fmt.Errorf("expected region ID")

@@ -1,6 +1,12 @@
 package guide
 
-import "testing"
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"testing"
+)
 
 func catalog(t *testing.T) *Catalog {
 	t.Helper()
@@ -72,5 +78,29 @@ func TestItemsPreservePrompts(t *testing.T) {
 	}
 	if items["synthesis-tutor"].Prompt != "" {
 		t.Errorf("synthesis-tutor should not carry a fake prompt, got %q", items["synthesis-tutor"].Prompt)
+	}
+}
+
+func TestLoadExport(t *testing.T) {
+	c := catalog(t)
+	path := filepath.Join(t.TempDir(), "guide.json")
+	for _, valid := range []bool{true, false} {
+		if !valid {
+			c.Resources[0].Checked = ""
+		}
+		data, err := json.Marshal(c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, data, 0600); err != nil {
+			t.Fatal(err)
+		}
+		got, err := LoadExport(path)
+		if valid && (err != nil || !reflect.DeepEqual(got, c)) {
+			t.Fatalf("export did not round trip: %v", err)
+		}
+		if !valid && err == nil {
+			t.Fatal("accepted an undated export")
+		}
 	}
 }

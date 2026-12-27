@@ -208,3 +208,12 @@
     6%, 91% { opacity: 1; translate: 0 0; }
   }
 }
+.ww-pair .prompt {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.ww-pair .prompt p {
+  font-size: 0.875rem;
+}

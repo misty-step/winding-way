@@ -116,6 +116,7 @@ function initDiscover() {
       "aria-label",
       scoped ? "Search in " + scope : "Search all resources",
     );
+    $("library-filters").search = onlyFree ? "?access=Free" : "";
     $("clear-search").hidden = !search.value;
     $("reset").hidden = !q && !onlyFree;
     $("reset").textContent =
@@ -215,7 +216,8 @@ function initDiscover() {
     refresh();
     const heading = $("collection-title");
     const bounds = heading.getBoundingClientRect();
-    if (scroll || bounds.top < 90 || bounds.bottom > innerHeight) {
+    const results = list.childElementCount ? list : $("no-results");
+    if (scroll || bounds.top < 90 || results.getBoundingClientRect().top >= innerHeight) {
       heading.scrollIntoView({
         block: "start",
         behavior: reduced.matches ? "instant" : "smooth",

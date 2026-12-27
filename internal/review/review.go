@@ -14,13 +14,65 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/misty-step/winding-way/internal/guide"
 )
 
 type Source struct {
-	ID      string `json:"id"`
-	URL     string `json:"url"`
-	Checked string `json:"checked"`
-	Group   string `json:"group"`
+	ID            string   `json:"id"`
+	URL           string   `json:"url"`
+	Checked       string   `json:"checked"`
+	Group         string   `json:"group"`
+	ChangedFields []string `json:"changed_fields,omitempty"`
+}
+
+// Sources keeps the provider review independent of editorial activities,
+// prompts and stage suggestions. A new review date alone cannot clear a change.
+func Sources(c, previous *guide.Catalog) []Source {
+	var sources []Source
+	for _, r := range c.Resources {
+		group := "resource"
+		if r.Region != "" {
+			group = "local"
+		} else if r.Access != "Free" {
+			group = "price"
+		}
+		src := Source{ID: r.ID, URL: r.URL, Checked: r.Checked, Group: group}
+		if previous != nil {
+			src.ChangedFields = changes(previous.ByID[r.ID], r)
+		}
+		sources = append(sources, src)
+		if r.Also != "" {
+			sources = append(sources, Source{ID: r.ID + "-details", URL: r.Also, Checked: r.Checked, Group: group})
+		}
+	}
+	return sources
+}
+
+func changes(old, current guide.Resource) []string {
+	if old.ID == "" {
+		return []string{"new resource"}
+	}
+	// A non-nil empty slice records an unchanged, compared resource.
+	fields := []string{}
+	for _, field := range [][3]string{
+		{"name", old.Name, current.Name},
+		{"url", old.URL, current.URL},
+		{"also", old.Also, current.Also},
+		{"format", old.Format, current.Format},
+		{"price", old.Price, current.Price},
+		{"access", old.Access, current.Access},
+		{"region", old.Region, current.Region},
+		{"location", old.Location, current.Location},
+		{"fit", old.Fit, current.Fit},
+		{"try", old.Try, current.Try},
+		{"caveat", old.Caveat, current.Caveat},
+	} {
+		if field[1] != field[2] {
+			fields = append(fields, field[0])
+		}
+	}
+	return fields
 }
 
 type item struct {
@@ -37,6 +89,8 @@ type report struct {
 	CheckLinks bool   `json:"check_links"`
 	Total      int    `json:"total"`
 	Due        int    `json:"due"`
+	Compared   bool   `json:"compared"`
+	Changed    int    `json:"changed"`
 	Redirected int    `json:"redirected"`
 	Failed     int    `json:"failed"`
 	Skipped    int    `json:"skipped"`
@@ -73,6 +127,12 @@ func Report(ctx context.Context, out io.Writer, sources []Source, checkLinks boo
 		if entry.Due {
 			r.Due++
 		}
+		if entry.ChangedFields != nil {
+			r.Compared = true
+		}
+		if len(entry.ChangedFields) > 0 {
+			r.Changed++
+		}
 		if checkLinks {
 			probe(ctx, client, ticks, limited, &entry)
 			switch entry.Link {
@@ -88,7 +148,7 @@ func Report(ctx context.Context, out io.Writer, sources []Source, checkLinks boo
 				return err
 			}
 		}
-		if entry.Due || entry.Link != "" {
+		if entry.Due || len(entry.ChangedFields) > 0 || entry.Link != "" {
 			r.Review = append(r.Review, entry)
 		}
 	}

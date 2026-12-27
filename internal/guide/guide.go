@@ -101,8 +101,8 @@ type Catalog struct {
 	ByPath    map[string]Path     `json:"-"`
 }
 
-func read(dir, name string, v any) error {
-	b, err := os.ReadFile(filepath.Join(dir, name+".json"))
+func read(name string, v any) error {
+	b, err := os.ReadFile(name)
 	if err != nil {
 		return err
 	}
@@ -116,10 +116,20 @@ func read(dir, name string, v any) error {
 	}
 	return nil
 }
+
+// LoadExport validates a previous guide.json using the same rules as the editor's files.
+func LoadExport(name string) (*Catalog, error) {
+	var c Catalog
+	if err := read(name, &c); err != nil {
+		return nil, err
+	}
+	return &c, c.index()
+}
+
 func Load(dir string) (*Catalog, error) {
 	var c Catalog
 	for name, ptr := range map[string]any{"resources": &c.Resources, "steps": &c.Steps, "paths": &c.Paths} {
-		if err := read(dir, name, ptr); err != nil {
+		if err := read(filepath.Join(dir, name+".json"), ptr); err != nil {
 			return nil, err
 		}
 	}

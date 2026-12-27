@@ -162,7 +162,8 @@ function initApp(event) {
     if (!persistent) return;
     try {
       const values = JSON.parse(localStorage.getItem(listKey) || "[]");
-      saved = Array.isArray(values) ? uniqueIDs(values) : [];
+      if (!Array.isArray(values)) throw new Error("Unreadable bookmarks");
+      saved = uniqueIDs(values);
     } catch {
       persistent = false;
     }
@@ -205,7 +206,8 @@ function initApp(event) {
   function update(values) {
     saved = uniqueIDs(values);
     try {
-      localStorage.setItem(listKey, JSON.stringify(saved));
+      // Never replace a list we couldn't read with this page's temporary choices.
+      if (persistent) localStorage.setItem(listKey, JSON.stringify(saved));
     } catch {
       persistent = false;
     }
@@ -295,6 +297,14 @@ function initApp(event) {
       .filter(Boolean)
       .join("\n");
   }
+  function promptBox(item, inPair = false) {
+    const box = make("div", "", "prompt");
+    if (!inPair) box.append(make("h3", "A prompt to try"));
+    const button = make("button", "Copy prompt", "copy-prompt");
+    button.setAttribute("aria-label", "Copy prompt for " + item.name);
+    box.append(make("p", item.prompt), button);
+    return box;
+  }
   function renderRow(id) {
     const item = catalog[id];
     const article = make("article", "", "ww-item");
@@ -317,15 +327,7 @@ function initApp(event) {
       p.append(make("strong", label + " "), detail);
       article.append(p);
     }
-    if (item.prompt) {
-      const box = make("div", "", "prompt");
-      box.append(
-        make("h3", "A prompt to try"),
-        make("p", item.prompt),
-        make("button", "Copy prompt", "copy-prompt"),
-      );
-      article.append(box);
-    }
+    if (item.prompt) article.append(promptBox(item));
     if (item.url)
       article.append(
         anchor(
@@ -387,7 +389,10 @@ function initApp(event) {
         (item) => item.caveat,
       ],
       ...(pair.some((id) => catalog[id].prompt)
-        ? [["AI prompt", (item) => item.prompt || "No starter prompt"]]
+        ? [[
+            "AI prompt",
+            (item) => item.prompt ? promptBox(item, true) : "No starter prompt",
+          ]]
         : []),
       [
         "Sources",
@@ -407,11 +412,19 @@ function initApp(event) {
     return table;
   }
 
+  let sharedIDs;
+  function readShare() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const sharedPair = params.get("pair");
+    sharedIDs = (sharedPair ?? params.get("list"))?.split(",");
+    const ids = sharedPair ? uniqueIDs(sharedIDs) : [];
+    pair = ids.length === 2 ? ids : [];
+  }
+  readShare();
   function renderShelf() {
     byId("ww-manual-copy")?.remove();
-    const params = new URLSearchParams(location.hash.slice(1));
-    const shared = params.has("list");
-    const requested = shared ? params.get("list").split(",") : saved;
+    const shared = !!sharedIDs;
+    const requested = sharedIDs ?? saved;
     shown = uniqueIDs(requested).filter((id) => Object.hasOwn(catalog, id));
     if (!pair.every((id) => shown.includes(id))) pair = [];
     const comparing = pair.length === 2;
@@ -444,7 +457,7 @@ function initApp(event) {
     byId("saved-empty").hidden = !!shown.length;
     byId("saved-actions").hidden = !shown.length && !shared;
     byId("saved-mine").hidden = !shared;
-    add.hidden = !shared || allSaved || comparing;
+    add.hidden = !shared || allSaved || (comparing && shown.length > 2);
     compare.hidden = shown.length < 2;
     compare.className = add.hidden ? "primary" : "alt";
     compare.textContent = comparing ? "Back to list" : "Compare";
@@ -464,10 +477,10 @@ function initApp(event) {
     byId("saved-mine").focus({ preventScroll: true });
   });
   link.addEventListener("click", () => {
-    const ids = pair.length ? pair : shown;
+    const fragment = pair.length ? "#pair=" + pair.join(",") : "#list=" + shown.join(",");
     copy(
       link,
-      location.origin + "/saved/#list=" + ids.join(","),
+      location.origin + "/saved/" + fragment,
       "Link copied.",
     );
   });
@@ -480,7 +493,7 @@ function initApp(event) {
   );
   byId("saved-print").addEventListener("click", () => window.print());
   window.addEventListener("hashchange", () => {
-    pair = [];
+    readShare();
     refresh();
   }, { signal });
   function loadItems(request = fetch("/items.json", { signal })) {

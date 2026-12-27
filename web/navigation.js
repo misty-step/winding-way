@@ -6,7 +6,7 @@
   const views = new WeakMap();
   let activePath = location.pathname;
   const release = 'meta[name="mercury-release"]';
-  const destinations = ".top a, a[data-region], a[data-saved-link], #saved-mine";
+  const destinations = ".top a, a[data-region], a[data-saved-link], #saved-mine, #library-filters";
   const metadata = [
     "title", 'link[rel="canonical"]', 'meta[name="description"]',
     'meta[property^="og:"]', 'meta[name="robots"]',
@@ -24,6 +24,7 @@
     } else if (!link?.matches(destinations)) return;
 
     const region = link?.hasAttribute("data-region");
+    const library = link?.id === "library-filters";
     const search = document.querySelector("#lookup, #search");
     // Search terms live only in memory. Keep them out of history state and URLs.
     views.set(navigation.currentEntry, {
@@ -31,7 +32,9 @@
       free: document.querySelector("#free")?.getAttribute("aria-pressed"),
       filters: document.querySelector("#filters")?.getAttribute("aria-expanded"),
     });
-    const restore = back && views.get(navigation.entries()[event.destination.index]);
+    const restore = back
+      ? views.get(navigation.entries()[event.destination.index])
+      : library && { query: search.value, filters: "true" };
     const offset = document.querySelector(".shelf")?.scrollLeft;
     const retainFilters = region && !document.getElementById("options").hidden;
     link?.setAttribute("aria-busy", "true");
