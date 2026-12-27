@@ -2,7 +2,7 @@
 
 [Discover learning resources](https://windingway.mistystep.io/) from birth through college. Search by name, skill or place, browse overlapping collections and compare costs, prerequisites and ways to get started. Edit the collection order in `collections.go` and the resource descriptions in `data/resources.json`.
 
-Explore [learning paths](https://windingway.mistystep.io/paths/), [nearby programs](https://windingway.mistystep.io/nearby/) and [state references](https://windingway.mistystep.io/states/). Parents can compare, print and share saved activities and resources. Bookmarks and theme settings stay in the browser. Shared lists use public item IDs in a URL fragment. Search text stays on the device.
+Explore [learning paths](https://windingway.mistystep.io/paths/), [nearby programs](https://windingway.mistystep.io/nearby/) and [state references](https://windingway.mistystep.io/states/). Parents can compare, print and share saved activities and resources. Bookmarks and theme settings stay in the browser. Shared links use public item IDs in a URL fragment. `#list=` opens a list and `#pair=` opens a comparison. Neither changes the recipient’s bookmarks until they choose to save. Search text stays on the device.
 
 ## Run locally
 
@@ -33,6 +33,7 @@ go run . next make-a-square
 go run . near yuba-city
 go run . compare mentava ufli
 go run . review
+go run . review --against /path/to/approved/guide.json
 go run . review --check-links
 ```
 
@@ -48,6 +49,8 @@ Age suggests a starting stage. Use `--stage` to choose one directly. The website
 - The original entries, state records and sources live in `data/{entries,states,sources}/*.yaml`. These are a separate, dated archive outside the provider review job. Preserve the conditions on every duty and each dated statute or agency quotation. The current guide links back to the original entry research.
 
 ## Publish
+
+Before publishing, run `go run . review --against /path/to/approved/guide.json` with the last approved export stored outside the build directory. Check `compared` is true. Recheck new resources, the provider details listed in `changed_fields` and any sources marked `due`. Comparison is offline and read-only. It detects edits in the catalog. Only a visit to the provider can confirm current terms.
 
 After verifying locally, build from a clean commit. Production uses the existing `project-mercury` Cloudflare Worker and monitoring identifiers so both public addresses stay available. The optional `POSTHOG_KEY` is a public project token supplied at build time. Leave it unset for local use. Production builds enable error reporting. Use an authenticated Wrangler installation.
 

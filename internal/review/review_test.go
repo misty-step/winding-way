@@ -8,7 +8,11 @@ import (
 	"io"
 	"net/http"
 	"net/netip"
+	"reflect"
+	"slices"
 	"testing"
+
+	"github.com/misty-step/winding-way/internal/guide"
 )
 
 func TestReviewDates(t *testing.T) {
@@ -23,7 +27,7 @@ func TestReviewDates(t *testing.T) {
 	} {
 		src := Source{Group: tc.group, Checked: tc.checked}
 		got, err := schedule(src, tc.today)
-		if err != nil || got.NextDue != tc.next || got.Due != tc.due || got.Source != src {
+		if err != nil || got.NextDue != tc.next || got.Due != tc.due || !reflect.DeepEqual(got.Source, src) {
 			t.Errorf("%+v: got %+v, %v", tc, got, err)
 		}
 	}
@@ -46,7 +50,7 @@ func TestReport(t *testing.T) {
 		if err := json.Unmarshal(out.Bytes(), &got); err != nil {
 			t.Fatal(err)
 		}
-		if got.CheckLinks != online || got.Total != 1 || got.Due != 1 || len(got.Review) != 1 || got.Review[0].Source != input || online != (got.Failed == 1) || online != (got.Review[0].Link == "unreachable") {
+		if got.CheckLinks != online || got.Total != 1 || got.Due != 1 || len(got.Review) != 1 || !reflect.DeepEqual(got.Review[0].Source, input) || online != (got.Failed == 1) || online != (got.Review[0].Link == "unreachable") {
 			t.Errorf("unexpected queue %+v", got)
 		}
 	}
@@ -98,5 +102,34 @@ func TestPublicAddress(t *testing.T) {
 		if !public(netip.MustParseAddr(addr)) {
 			t.Errorf("blocked %s", addr)
 		}
+	}
+}
+
+func TestChangesAndStalenessAreIndependent(t *testing.T) {
+	old := guide.Resource{ID: "course", URL: "https://example.org", Price: "$10", Access: "Paid", Checked: "2000-01-01"}
+	book := guide.Resource{ID: "book", URL: "https://example.org/book", Access: "Free", Checked: "2000-01-01"}
+	previous := &guide.Catalog{ByID: map[string]guide.Resource{"course": old, "book": book}}
+	next := old
+	next.Price, next.Caveat, next.Checked = "$15", "Trial renews monthly", "2099-01-01"
+	book.Prompt = "An editorial suggestion"
+	candidate := &guide.Catalog{Resources: []guide.Resource{next, book}}
+	var out bytes.Buffer
+	if err := Report(t.Context(), &out, Sources(candidate, previous), false); err != nil {
+		t.Fatal(err)
+	}
+	var got report
+	if err := json.Unmarshal(out.Bytes(), &got); err != nil {
+		t.Fatal(err)
+	}
+	if !got.Compared || got.Changed != 1 || got.Due != 1 || len(got.Review) != 2 ||
+		got.Review[0].Due || !slices.Equal(got.Review[0].ChangedFields, []string{"price", "caveat"}) ||
+		!got.Review[1].Due || len(got.Review[1].ChangedFields) != 0 {
+		t.Fatalf("unexpected queue: %s", out.String())
+	}
+	if previous.ByID["course"].Price != "$10" || previous.ByID["course"].Checked != "2000-01-01" {
+		t.Fatal("review changed the approved record")
+	}
+	if src := Sources(candidate, nil)[0]; src.ChangedFields != nil {
+		t.Fatal("no baseline to compare")
 	}
 }
