@@ -24,7 +24,17 @@ async function walk(browser, width) {
   });
   page.setDefaultTimeout(5000);
   const el = (selector) => page.locator(selector).first();
-  const tap = (selector) => phone ? el(selector).tap() : el(selector).click();
+  // Let disclosures finish opening before the driver scrolls their contents
+  // into view. Otherwise the click itself can move the screenshot viewport.
+  async function tap(selector) {
+    const target = el(selector);
+    await target.waitFor();
+    await page.evaluate(() => Promise.allSettled(
+      document.getAnimations().map((animation) => animation.finished)
+    ));
+    if (phone) await target.tap();
+    else await target.click();
+  }
   async function capture(view) {
     await page.evaluate(() => document.fonts.ready);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -80,6 +90,7 @@ async function walk(browser, width) {
   await tap("#saved-compare");
   await tap(".ww-pair summary");
   await tap(".ww-pair details button");
+  assert.equal(await page.evaluate(() => scrollY - window.tapY), 0);
   await capture("compare");
   await tap("#saved-link");
   const pair = await page.evaluate(() => navigator.clipboard.readText());
